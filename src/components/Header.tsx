@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle } from 'lucide-react';
-import logoBranca from '@/assets/logo-branca.png';
+import logoEscura from '@/assets/logo-escura.png';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -25,17 +25,17 @@ const Header = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-surface/95 backdrop-blur-md shadow-medium py-3' 
-          : 'bg-surface/95 backdrop-blur-md py-4'
+          ? 'bg-surface/95 backdrop-blur-md shadow-medium py-2' 
+          : 'bg-surface/95 backdrop-blur-md py-3'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo - grande e invertida para fundo claro */}
+        {/* Logo escura para fundo claro */}
         <a href="#" className="flex items-center group">
           <img 
-            src={logoBranca} 
+            src={logoEscura} 
             alt="HelpDigital" 
-            className="h-16 md:h-20 w-auto transition-transform group-hover:scale-105 invert"
+            className="h-12 sm:h-14 md:h-16 w-auto transition-transform group-hover:scale-105"
           />
         </a>
 

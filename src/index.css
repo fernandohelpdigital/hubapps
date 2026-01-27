@@ -71,6 +71,13 @@
     --gradient-primary: linear-gradient(135deg, hsl(18 78% 54%) 0%, hsl(16 76% 48%) 100%);
     --gradient-radial: radial-gradient(ellipse at top right, hsl(18 78% 54% / 0.15) 0%, transparent 50%);
 
+    /* NinjaOne Brand Colors */
+    --ninjaone-primary: 217 100% 50%;
+    --ninjaone-secondary: 142 71% 45%;
+    --ninjaone-accent: 22 100% 50%;
+    --ninjaone-dark: 222 47% 11%;
+    --gradient-ninjaone: linear-gradient(135deg, hsl(217 100% 50%) 0%, hsl(217 100% 40%) 100%);
+
     /* Shadows */
     --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
     --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);

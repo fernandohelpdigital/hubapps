@@ -7,9 +7,10 @@ interface AppModalProps {
   app: App | null;
   isOpen: boolean;
   onClose: () => void;
+  onAccessApp?: (app: App) => void;
 }
 
-const AppModal = ({ app, isOpen, onClose }: AppModalProps) => {
+const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
   if (!app) return null;
 
   const IconComponent: ComponentType<LucideProps> = (icons as Record<string, ComponentType<LucideProps>>)[app.icone] || Box;
@@ -18,6 +19,12 @@ const AppModal = ({ app, isOpen, onClose }: AppModalProps) => {
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
       onClose();
+    }
+  };
+
+  const handleAccessClick = () => {
+    if (onAccessApp) {
+      onAccessApp(app);
     }
   };
 
@@ -116,16 +123,14 @@ const AppModal = ({ app, isOpen, onClose }: AppModalProps) => {
 
             {/* Footer */}
             <div className="p-6 border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-3">
-              {app.status === 'disponivel' && app.url && (
-                <a
-                  href={app.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {app.status === 'disponivel' && (
+                <button
+                  onClick={handleAccessClick}
                   className="btn-primary-gradient flex items-center justify-center gap-2 flex-1"
                 >
                   <ExternalLink className="w-4 h-4" />
                   Acessar Aplicativo
-                </a>
+                </button>
               )}
               {app.whatsapp && (
                 <a

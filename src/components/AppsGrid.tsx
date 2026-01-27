@@ -5,11 +5,16 @@ import { apps } from '@/data/apps';
 import AppCard from './AppCard';
 import AppModal from './AppModal';
 import FilterButtons from './FilterButtons';
+import LeadCaptureModal from './auth/LeadCaptureModal';
+import { useAuth } from '@/hooks/useAuth';
 
 const AppsGrid = () => {
   const [activeFilter, setActiveFilter] = useState<FilterStatus>('todos');
   const [selectedApp, setSelectedApp] = useState<App | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
+  const [appForLeadCapture, setAppForLeadCapture] = useState<App | null>(null);
+  const { user } = useAuth();
 
   const filteredApps = useMemo(() => {
     if (activeFilter === 'todos') return apps;
@@ -24,6 +29,12 @@ const AppsGrid = () => {
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setTimeout(() => setSelectedApp(null), 200);
+  };
+
+  const handleAccessApp = (app: App) => {
+    setAppForLeadCapture(app);
+    setIsLeadCaptureOpen(true);
+    handleCloseModal();
   };
 
   return (
@@ -84,12 +95,25 @@ const AppsGrid = () => {
         </div>
       )}
 
-      {/* Modal */}
+      {/* App Detail Modal */}
       <AppModal
         app={selectedApp}
         isOpen={isModalOpen}
         onClose={handleCloseModal}
+        onAccessApp={handleAccessApp}
       />
+
+      {/* Lead Capture Modal */}
+      {appForLeadCapture && (
+        <LeadCaptureModal
+          isOpen={isLeadCaptureOpen}
+          onClose={() => {
+            setIsLeadCaptureOpen(false);
+            setAppForLeadCapture(null);
+          }}
+          app={appForLeadCapture}
+        />
+      )}
     </section>
   );
 };

@@ -322,15 +322,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      create_app_interest: {
-        Args: {
-          p_app_id: number
-          p_app_name: string
-          p_interest_type?: Database["public"]["Enums"]["interest_type"]
-          p_user_id: string
-        }
-        Returns: string
-      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -32,9 +32,14 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
         await registerInterest(user.id);
       } else {
         // Novo usuário - criar conta e registrar interesse
+        // Generate cryptographically secure password
+        const randomBytes = new Uint8Array(24);
+        crypto.getRandomValues(randomBytes);
+        const securePassword = Array.from(randomBytes, byte => byte.toString(16).padStart(2, '0')).join('') + 'A1!';
+        
         const { data: authData, error: authError } = await supabase.auth.signUp({
           email: formData.email,
-          password: Math.random().toString(36).slice(-12) + 'A1!',
+          password: securePassword,
           options: {
             emailRedirectTo: window.location.origin,
             data: {

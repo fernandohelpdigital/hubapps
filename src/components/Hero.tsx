@@ -1,17 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Users, AppWindow, Headphones } from 'lucide-react';
+import { apps } from '@/data/apps';
 
-interface CounterProps {
-  end: number;
-  suffix?: string;
-  duration?: number;
+interface StatCardProps {
+  number: number;
+  label: string;
+  delay: number;
 }
 
-const AnimatedCounter = ({ end, suffix = '', duration = 2000 }: CounterProps) => {
+const StatCard = ({ number, label, delay }: StatCardProps) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef<HTMLSpanElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -33,67 +33,83 @@ const AnimatedCounter = ({ end, suffix = '', duration = 2000 }: CounterProps) =>
   useEffect(() => {
     if (!isVisible) return;
 
-    let startTime: number;
-    const animate = (currentTime: number) => {
-      if (!startTime) startTime = currentTime;
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-      
-      // Easing function for smooth animation
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(easeOut * end));
+    const duration = 2000;
+    const increment = number / (duration / 16);
+    let current = 0;
 
-      if (progress < 1) {
-        requestAnimationFrame(animate);
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= number) {
+        setCount(number);
+        clearInterval(timer);
+      } else {
+        setCount(Math.floor(current));
       }
-    };
+    }, 16);
 
-    requestAnimationFrame(animate);
-  }, [isVisible, end, duration]);
+    return () => clearInterval(timer);
+  }, [isVisible, number]);
 
   return (
-    <span ref={ref} className="tabular-nums">
-      {count}{suffix}
-    </span>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isVisible ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay }}
+      className="bg-dark-foreground/10 backdrop-blur border border-dark-foreground/20 
+                 rounded-2xl p-8 hover:bg-dark-foreground/15 transition-all duration-300
+                 hover:-translate-y-1 cursor-default"
+    >
+      <span className="text-5xl md:text-6xl font-bold text-primary font-logo block mb-2">
+        {count}
+      </span>
+      <span className="text-lg font-semibold text-dark-foreground/90">
+        {label}
+      </span>
+    </motion.div>
   );
 };
 
 const Hero = () => {
+  // Calculate stats from apps data
   const stats = [
-    { icon: Users, value: 150, suffix: '+', label: 'Franqueados Ativos' },
-    { icon: AppWindow, value: 12, suffix: '', label: 'Aplicativos' },
-    { icon: Headphones, value: 24, suffix: '/7', label: 'Suporte' },
+    { 
+      number: apps.filter(app => app.status === 'disponivel').length, 
+      label: 'Apps Disponíveis', 
+      delay: 0.1 
+    },
+    { 
+      number: apps.filter(app => app.status === 'desenvolvimento').length, 
+      label: 'Em Desenvolvimento', 
+      delay: 0.2 
+    },
+    { 
+      number: apps.filter(app => app.status === 'embreve').length, 
+      label: 'Em Breve', 
+      delay: 0.3 
+    },
   ];
 
   return (
     <section className="relative min-h-screen flex items-center hero-gradient overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+      {/* Background overlays */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 bg-success rounded-full blur-3xl" />
       </div>
 
-      <div className="relative section-container pt-32 pb-20">
+      {/* Content */}
+      <div className="relative section-container pt-32 pb-20 z-10">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-primary/20 text-primary-foreground px-4 py-2 rounded-full mb-8"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span className="text-sm font-medium">Portal Exclusivo para Franqueados</span>
-          </motion.div>
-
           {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-dark-foreground mb-6 leading-tight"
+            className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-dark-foreground mb-6 leading-tight tracking-tight"
           >
-            Ferramentas digitais para
-            <span className="block text-primary">impulsionar seu negócio</span>
+            Seu Hub de Aplicativos para{' '}
+            <span className="text-primary">Conquistar Clientes</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -101,52 +117,26 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-dark-foreground/80 mb-10 max-w-2xl mx-auto leading-relaxed"
+            className="text-lg md:text-xl text-dark-foreground/90 mb-12 max-w-3xl mx-auto leading-relaxed"
           >
-            Acesse aplicativos exclusivos desenvolvidos para otimizar seus atendimentos, 
-            aumentar suas vendas e profissionalizar sua operação.
+            Ferramentas digitais exclusivas para franqueados HelpDigital 
+            transformarem atendimentos em contratos
           </motion.p>
 
-          {/* CTA Buttons */}
+          {/* Stats Counter */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-          >
-            <a
-              href="#apps"
-              className="btn-primary-gradient text-lg px-8 py-4"
-            >
-              Ver Aplicativos
-            </a>
-            <a
-              href="https://wa.me/5562985139000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-dark-foreground/10 text-dark-foreground font-semibold px-8 py-4 rounded-lg border border-dark-foreground/20 hover:bg-dark-foreground/20 transition-all"
-            >
-              Falar com Suporte
-            </a>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-2xl mx-auto"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16"
           >
             {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary/20 mb-3">
-                  <stat.icon className="w-6 h-6 text-primary" />
-                </div>
-                <div className="text-3xl md:text-4xl font-bold text-dark-foreground mb-1">
-                  <AnimatedCounter end={stat.value} suffix={stat.suffix} />
-                </div>
-                <div className="text-dark-foreground/70 text-sm font-medium">{stat.label}</div>
-              </div>
+              <StatCard
+                key={index}
+                number={stat.number}
+                label={stat.label}
+                delay={stat.delay}
+              />
             ))}
           </motion.div>
         </div>

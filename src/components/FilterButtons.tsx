@@ -3,10 +3,9 @@ import { FilterStatus } from '@/types/app';
 interface FilterButtonsProps {
   activeFilter: FilterStatus;
   onFilterChange: (filter: FilterStatus) => void;
-  counts: Record<FilterStatus, number>;
 }
 
-const FilterButtons = ({ activeFilter, onFilterChange, counts }: FilterButtonsProps) => {
+const FilterButtons = ({ activeFilter, onFilterChange }: FilterButtonsProps) => {
   const filters: { key: FilterStatus; label: string }[] = [
     { key: 'todos', label: 'Todos' },
     { key: 'disponivel', label: 'Disponíveis' },
@@ -15,21 +14,20 @@ const FilterButtons = ({ activeFilter, onFilterChange, counts }: FilterButtonsPr
   ];
 
   return (
-    <div className="flex flex-wrap gap-2 justify-center">
+    <div className="flex flex-wrap justify-center gap-4">
       {filters.map((filter) => (
         <button
           key={filter.key}
           onClick={() => onFilterChange(filter.key)}
-          className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-            activeFilter === filter.key
-              ? 'bg-primary text-primary-foreground shadow-primary'
-              : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
-          }`}
+          className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 border-2
+            ${
+              activeFilter === filter.key
+                ? 'bg-primary text-primary-foreground border-primary shadow-primary'
+                : 'bg-surface text-foreground border-border hover:border-primary hover:text-primary'
+            }
+            hover:-translate-y-0.5`}
         >
           {filter.label}
-          <span className="ml-2 px-2 py-0.5 rounded-full text-xs bg-foreground/10">
-            {counts[filter.key]}
-          </span>
         </button>
       ))}
     </div>

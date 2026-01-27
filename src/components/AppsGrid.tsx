@@ -16,13 +16,6 @@ const AppsGrid = () => {
     return apps.filter((app) => app.status === activeFilter);
   }, [activeFilter]);
 
-  const counts = useMemo(() => ({
-    todos: apps.length,
-    disponivel: apps.filter((app) => app.status === 'disponivel').length,
-    desenvolvimento: apps.filter((app) => app.status === 'desenvolvimento').length,
-    embreve: apps.filter((app) => app.status === 'embreve').length,
-  }), []);
-
   const handleCardClick = (app: App) => {
     setSelectedApp(app);
     setIsModalOpen(true);
@@ -34,53 +27,44 @@ const AppsGrid = () => {
   };
 
   return (
-    <section id="apps" className="section-container">
+    <section id="aplicativos" className="max-w-7xl mx-auto px-6 py-20">
       {/* Section header */}
-      <div className="text-center mb-12">
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4"
-        >
-          Nossos Aplicativos
-        </motion.span>
+      <div className="text-center mb-16">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-4"
+          className="text-4xl md:text-5xl font-bold text-foreground mb-4"
         >
-          Ferramentas para seu <span className="text-primary">sucesso</span>
+          Nossos Aplicativos
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8"
+          transition={{ delay: 0.1 }}
+          className="text-xl text-muted-foreground"
         >
-          Explore nossa biblioteca de aplicativos desenvolvidos especialmente para franqueados HelpDigital.
+          Escolha a ferramenta perfeita para seu negócio
         </motion.p>
-
-        {/* Filters */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
-          <FilterButtons
-            activeFilter={activeFilter}
-            onFilterChange={setActiveFilter}
-            counts={counts}
-          />
-        </motion.div>
       </div>
 
+      {/* Filters */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.2 }}
+        className="mb-12"
+      >
+        <FilterButtons
+          activeFilter={activeFilter}
+          onFilterChange={setActiveFilter}
+        />
+      </motion.div>
+
       {/* Apps grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredApps.map((app, index) => (
           <AppCard
             key={app.id}

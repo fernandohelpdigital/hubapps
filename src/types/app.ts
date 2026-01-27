@@ -24,14 +24,14 @@ export interface StatusConfig {
 export const statusConfig: Record<App['status'], StatusConfig> = {
   disponivel: {
     label: 'Disponível',
-    className: 'badge-disponivel',
+    className: 'bg-success text-success-foreground',
   },
   desenvolvimento: {
     label: 'Em Desenvolvimento',
-    className: 'badge-desenvolvimento',
+    className: 'bg-warning text-warning-foreground',
   },
   embreve: {
     label: 'Em Breve',
-    className: 'badge-embreve',
+    className: 'bg-muted-status text-primary-foreground',
   },
 };

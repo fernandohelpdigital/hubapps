@@ -1,6 +1,6 @@
 import { ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { icons, LucideProps, Box, ArrowRight } from 'lucide-react';
+import { icons, LucideProps, Box } from 'lucide-react';
 import { App, statusConfig } from '@/types/app';
 
 interface AppCardProps {
@@ -10,54 +10,55 @@ interface AppCardProps {
 }
 
 const AppCard = ({ app, index, onClick }: AppCardProps) => {
-  // Dynamically get the icon component
   const IconComponent: ComponentType<LucideProps> = (icons as Record<string, ComponentType<LucideProps>>)[app.icone] || Box;
   const status = statusConfig[app.status];
 
   return (
-    <motion.article
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.1 }}
       onClick={onClick}
-      className="group bg-card rounded-2xl p-6 shadow-soft card-hover cursor-pointer border border-border/50"
-      role="button"
-      tabIndex={0}
       onKeyDown={(e) => e.key === 'Enter' && onClick()}
+      tabIndex={0}
+      role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
+      className="bg-surface rounded-2xl p-8 cursor-pointer border border-border/50 
+                 hover:border-primary/20 transition-all duration-300 hover:-translate-y-2
+                 hover:shadow-large group relative overflow-hidden"
     >
-      {/* Header */}
-      <div className="flex items-start justify-between mb-4">
-        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-          <IconComponent className="w-7 h-7 text-primary" />
-        </div>
-        <span className={`px-3 py-1 rounded-full text-xs font-semibold ${status.className}`}>
+      {/* Top colored line - appears on hover */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-primary 
+                      scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+
+      {/* Icon */}
+      <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-primary-dark 
+                      flex items-center justify-center text-primary-foreground mb-6
+                      group-hover:scale-105 transition-transform">
+        <IconComponent size={32} />
+      </div>
+
+      {/* Header with name and badge */}
+      <div className="flex justify-between items-start gap-3 mb-4">
+        <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+          {app.nome}
+        </h3>
+        <span className={`${status.className} text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap`}>
           {status.label}
         </span>
       </div>
 
-      {/* Content */}
-      <h3 className="text-xl font-bold text-card-foreground mb-2 group-hover:text-primary transition-colors">
-        {app.nome}
-      </h3>
-      <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+      {/* Description */}
+      <p className="text-muted-foreground leading-relaxed mb-4">
         {app.descricao}
       </p>
 
       {/* Category */}
-      <div className="flex items-center gap-2">
-        <span className="px-3 py-1 bg-secondary rounded-full text-xs font-medium text-secondary-foreground">
-          {app.categoria}
-        </span>
-      </div>
-
-      {/* Hover indicator */}
-      <div className="mt-4 pt-4 border-t border-border flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">Clique para detalhes</span>
-        <ArrowRight className="w-4 h-4 text-primary opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-      </div>
-    </motion.article>
+      <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
+        {app.categoria}
+      </span>
+    </motion.div>
   );
 };
 

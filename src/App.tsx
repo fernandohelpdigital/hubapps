@@ -18,6 +18,10 @@ import ComercialDashboard from "./pages/dashboard/comercial/Index";
 import ComercialPipeline from "./pages/dashboard/comercial/Pipeline";
 import AdminDashboard from "./pages/dashboard/admin/Index";
 
+// NinjaOne pages
+import NinjaOneIndex from "./pages/ninjaone/Index";
+import NinjaOnePlanos from "./pages/ninjaone/Planos";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -29,6 +33,10 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+
+            {/* NinjaOne Routes */}
+            <Route path="/ninjaone" element={<NinjaOneIndex />} />
+            <Route path="/ninjaone/planos" element={<NinjaOnePlanos />} />
             
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={

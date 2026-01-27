@@ -3,6 +3,19 @@ import { App } from '@/types/app';
 export const apps: App[] = [
   // ===== APPS DISPONÍVEIS =====
   {
+    id: 0,
+    nome: "NinjaOne",
+    descricao: "Plataforma líder mundial em gerenciamento automatizado de endpoints (RMM)",
+    descricaoCompleta: "NinjaOne é a plataforma unificada de operações de TI para monitoramento, segurança e controle de endpoints. Com crescimento de 70% ao ano e mais de 35.000 clientes em 140 países, oferece monitoramento remoto, patch management automatizado com IA, backup, MDM e integrações enterprise.",
+    categoria: "Gestão",
+    status: "disponivel",
+    icone: "Server",
+    url: "/ninjaone",
+    paraQuemE: "Empresas de todos os portes que precisam gerenciar sua infraestrutura de TI, MSPs, prestadores de suporte técnico e equipes de TI internas que buscam automação e visibilidade completa dos endpoints.",
+    oqueFaz: "Monitora todos os dispositivos em tempo real de um único console, automatiza patch management com IA, realiza backups automatizados, oferece controle remoto seguro, gerencia dispositivos móveis (MDM) e integra com ferramentas enterprise como Microsoft Intune e ServiceNow.",
+    comoConseguirClientes: "Demonstre quanto tempo e dinheiro a empresa perde gerenciando TI manualmente. Mostre o ROI: redução de 70% na carga de trabalho operacional, prevenção de vulnerabilidades de segurança e visibilidade completa. Ofereça trial de 14 dias e calcule o custo por endpoint."
+  },
+  {
     id: 1,
     nome: "Calculadora da Improdutividade",
     descricao: "Você sabe quanto perde por uso incorreto da internet e dos computadores na sua empresa?",

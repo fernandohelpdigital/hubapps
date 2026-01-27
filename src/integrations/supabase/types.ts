@@ -14,16 +14,350 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      access_logs: {
+        Row: {
+          action: string
+          created_at: string | null
+          id: string
+          ip_address: unknown
+          metadata: Json | null
+          referrer: string | null
+          resource_id: string | null
+          resource_type: string | null
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          created_at?: string | null
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          referrer?: string | null
+          resource_id?: string | null
+          resource_type?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          created_at?: string | null
+          id?: string
+          ip_address?: unknown
+          metadata?: Json | null
+          referrer?: string | null
+          resource_id?: string | null
+          resource_type?: string | null
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      app_interests: {
+        Row: {
+          app_id: number
+          app_name: string
+          assigned_to: string | null
+          contacted_at: string | null
+          converted_at: string | null
+          created_at: string | null
+          id: string
+          interest_type: Database["public"]["Enums"]["interest_type"] | null
+          metadata: Json | null
+          referrer: string | null
+          sales_notes: string | null
+          status: Database["public"]["Enums"]["interest_status"] | null
+          user_id: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          app_id: number
+          app_name: string
+          assigned_to?: string | null
+          contacted_at?: string | null
+          converted_at?: string | null
+          created_at?: string | null
+          id?: string
+          interest_type?: Database["public"]["Enums"]["interest_type"] | null
+          metadata?: Json | null
+          referrer?: string | null
+          sales_notes?: string | null
+          status?: Database["public"]["Enums"]["interest_status"] | null
+          user_id: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          app_id?: number
+          app_name?: string
+          assigned_to?: string | null
+          contacted_at?: string | null
+          converted_at?: string | null
+          created_at?: string | null
+          id?: string
+          interest_type?: Database["public"]["Enums"]["interest_type"] | null
+          metadata?: Json | null
+          referrer?: string | null
+          sales_notes?: string | null
+          status?: Database["public"]["Enums"]["interest_status"] | null
+          user_id?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          city: string | null
+          company_name: string | null
+          country: string | null
+          created_at: string | null
+          email: string
+          full_name: string
+          id: string
+          last_login: string | null
+          metadata: Json | null
+          phone: string | null
+          state: string | null
+          status: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          city?: string | null
+          company_name?: string | null
+          country?: string | null
+          created_at?: string | null
+          email: string
+          full_name: string
+          id: string
+          last_login?: string | null
+          metadata?: Json | null
+          phone?: string | null
+          state?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          city?: string | null
+          company_name?: string | null
+          country?: string | null
+          created_at?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          last_login?: string | null
+          metadata?: Json | null
+          phone?: string | null
+          state?: string | null
+          status?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      projects: {
+        Row: {
+          app_url: string | null
+          category: string | null
+          contact_email: string | null
+          conversions_count: number | null
+          created_at: string | null
+          demo_url: string | null
+          description: string | null
+          features: string
+          full_description: string
+          icon_name: string | null
+          id: string
+          interests_count: number | null
+          is_featured: boolean | null
+          is_public: boolean | null
+          metadata: Json | null
+          name: string
+          owner_id: string
+          published_at: string | null
+          sales_strategy: string
+          short_description: string
+          status: Database["public"]["Enums"]["project_status"] | null
+          target_audience: string
+          updated_at: string | null
+          views_count: number | null
+          whatsapp_number: string | null
+        }
+        Insert: {
+          app_url?: string | null
+          category?: string | null
+          contact_email?: string | null
+          conversions_count?: number | null
+          created_at?: string | null
+          demo_url?: string | null
+          description?: string | null
+          features: string
+          full_description: string
+          icon_name?: string | null
+          id?: string
+          interests_count?: number | null
+          is_featured?: boolean | null
+          is_public?: boolean | null
+          metadata?: Json | null
+          name: string
+          owner_id: string
+          published_at?: string | null
+          sales_strategy: string
+          short_description: string
+          status?: Database["public"]["Enums"]["project_status"] | null
+          target_audience: string
+          updated_at?: string | null
+          views_count?: number | null
+          whatsapp_number?: string | null
+        }
+        Update: {
+          app_url?: string | null
+          category?: string | null
+          contact_email?: string | null
+          conversions_count?: number | null
+          created_at?: string | null
+          demo_url?: string | null
+          description?: string | null
+          features?: string
+          full_description?: string
+          icon_name?: string | null
+          id?: string
+          interests_count?: number | null
+          is_featured?: boolean | null
+          is_public?: boolean | null
+          metadata?: Json | null
+          name?: string
+          owner_id?: string
+          published_at?: string | null
+          sales_strategy?: string
+          short_description?: string
+          status?: Database["public"]["Enums"]["project_status"] | null
+          target_audience?: string
+          updated_at?: string | null
+          views_count?: number | null
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
+      sales_pipeline: {
+        Row: {
+          assigned_to: string | null
+          closed_at: string | null
+          created_at: string | null
+          deal_value: number | null
+          expected_close_date: string | null
+          id: string
+          lead_id: string
+          lost_reason: string | null
+          metadata: Json | null
+          notes: string | null
+          probability: number | null
+          stage: Database["public"]["Enums"]["lead_stage"] | null
+          stage_changed_at: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          assigned_to?: string | null
+          closed_at?: string | null
+          created_at?: string | null
+          deal_value?: number | null
+          expected_close_date?: string | null
+          id?: string
+          lead_id: string
+          lost_reason?: string | null
+          metadata?: Json | null
+          notes?: string | null
+          probability?: number | null
+          stage?: Database["public"]["Enums"]["lead_stage"] | null
+          stage_changed_at?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          assigned_to?: string | null
+          closed_at?: string | null
+          created_at?: string | null
+          deal_value?: number | null
+          expected_close_date?: string | null
+          id?: string
+          lead_id?: string
+          lost_reason?: string | null
+          metadata?: Json | null
+          notes?: string | null
+          probability?: number | null
+          stage?: Database["public"]["Enums"]["lead_stage"] | null
+          stage_changed_at?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_app_interest: {
+        Args: {
+          p_app_id: number
+          p_app_name: string
+          p_interest_type?: Database["public"]["Enums"]["interest_type"]
+          p_user_id: string
+        }
+        Returns: string
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_admin: { Args: never; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "lead" | "profissional_ti" | "franqueado" | "admin"
+      interest_status: "new" | "contacted" | "qualified" | "converted" | "lost"
+      interest_type: "view" | "demo_request" | "access_attempt" | "download"
+      lead_stage:
+        | "new_lead"
+        | "contacted"
+        | "qualified"
+        | "demo_scheduled"
+        | "proposal_sent"
+        | "negotiation"
+        | "won"
+        | "lost"
+      project_status:
+        | "disponivel"
+        | "desenvolvimento"
+        | "embreve"
+        | "descontinuado"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +484,26 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["lead", "profissional_ti", "franqueado", "admin"],
+      interest_status: ["new", "contacted", "qualified", "converted", "lost"],
+      interest_type: ["view", "demo_request", "access_attempt", "download"],
+      lead_stage: [
+        "new_lead",
+        "contacted",
+        "qualified",
+        "demo_scheduled",
+        "proposal_sent",
+        "negotiation",
+        "won",
+        "lost",
+      ],
+      project_status: [
+        "disponivel",
+        "desenvolvimento",
+        "embreve",
+        "descontinuado",
+      ],
+    },
   },
 } as const

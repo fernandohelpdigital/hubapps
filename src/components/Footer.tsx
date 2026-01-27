@@ -56,13 +56,13 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-6 py-16">
           {/* Grid de conteúdo */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            {/* Coluna 1: Marca com logo oficial */}
+            {/* Coluna 1: Marca com logo oficial grande */}
             <div className="md:col-span-2">
-              <a href="#" className="inline-block mb-4">
+              <a href="#" className="inline-block mb-6">
                 <img 
                   src={logoBranca} 
                   alt="HelpDigital" 
-                  className="h-10 md:h-12 w-auto"
+                  className="h-16 md:h-20 w-auto"
                 />
               </a>
               <p className="text-dark-foreground/70 leading-relaxed max-w-sm">

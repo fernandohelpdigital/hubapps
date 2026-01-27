@@ -102,17 +102,17 @@ const Hero = () => {
       {/* Content */}
       <div className="relative section-container pt-32 pb-20 z-10">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Logo no topo */}
+          {/* Logo grande no topo */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-8"
+            className="mb-10"
           >
             <img 
               src={logoBranca} 
               alt="HelpDigital" 
-              className="h-16 md:h-20 w-auto mx-auto"
+              className="h-24 md:h-32 lg:h-40 w-auto mx-auto"
             />
           </motion.div>
 

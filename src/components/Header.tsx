@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Hexagon, MessageCircle } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
+import logoBranca from '@/assets/logo-branca.png';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,12 +30,13 @@ const Header = () => {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
-          <Hexagon className="w-8 h-8 text-primary transition-transform group-hover:scale-105" />
-          <span className="font-logo text-2xl font-bold text-primary">
-            HelpDigital
-          </span>
+        {/* Logo - invertida para fundo claro */}
+        <a href="#" className="flex items-center group">
+          <img 
+            src={logoBranca} 
+            alt="HelpDigital" 
+            className="h-8 md:h-10 w-auto transition-transform group-hover:scale-105 invert"
+          />
         </a>
 
         {/* Desktop Navigation */}

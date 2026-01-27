@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { apps } from '@/data/apps';
+import logoBranca from '@/assets/logo-branca.png';
 
 interface StatCardProps {
   number: number;
@@ -101,6 +102,20 @@ const Hero = () => {
       {/* Content */}
       <div className="relative section-container pt-32 pb-20 z-10">
         <div className="max-w-4xl mx-auto text-center">
+          {/* Logo no topo */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="mb-8"
+          >
+            <img 
+              src={logoBranca} 
+              alt="HelpDigital" 
+              className="h-16 md:h-20 w-auto mx-auto"
+            />
+          </motion.div>
+
           {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

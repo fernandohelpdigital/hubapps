@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Hexagon, Mail, Phone, MapPin, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
+import logoBranca from '@/assets/logo-branca.png';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -55,13 +56,14 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-6 py-16">
           {/* Grid de conteúdo */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-            {/* Coluna 1: Marca */}
+            {/* Coluna 1: Marca com logo oficial */}
             <div className="md:col-span-2">
-              <a href="#" className="flex items-center gap-2 mb-4">
-                <Hexagon className="w-8 h-8 text-primary" />
-                <span className="font-logo text-2xl font-bold">
-                  Help<span className="text-primary">Digital</span>
-                </span>
+              <a href="#" className="inline-block mb-4">
+                <img 
+                  src={logoBranca} 
+                  alt="HelpDigital" 
+                  className="h-10 md:h-12 w-auto"
+                />
               </a>
               <p className="text-dark-foreground/70 leading-relaxed max-w-sm">
                 Transformando tecnologia em resultados para franqueados em todo o Brasil

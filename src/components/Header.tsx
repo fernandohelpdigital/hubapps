@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, MessageCircle, User, LogOut } from 'lucide-react';
+import { Menu, X, MessageCircle, User, LogOut, LayoutDashboard } from 'lucide-react';
 import logoEscura from '@/assets/logo-escura.png';
 import { useAuth } from '@/hooks/useAuth';
 import AuthModal from '@/components/auth/AuthModal';
@@ -73,13 +74,21 @@ const Header = () => {
                     <span className="text-sm text-muted-foreground">
                       Olá, {profile?.full_name?.split(' ')[0] || 'Usuário'}
                     </span>
+                    <Link
+                      to="/dashboard"
+                      className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary 
+                                 hover:text-primary-dark transition-colors border border-primary rounded-lg
+                                 hover:bg-primary/10"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                      Dashboard
+                    </Link>
                     <button
                       onClick={handleSignOut}
-                      className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground/70 
-                                 hover:text-primary transition-colors"
+                      className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground/70 
+                                 hover:text-destructive transition-colors"
                     >
                       <LogOut className="w-4 h-4" />
-                      Sair
                     </button>
                   </div>
                 ) : (
@@ -141,13 +150,21 @@ const Header = () => {
                 {!loading && (
                   <>
                     {user ? (
-                      <div className="pt-4 border-t border-border">
+                      <div className="pt-4 border-t border-border space-y-2">
                         <p className="text-sm text-muted-foreground mb-2">
                           Olá, {profile?.full_name?.split(' ')[0] || 'Usuário'}
                         </p>
+                        <Link
+                          to="/dashboard"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="flex items-center gap-2 text-primary hover:text-primary-dark font-medium py-2 transition-colors"
+                        >
+                          <LayoutDashboard className="w-4 h-4" />
+                          Ir para Dashboard
+                        </Link>
                         <button
                           onClick={handleSignOut}
-                          className="flex items-center gap-2 text-foreground hover:text-primary font-medium py-2 transition-colors"
+                          className="flex items-center gap-2 text-foreground hover:text-destructive font-medium py-2 transition-colors"
                         >
                           <LogOut className="w-4 h-4" />
                           Sair da conta

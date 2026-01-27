@@ -4,8 +4,19 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/hooks/useAuth";
+import { ProtectedRoute } from "@/components/dashboard/ProtectedRoute";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+
+// Dashboard pages
+import DashboardIndex from "./pages/dashboard/Index";
+import FranqueadoDashboard from "./pages/dashboard/franqueado/Index";
+import FranqueadoProjects from "./pages/dashboard/franqueado/Projects";
+import FranqueadoProjectForm from "./pages/dashboard/franqueado/ProjectForm";
+import FranqueadoLeads from "./pages/dashboard/franqueado/Leads";
+import ComercialDashboard from "./pages/dashboard/comercial/Index";
+import ComercialPipeline from "./pages/dashboard/comercial/Pipeline";
+import AdminDashboard from "./pages/dashboard/admin/Index";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +29,60 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            
+            {/* Dashboard Routes */}
+            <Route path="/dashboard" element={
+              <ProtectedRoute>
+                <DashboardIndex />
+              </ProtectedRoute>
+            } />
+
+            {/* Franqueado Routes */}
+            <Route path="/dashboard/franqueado" element={
+              <ProtectedRoute requiredRole="franqueado">
+                <FranqueadoDashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/franqueado/projetos" element={
+              <ProtectedRoute requiredRole="franqueado">
+                <FranqueadoProjects />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/franqueado/projetos/novo" element={
+              <ProtectedRoute requiredRole="franqueado">
+                <FranqueadoProjectForm />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/franqueado/projetos/:id" element={
+              <ProtectedRoute requiredRole="franqueado">
+                <FranqueadoProjectForm />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/franqueado/leads" element={
+              <ProtectedRoute requiredRole="franqueado">
+                <FranqueadoLeads />
+              </ProtectedRoute>
+            } />
+
+            {/* Comercial Routes */}
+            <Route path="/dashboard/comercial" element={
+              <ProtectedRoute requiredRole="profissional_ti">
+                <ComercialDashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/comercial/pipeline" element={
+              <ProtectedRoute requiredRole="profissional_ti">
+                <ComercialPipeline />
+              </ProtectedRoute>
+            } />
+
+            {/* Admin Routes */}
+            <Route path="/dashboard/admin" element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminDashboard />
+              </ProtectedRoute>
+            } />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

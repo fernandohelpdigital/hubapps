@@ -30,12 +30,12 @@ const Header = () => {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
-        {/* Logo - maior e invertida para fundo claro */}
+        {/* Logo - grande e invertida para fundo claro */}
         <a href="#" className="flex items-center group">
           <img 
             src={logoBranca} 
             alt="HelpDigital" 
-            className="h-12 md:h-14 w-auto transition-transform group-hover:scale-105 invert"
+            className="h-16 md:h-20 w-auto transition-transform group-hover:scale-105 invert"
           />
         </a>
 

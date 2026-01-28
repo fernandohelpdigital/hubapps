@@ -31,8 +31,8 @@ serve(async (req) => {
     const body: LeadCaptureRequest = await req.json();
     const { nome, email, telefone, empresa, app_id, app_name, existing_lead_id, metadata } = body;
 
-    // Validate required fields
-    if (!nome || !email || !telefone || !app_id || !app_name) {
+    // Validate required fields (app_id can be 0, so check for undefined/null)
+    if (!nome || !email || !telefone || app_id === undefined || app_id === null || !app_name) {
       return new Response(
         JSON.stringify({ error: "Missing required fields" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }

@@ -1,15 +1,9 @@
 import { useState, useMemo, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
-import { Checkbox } from '@/components/ui/checkbox';
+import { motion, AnimatePresence } from 'framer-motion';
+import { X, Mail, Phone, Building, User, Calculator, Loader2, Check, Users, Briefcase } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
-import { Loader2, Check, Calculator } from 'lucide-react';
-import { z } from 'zod';
+import { useLeadCapture, LeadData } from '@/hooks/useLeadCapture';
+import { toast } from 'sonner';
 
 interface Plan {
   id: string;
@@ -23,27 +17,10 @@ interface NinjaOneLeadModalProps {
   selectedPlan: Plan | null;
 }
 
-const leadSchema = z.object({
-  nome: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres').max(100),
-  email: z.string().email('Email inválido').max(255),
-  telefone: z.string().min(10, 'Telefone inválido').max(20),
-  empresa: z.string().min(2, 'Nome da empresa é obrigatório').max(100),
-  cnpj: z.string().optional(),
-  cargo: z.string().optional(),
-  numeroLicencas: z.number().min(1, 'Mínimo de 1 licença').max(999999),
-  plano: z.string().min(1, 'Selecione um plano'),
-  comoConheceu: z.string().optional(),
-  mensagem: z.string().max(1000).optional(),
-  aceitaComunicacao: z.boolean(),
-  aceitaTermos: z.boolean().refine(val => val === true, 'Você deve aceitar os termos'),
-});
-
-type LeadFormData = z.infer<typeof leadSchema>;
-
-const planPrices: Record<string, { min: number; max: number; price: number }> = {
-  starter: { min: 1, max: 50, price: 26.90 },
-  professional: { min: 51, max: 100, price: 22.90 },
-  enterprise: { min: 101, max: 999999, price: 18.90 },
+const planPrices: Record<string, { min: number; max: number; price: number; visits: string }> = {
+  starter: { min: 1, max: 50, price: 26.90, visits: '1 visita presencial/mês' },
+  professional: { min: 51, max: 100, price: 22.90, visits: '3 visitas presenciais/mês' },
+  enterprise: { min: 101, max: 999999, price: 18.90, visits: '5+ visitas presenciais/mês' },
 };
 
 const comoConheceuOptions = [
@@ -55,12 +32,18 @@ const comoConheceuOptions = [
 ];
 
 const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalProps) => {
-  const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { storedLead, isLoading, registerInterest } = useLeadCapture();
   const [isSuccess, setIsSuccess] = useState(false);
-  const [errors, setErrors] = useState<Partial<Record<keyof LeadFormData, string>>>({});
+  const [step, setStep] = useState<'form' | 'details'>('form');
 
-  const [formData, setFormData] = useState<LeadFormData>({
+  const [formData, setFormData] = useState<LeadData & {
+    cnpj: string;
+    cargo: string;
+    numeroLicencas: number;
+    plano: string;
+    comoConheceu: string;
+    mensagem: string;
+  }>({
     nome: '',
     email: '',
     telefone: '',
@@ -71,9 +54,24 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
     plano: selectedPlan?.id || 'starter',
     comoConheceu: '',
     mensagem: '',
-    aceitaComunicacao: true,
-    aceitaTermos: false,
   });
+
+  // Pre-fill form with stored lead data
+  useEffect(() => {
+    if (storedLead) {
+      setFormData(prev => ({
+        ...prev,
+        nome: storedLead.nome || '',
+        email: storedLead.email || '',
+        telefone: storedLead.telefone || '',
+        empresa: storedLead.empresa || '',
+      }));
+      // If we have stored data, skip to details
+      if (storedLead.nome && storedLead.email && storedLead.telefone) {
+        setStep('details');
+      }
+    }
+  }, [storedLead]);
 
   // Update plan when selectedPlan changes
   useEffect(() => {
@@ -96,20 +94,13 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
     if (autoPlano !== formData.plano) {
       setFormData(prev => ({ ...prev, plano: autoPlano }));
     }
-  }, [formData.numeroLicencas]);
+  }, [formData.numeroLicencas, formData.plano]);
 
   const calculatedTotal = useMemo(() => {
     const planInfo = planPrices[formData.plano];
     if (!planInfo) return 0;
     return formData.numeroLicencas * planInfo.price;
   }, [formData.numeroLicencas, formData.plano]);
-
-  const handleInputChange = (field: keyof LeadFormData, value: string | number | boolean) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors(prev => ({ ...prev, [field]: undefined }));
-    }
-  };
 
   const formatPhone = (value: string) => {
     const digits = value.replace(/\D/g, '');
@@ -127,329 +118,427 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
     return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12, 14)}`;
   };
 
+  const validateStep1 = () => {
+    if (!formData.nome.trim() || formData.nome.length < 2) {
+      toast.error('Por favor, informe seu nome completo');
+      return false;
+    }
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      toast.error('Por favor, informe um e-mail válido');
+      return false;
+    }
+    const phoneDigits = formData.telefone.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+      toast.error('Por favor, informe um WhatsApp válido');
+      return false;
+    }
+    return true;
+  };
+
+  const handleContinue = () => {
+    if (validateStep1()) {
+      setStep('details');
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const result = leadSchema.safeParse(formData);
-    if (!result.success) {
-      const fieldErrors: Partial<Record<keyof LeadFormData, string>> = {};
-      result.error.errors.forEach((err) => {
-        const field = err.path[0] as keyof LeadFormData;
-        fieldErrors[field] = err.message;
-      });
-      setErrors(fieldErrors);
+
+    if (!formData.empresa.trim()) {
+      toast.error('Por favor, informe o nome da empresa');
       return;
     }
 
-    setIsSubmitting(true);
+    if (formData.numeroLicencas < 1) {
+      toast.error('Informe a quantidade de licenças');
+      return;
+    }
 
-    try {
-      // First, create anonymous user session or use existing
-      const { data: session } = await supabase.auth.getSession();
-      let userId = session?.session?.user?.id;
+    const additionalMetadata = {
+      cnpj: formData.cnpj || null,
+      cargo: formData.cargo || null,
+      numeroLicencas: formData.numeroLicencas,
+      planoSelecionado: formData.plano,
+      valorCalculado: calculatedTotal,
+      visitasPresenciais: planPrices[formData.plano]?.visits || '',
+      comoConheceu: formData.comoConheceu || null,
+      mensagem: formData.mensagem || null,
+      source: 'ninjaone_landing',
+    };
 
-      if (!userId) {
-        // Sign in anonymously for lead capture
-        const { data: authData, error: authError } = await supabase.auth.signInAnonymously();
-        if (authError) throw authError;
-        userId = authData.user?.id;
-      }
+    const result = await registerInterest(
+      {
+        nome: formData.nome,
+        email: formData.email,
+        telefone: formData.telefone,
+        empresa: formData.empresa,
+      },
+      100, // NinjaOne app_id
+      'NinjaOne',
+      additionalMetadata
+    );
 
-      if (!userId) {
-        throw new Error('Não foi possível criar sessão');
-      }
-
-      // Store lead in app_interests table
-      const { error } = await supabase.from('app_interests').insert({
-        user_id: userId,
-        app_id: 100, // NinjaOne special ID
-        app_name: 'NinjaOne',
-        interest_type: 'demo_request',
-        metadata: {
-          nome: formData.nome,
-          email: formData.email,
-          telefone: formData.telefone,
-          empresa: formData.empresa,
-          cnpj: formData.cnpj || null,
-          cargo: formData.cargo || null,
-          numeroLicencas: formData.numeroLicencas,
-          planoSelecionado: formData.plano,
-          valorCalculado: calculatedTotal,
-          comoConheceu: formData.comoConheceu || null,
-          mensagem: formData.mensagem || null,
-          aceitaComunicacao: formData.aceitaComunicacao,
-          source: 'ninjaone_landing',
-        },
-      });
-
-      if (error) throw error;
-
+    if (result.success) {
       setIsSuccess(true);
-      toast({
-        title: 'Solicitação enviada!',
-        description: 'Nossa equipe entrará em contato em até 24 horas.',
-      });
-    } catch (error) {
-      console.error('Error submitting lead:', error);
-      toast({
-        title: 'Erro ao enviar',
-        description: 'Tente novamente mais tarde.',
-        variant: 'destructive',
-      });
-    } finally {
-      setIsSubmitting(false);
+      toast.success('Solicitação enviada com sucesso!');
+    } else {
+      toast.error(result.error || 'Erro ao enviar. Tente novamente.');
     }
   };
 
   const handleClose = () => {
     setIsSuccess(false);
-    setFormData({
-      nome: '',
-      email: '',
-      telefone: '',
-      empresa: '',
-      cnpj: '',
-      cargo: '',
-      numeroLicencas: 25,
-      plano: 'starter',
-      comoConheceu: '',
-      mensagem: '',
-      aceitaComunicacao: true,
-      aceitaTermos: false,
-    });
-    setErrors({});
+    setStep('form');
     onClose();
   };
 
-  if (isSuccess) {
-    return (
-      <Dialog open={isOpen} onOpenChange={handleClose}>
-        <DialogContent className="sm:max-w-md">
-          <div className="text-center py-8">
-            <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
-              <Check className="h-8 w-8 text-success" />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Obrigado pelo interesse!</h3>
-            <p className="text-muted-foreground mb-6">
-              Nossa equipe entrará em contato em até 24 horas úteis.
-            </p>
-            <Button onClick={handleClose} className="bg-primary hover:bg-primary-dark">
-              Fechar
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-    );
-  }
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      handleClose();
+    }
+  };
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle>Solicite uma Proposta Personalizada</DialogTitle>
-          <DialogDescription>
-            Preencha os dados abaixo e nossa equipe entrará em contato.
-          </DialogDescription>
-        </DialogHeader>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2">
-              <Label htmlFor="nome">Nome Completo *</Label>
-              <Input
-                id="nome"
-                value={formData.nome}
-                onChange={(e) => handleInputChange('nome', e.target.value)}
-                placeholder="João Silva"
-                className={errors.nome ? 'border-destructive' : ''}
-              />
-              {errors.nome && <p className="text-xs text-destructive mt-1">{errors.nome}</p>}
-            </div>
-
-            <div>
-              <Label htmlFor="email">Email Corporativo *</Label>
-              <Input
-                id="email"
-                type="email"
-                value={formData.email}
-                onChange={(e) => handleInputChange('email', e.target.value)}
-                placeholder="joao@empresa.com.br"
-                className={errors.email ? 'border-destructive' : ''}
-              />
-              {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
-            </div>
-
-            <div>
-              <Label htmlFor="telefone">WhatsApp *</Label>
-              <Input
-                id="telefone"
-                value={formData.telefone}
-                onChange={(e) => handleInputChange('telefone', formatPhone(e.target.value))}
-                placeholder="(11) 99999-9999"
-                maxLength={15}
-                className={errors.telefone ? 'border-destructive' : ''}
-              />
-              {errors.telefone && <p className="text-xs text-destructive mt-1">{errors.telefone}</p>}
-            </div>
-
-            <div>
-              <Label htmlFor="empresa">Empresa *</Label>
-              <Input
-                id="empresa"
-                value={formData.empresa}
-                onChange={(e) => handleInputChange('empresa', e.target.value)}
-                placeholder="Empresa XYZ Ltda"
-                className={errors.empresa ? 'border-destructive' : ''}
-              />
-              {errors.empresa && <p className="text-xs text-destructive mt-1">{errors.empresa}</p>}
-            </div>
-
-            <div>
-              <Label htmlFor="cnpj">CNPJ</Label>
-              <Input
-                id="cnpj"
-                value={formData.cnpj}
-                onChange={(e) => handleInputChange('cnpj', formatCNPJ(e.target.value))}
-                placeholder="12.345.678/0001-99"
-                maxLength={18}
-              />
-            </div>
-
-            <div className="col-span-2">
-              <Label htmlFor="cargo">Cargo</Label>
-              <Input
-                id="cargo"
-                value={formData.cargo}
-                onChange={(e) => handleInputChange('cargo', e.target.value)}
-                placeholder="Gerente de TI"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="licencas">Número de Licenças *</Label>
-              <Input
-                id="licencas"
-                type="number"
-                min={1}
-                max={999999}
-                value={formData.numeroLicencas}
-                onChange={(e) => handleInputChange('numeroLicencas', parseInt(e.target.value) || 1)}
-                className={errors.numeroLicencas ? 'border-destructive' : ''}
-              />
-              {errors.numeroLicencas && <p className="text-xs text-destructive mt-1">{errors.numeroLicencas}</p>}
-            </div>
-
-            <div>
-              <Label htmlFor="plano">Plano Selecionado *</Label>
-              <Select
-                value={formData.plano}
-                onValueChange={(value) => handleInputChange('plano', value)}
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="starter">Starter (1-50)</SelectItem>
-                  <SelectItem value="professional">Professional (51-100)</SelectItem>
-                  <SelectItem value="enterprise">Enterprise (101+)</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* Price Calculator */}
-          <div className="bg-primary/10 rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <Calculator className="h-5 w-5 text-primary" />
-              <span className="font-medium">Cálculo Estimado</span>
-            </div>
-            <div className="text-2xl font-bold text-foreground">
-              {formData.numeroLicencas} licenças × R$ {planPrices[formData.plano]?.price.toFixed(2)} ={' '}
-              <span className="text-primary">
-                R$ {calculatedTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês
-              </span>
-            </div>
-          </div>
-
-          <div>
-            <Label htmlFor="comoConheceu">Como nos conheceu?</Label>
-            <Select
-              value={formData.comoConheceu}
-              onValueChange={(value) => handleInputChange('comoConheceu', value)}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Selecione..." />
-              </SelectTrigger>
-              <SelectContent>
-                {comoConheceuOptions.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div>
-            <Label htmlFor="mensagem">Mensagem Adicional</Label>
-            <Textarea
-              id="mensagem"
-              value={formData.mensagem}
-              onChange={(e) => handleInputChange('mensagem', e.target.value)}
-              placeholder="Preciso de uma demonstração da plataforma..."
-              rows={3}
-            />
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-start gap-2">
-              <Checkbox
-                id="comunicacao"
-                checked={formData.aceitaComunicacao}
-                onCheckedChange={(checked) => handleInputChange('aceitaComunicacao', checked as boolean)}
-              />
-              <Label htmlFor="comunicacao" className="text-sm leading-tight cursor-pointer">
-                Aceito receber comunicações da NinjaOne
-              </Label>
-            </div>
-            
-            <div className="flex items-start gap-2">
-              <Checkbox
-                id="termos"
-                checked={formData.aceitaTermos}
-                onCheckedChange={(checked) => handleInputChange('aceitaTermos', checked as boolean)}
-              />
-              <Label htmlFor="termos" className="text-sm leading-tight cursor-pointer">
-                Li e aceito os{' '}
-                <a href="/ninjaone/termos" className="text-primary underline">
-                  Termos de Uso
-                </a>{' '}
-                e{' '}
-                <a href="/ninjaone/privacidade" className="text-primary underline">
-                  Política de Privacidade
-                </a> *
-              </Label>
-            </div>
-            {errors.aceitaTermos && <p className="text-xs text-destructive">{errors.aceitaTermos}</p>}
-          </div>
-
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full bg-primary hover:bg-primary-dark"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={handleBackdropClick}
+          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ duration: 0.2 }}
+            className="bg-card rounded-2xl shadow-large max-w-lg w-full max-h-[90vh] overflow-y-auto"
           >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Enviando...
-              </>
+            {isSuccess ? (
+              // Success State
+              <div className="p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
+                  <Check className="h-8 w-8 text-success" />
+                </div>
+                <h3 className="text-xl font-bold text-card-foreground mb-2">
+                  Obrigado pelo interesse!
+                </h3>
+                <p className="text-muted-foreground mb-6">
+                  Nossa equipe entrará em contato em até 24 horas úteis.
+                </p>
+                <button
+                  onClick={handleClose}
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 px-8 rounded-lg transition-colors"
+                >
+                  Fechar
+                </button>
+              </div>
             ) : (
-              'Enviar Solicitação'
+              <>
+                {/* Header */}
+                <div className="p-6 border-b border-border">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <Calculator className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h2 className="text-xl font-bold text-card-foreground">
+                          {step === 'form' ? 'Seus Dados' : 'Detalhes do Projeto'}
+                        </h2>
+                        <p className="text-muted-foreground text-sm">
+                          {step === 'form' 
+                            ? 'Passo 1 de 2 - Informações básicas'
+                            : 'Passo 2 de 2 - Configuração'}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={handleClose}
+                      className="p-2 hover:bg-secondary rounded-lg transition-colors"
+                      aria-label="Fechar"
+                    >
+                      <X className="w-5 h-5 text-muted-foreground" />
+                    </button>
+                  </div>
+
+                  {/* Progress indicator */}
+                  <div className="flex gap-2 mt-4">
+                    <div className={`h-1 flex-1 rounded-full transition-colors ${step === 'form' ? 'bg-primary' : 'bg-primary'}`} />
+                    <div className={`h-1 flex-1 rounded-full transition-colors ${step === 'details' ? 'bg-primary' : 'bg-border'}`} />
+                  </div>
+                </div>
+
+                {/* Form */}
+                <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                  {step === 'form' ? (
+                    <>
+                      {/* Nome */}
+                      <div>
+                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                          Nome Completo *
+                        </label>
+                        <div className="relative">
+                          <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                          <input
+                            type="text"
+                            value={formData.nome}
+                            onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
+                            className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                       focus:border-primary focus:outline-none transition bg-background
+                                       text-card-foreground placeholder:text-muted-foreground"
+                            placeholder="Seu nome completo"
+                            required
+                            autoFocus={!storedLead}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Email */}
+                      <div>
+                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                          E-mail Corporativo *
+                        </label>
+                        <div className="relative">
+                          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                          <input
+                            type="email"
+                            value={formData.email}
+                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                       focus:border-primary focus:outline-none transition bg-background
+                                       text-card-foreground placeholder:text-muted-foreground"
+                            placeholder="joao@empresa.com.br"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      {/* WhatsApp */}
+                      <div>
+                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                          WhatsApp *
+                        </label>
+                        <div className="relative">
+                          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                          <input
+                            type="tel"
+                            value={formData.telefone}
+                            onChange={(e) => setFormData({ ...formData, telefone: formatPhone(e.target.value) })}
+                            className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                       focus:border-primary focus:outline-none transition bg-background
+                                       text-card-foreground placeholder:text-muted-foreground"
+                            placeholder="(11) 99999-9999"
+                            maxLength={15}
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      {/* Empresa */}
+                      <div>
+                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                          Empresa *
+                        </label>
+                        <div className="relative">
+                          <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                          <input
+                            type="text"
+                            value={formData.empresa}
+                            onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
+                            className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                       focus:border-primary focus:outline-none transition bg-background
+                                       text-card-foreground placeholder:text-muted-foreground"
+                            placeholder="Nome da empresa"
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      {/* Continue Button */}
+                      <button
+                        type="button"
+                        onClick={handleContinue}
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground 
+                                   font-semibold py-3 rounded-lg transition-colors"
+                      >
+                        Continuar
+                      </button>
+
+                      {storedLead && (
+                        <p className="text-center text-muted-foreground text-xs">
+                          ✓ Seus dados foram lembrados automaticamente
+                        </p>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      {/* CNPJ */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            CNPJ
+                          </label>
+                          <input
+                            type="text"
+                            value={formData.cnpj}
+                            onChange={(e) => setFormData({ ...formData, cnpj: formatCNPJ(e.target.value) })}
+                            className="w-full px-4 py-3 border-2 border-border rounded-lg 
+                                       focus:border-primary focus:outline-none transition bg-background
+                                       text-card-foreground placeholder:text-muted-foreground"
+                            placeholder="00.000.000/0000-00"
+                            maxLength={18}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            Cargo
+                          </label>
+                          <div className="relative">
+                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                            <input
+                              type="text"
+                              value={formData.cargo}
+                              onChange={(e) => setFormData({ ...formData, cargo: e.target.value })}
+                              className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                         focus:border-primary focus:outline-none transition bg-background
+                                         text-card-foreground placeholder:text-muted-foreground"
+                              placeholder="Gerente de TI"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Licenses and Plan */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            Nº de Licenças *
+                          </label>
+                          <div className="relative">
+                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                            <input
+                              type="number"
+                              min={1}
+                              max={999999}
+                              value={formData.numeroLicencas}
+                              onChange={(e) => setFormData({ ...formData, numeroLicencas: parseInt(e.target.value) || 1 })}
+                              className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                         focus:border-primary focus:outline-none transition bg-background
+                                         text-card-foreground"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            Plano
+                          </label>
+                          <Select
+                            value={formData.plano}
+                            onValueChange={(value) => setFormData({ ...formData, plano: value })}
+                          >
+                            <SelectTrigger className="h-[50px] bg-background">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="starter">Starter (1-50)</SelectItem>
+                              <SelectItem value="professional">Professional (51-100)</SelectItem>
+                              <SelectItem value="enterprise">Enterprise (101+)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      {/* Price Calculator */}
+                      <div className="bg-primary/10 rounded-lg p-4">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Calculator className="h-5 w-5 text-primary" />
+                          <span className="font-medium text-card-foreground">Estimativa Mensal</span>
+                        </div>
+                        <div className="text-lg font-bold text-card-foreground">
+                          {formData.numeroLicencas} licenças × R$ {planPrices[formData.plano]?.price.toFixed(2)}
+                        </div>
+                        <div className="text-2xl font-bold text-primary">
+                          R$ {calculatedTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          + {planPrices[formData.plano]?.visits}
+                        </p>
+                      </div>
+
+                      {/* Como conheceu */}
+                      <div>
+                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                          Como nos conheceu?
+                        </label>
+                        <Select
+                          value={formData.comoConheceu}
+                          onValueChange={(value) => setFormData({ ...formData, comoConheceu: value })}
+                        >
+                          <SelectTrigger className="bg-background">
+                            <SelectValue placeholder="Selecione..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {comoConheceuOptions.map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {/* Buttons */}
+                      <div className="flex gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setStep('form')}
+                          className="flex-1 border-2 border-border text-card-foreground font-semibold 
+                                     py-3 rounded-lg hover:bg-secondary transition-colors"
+                        >
+                          Voltar
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={isLoading}
+                          className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground 
+                                     font-semibold py-3 rounded-lg transition-colors disabled:opacity-50
+                                     flex items-center justify-center gap-2"
+                        >
+                          {isLoading ? (
+                            <>
+                              <Loader2 className="w-5 h-5 animate-spin" />
+                              Enviando...
+                            </>
+                          ) : (
+                            'Enviar Solicitação'
+                          )}
+                        </button>
+                      </div>
+
+                      {/* Terms */}
+                      <p className="text-center text-muted-foreground text-xs">
+                        Ao enviar, você concorda com nossos{' '}
+                        <a href="/ninjaone/termos" className="text-primary hover:underline">
+                          Termos
+                        </a>
+                        {' '}e{' '}
+                        <a href="/ninjaone/privacidade" className="text-primary hover:underline">
+                          Privacidade
+                        </a>
+                      </p>
+                    </>
+                  )}
+                </form>
+              </>
             )}
-          </Button>
-        </form>
-      </DialogContent>
-    </Dialog>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

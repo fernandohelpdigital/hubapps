@@ -33,7 +33,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
                       scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
 
       {/* Icon */}
-      <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-primary to-primary-dark 
+      <div className="w-16 h-16 rounded-xl bg-primary-dark 
                       flex items-center justify-center text-primary-foreground mb-6
                       group-hover:scale-105 transition-transform">
         <IconComponent size={32} />

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Menu, X, ChevronLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ninjaOneLogo from '@/assets/ninjaone-logo.png';
 
 const navLinks = [
   { label: 'Início', href: '/ninjaone' },
@@ -36,11 +37,12 @@ const NinjaOneHeader = () => {
               <ChevronLeft className="h-4 w-4" />
               <span className="hidden sm:inline">Hub</span>
             </Link>
-            <Link to="/ninjaone" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="font-bold text-white text-lg">N</span>
-              </div>
-              <span className="font-logo text-xl text-white">NinjaOne</span>
+            <Link to="/ninjaone" className="flex items-center">
+              <img 
+                src={ninjaOneLogo} 
+                alt="NinjaOne" 
+                className="h-8 w-auto"
+              />
             </Link>
           </div>
 

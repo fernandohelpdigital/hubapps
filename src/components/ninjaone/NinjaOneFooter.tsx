@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Linkedin, Twitter, Youtube, Mail } from 'lucide-react';
+import ninjaOneLogo from '@/assets/ninjaone-logo.png';
 
 const footerLinks = {
   produto: [
@@ -36,11 +37,12 @@ const NinjaOneFooter = () => {
         <div className="grid md:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="md:col-span-2">
-            <Link to="/ninjaone" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="font-bold text-white text-lg">N</span>
-              </div>
-              <span className="font-logo text-xl text-white">NinjaOne</span>
+            <Link to="/ninjaone" className="flex items-center mb-4">
+              <img 
+                src={ninjaOneLogo} 
+                alt="NinjaOne" 
+                className="h-10 w-auto"
+              />
             </Link>
             <p className="text-gray-400 text-sm mb-4 max-w-xs">
               Plataforma líder mundial em gerenciamento automatizado de endpoints para empresas de todos os tamanhos.

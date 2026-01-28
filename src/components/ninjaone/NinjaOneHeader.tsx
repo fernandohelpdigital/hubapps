@@ -24,7 +24,7 @@ const NinjaOneHeader = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[hsl(var(--ninjaone-dark))]/95 backdrop-blur-md border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[hsl(var(--dark))]/95 backdrop-blur-md border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Back to Hub + Logo */}
@@ -37,7 +37,7 @@ const NinjaOneHeader = () => {
               <span className="hidden sm:inline">Hub</span>
             </Link>
             <Link to="/ninjaone" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[hsl(var(--ninjaone-primary))] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                 <span className="font-bold text-white text-lg">N</span>
               </div>
               <span className="font-logo text-xl text-white">NinjaOne</span>
@@ -52,7 +52,7 @@ const NinjaOneHeader = () => {
                 to={link.href}
                 className={`text-sm font-medium transition-colors ${
                   isActive(link.href)
-                    ? 'text-[hsl(var(--ninjaone-primary))]'
+                    ? 'text-primary'
                     : 'text-white/70 hover:text-white'
                 }`}
               >
@@ -65,7 +65,7 @@ const NinjaOneHeader = () => {
           <div className="hidden md:block">
             <Button 
               asChild
-              className="bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90 text-white"
+              className="bg-primary hover:bg-primary-dark text-white"
             >
               <Link to="/ninjaone/planos">Ver Planos</Link>
             </Button>
@@ -88,7 +88,7 @@ const NinjaOneHeader = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[hsl(var(--ninjaone-dark))] border-t border-white/10"
+            className="md:hidden bg-[hsl(var(--dark))] border-t border-white/10"
           >
             <nav className="px-4 py-4 space-y-2">
               {navLinks.map((link) => (
@@ -98,7 +98,7 @@ const NinjaOneHeader = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`block px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isActive(link.href)
-                      ? 'bg-[hsl(var(--ninjaone-primary))]/20 text-[hsl(var(--ninjaone-primary))]'
+                      ? 'bg-primary/20 text-primary'
                       : 'text-white/70 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -108,7 +108,7 @@ const NinjaOneHeader = () => {
               <div className="pt-2">
                 <Button 
                   asChild
-                  className="w-full bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90 text-white"
+                  className="w-full bg-primary hover:bg-primary-dark text-white"
                 >
                   <Link to="/ninjaone/planos" onClick={() => setIsMobileMenuOpen(false)}>
                     Ver Planos

@@ -59,8 +59,8 @@ const NinjaOneIndex = () => {
       <NinjaOneHeader />
       
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[hsl(var(--ninjaone-dark))] text-white pt-24 pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(217_100%_50%/0.2)_0%,transparent_50%)]" />
+      <section className="relative overflow-hidden bg-[hsl(var(--dark))] text-white pt-24 pb-20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.2)_0%,transparent_50%)]" />
         <div className="section-container relative">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div 
@@ -71,7 +71,7 @@ const NinjaOneIndex = () => {
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 Simplifique a Gestão de TI com{' '}
-                <span className="text-[hsl(var(--ninjaone-primary))]">NinjaOne</span>
+                <span className="text-primary">NinjaOne</span>
               </h1>
               <p className="text-lg md:text-xl text-gray-300 max-w-xl">
                 Plataforma Unificada de Operações de TI para Monitoramento, Segurança e Controle de Endpoints
@@ -80,7 +80,7 @@ const NinjaOneIndex = () => {
                 <Button 
                   asChild
                   size="lg"
-                  className="bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90 text-white font-semibold px-8"
+                  className="bg-primary hover:bg-primary-dark text-white font-semibold px-8"
                 >
                   <Link to="/ninjaone/planos">
                     Conheça Nossos Planos
@@ -103,8 +103,8 @@ const NinjaOneIndex = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-[hsl(var(--ninjaone-primary))]/20 to-transparent rounded-2xl p-1">
-                <div className="bg-[hsl(var(--ninjaone-dark))] rounded-xl p-6 border border-[hsl(var(--ninjaone-primary))]/30">
+              <div className="bg-gradient-to-br from-primary/20 to-transparent rounded-2xl p-1">
+                <div className="bg-[hsl(var(--dark))] rounded-xl p-6 border border-primary/30">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="w-3 h-3 rounded-full bg-red-500" />
                     <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -112,17 +112,17 @@ const NinjaOneIndex = () => {
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5">
-                      <Monitor className="h-5 w-5 text-[hsl(var(--ninjaone-primary))]" />
+                      <Monitor className="h-5 w-5 text-primary" />
                       <span className="text-sm">120 Endpoints Monitorados</span>
                       <span className="ml-auto text-xs text-green-400">● Online</span>
                     </div>
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5">
-                      <Shield className="h-5 w-5 text-[hsl(var(--ninjaone-secondary))]" />
+                      <Shield className="h-5 w-5 text-success" />
                       <span className="text-sm">15 Patches Pendentes</span>
                       <span className="ml-auto text-xs text-yellow-400">● Atenção</span>
                     </div>
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5">
-                      <Zap className="h-5 w-5 text-[hsl(var(--ninjaone-accent))]" />
+                      <Zap className="h-5 w-5 text-warning" />
                       <span className="text-sm">CPU Média: 45%</span>
                       <span className="ml-auto text-xs text-green-400">● Normal</span>
                     </div>
@@ -155,8 +155,8 @@ const NinjaOneIndex = () => {
               viewport={{ once: true }}
               className="bg-card rounded-xl p-6 border border-border card-hover"
             >
-              <div className="w-14 h-14 rounded-xl bg-[hsl(var(--ninjaone-primary))]/10 flex items-center justify-center mb-4">
-                <benefit.icon className="h-7 w-7 text-[hsl(var(--ninjaone-primary))]" />
+              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <benefit.icon className="h-7 w-7 text-primary" />
               </div>
               <h3 className="text-xl font-semibold text-foreground mb-2">{benefit.title}</h3>
               <p className="text-muted-foreground">{benefit.description}</p>
@@ -166,7 +166,7 @@ const NinjaOneIndex = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-[hsl(var(--ninjaone-dark))] text-white py-16">
+      <section className="bg-[hsl(var(--dark))] text-white py-16">
         <div className="section-container py-0">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -178,7 +178,7 @@ const NinjaOneIndex = () => {
                 viewport={{ once: true }}
                 className="text-center"
               >
-                <stat.icon className="h-8 w-8 text-[hsl(var(--ninjaone-primary))] mx-auto mb-3" />
+                <stat.icon className="h-8 w-8 text-primary mx-auto mb-3" />
                 <div className="text-3xl md:text-4xl font-bold mb-1">{stat.value}</div>
                 <div className="text-gray-400 text-sm">{stat.label}</div>
               </motion.div>
@@ -208,8 +208,8 @@ const NinjaOneIndex = () => {
               viewport={{ once: true }}
               className="flex gap-4 p-4 rounded-lg hover:bg-muted/50 transition-colors"
             >
-              <div className="w-10 h-10 shrink-0 rounded-lg bg-[hsl(var(--ninjaone-primary))]/10 flex items-center justify-center">
-                <feature.icon className="h-5 w-5 text-[hsl(var(--ninjaone-primary))]" />
+              <div className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
+                <feature.icon className="h-5 w-5 text-primary" />
               </div>
               <div>
                 <h3 className="font-semibold text-foreground mb-1">{feature.title}</h3>
@@ -221,12 +221,12 @@ const NinjaOneIndex = () => {
       </section>
 
       {/* LATAM Expansion Section */}
-      <section className="bg-gradient-to-br from-[hsl(var(--ninjaone-primary))]/10 to-transparent py-16">
+      <section className="bg-gradient-to-br from-primary/10 to-transparent py-16">
         <div className="section-container py-0">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Expandindo na <span className="text-[hsl(var(--ninjaone-primary))]">América Latina</span>
+                Expandindo na <span className="text-primary">América Latina</span>
               </h2>
               <ul className="space-y-4">
                 {[
@@ -236,7 +236,7 @@ const NinjaOneIndex = () => {
                   'Conformidade com regulamentações locais'
                 ].map((item, index) => (
                   <li key={index} className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-[hsl(var(--ninjaone-secondary))] flex items-center justify-center">
+                    <div className="w-6 h-6 rounded-full bg-success flex items-center justify-center">
                       <ChevronRight className="h-4 w-4 text-white" />
                     </div>
                     <span className="text-foreground">{item}</span>
@@ -246,8 +246,8 @@ const NinjaOneIndex = () => {
             </div>
             <div className="flex justify-center">
               <div className="relative">
-                <div className="w-64 h-64 rounded-full bg-[hsl(var(--ninjaone-primary))]/20 flex items-center justify-center">
-                  <Globe className="h-32 w-32 text-[hsl(var(--ninjaone-primary))]" />
+                <div className="w-64 h-64 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Globe className="h-32 w-32 text-primary" />
                 </div>
               </div>
             </div>
@@ -266,7 +266,7 @@ const NinjaOneIndex = () => {
         <Button 
           asChild
           size="lg"
-          className="bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90 text-white font-semibold px-10"
+          className="bg-primary hover:bg-primary-dark text-white font-semibold px-10"
         >
           <Link to="/ninjaone/planos">
             Ver Planos e Preços

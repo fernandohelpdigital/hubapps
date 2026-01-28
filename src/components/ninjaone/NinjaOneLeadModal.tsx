@@ -273,18 +273,21 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                <form onSubmit={handleSubmit} className="p-6 space-y-4" autoComplete="on">
                   {step === 'form' ? (
                     <>
                       {/* Nome */}
                       <div>
-                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                        <label htmlFor="ninja-name" className="block text-sm font-medium text-card-foreground mb-2">
                           Nome Completo *
                         </label>
                         <div className="relative">
                           <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                           <input
+                            id="ninja-name"
+                            name="name"
                             type="text"
+                            autoComplete="name"
                             value={formData.nome}
                             onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                             className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
@@ -299,13 +302,16 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
 
                       {/* Email */}
                       <div>
-                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                        <label htmlFor="ninja-email" className="block text-sm font-medium text-card-foreground mb-2">
                           E-mail Corporativo *
                         </label>
                         <div className="relative">
                           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                           <input
+                            id="ninja-email"
+                            name="email"
                             type="email"
+                            autoComplete="email"
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                             className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
@@ -319,13 +325,16 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
 
                       {/* WhatsApp */}
                       <div>
-                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                        <label htmlFor="ninja-phone" className="block text-sm font-medium text-card-foreground mb-2">
                           WhatsApp *
                         </label>
                         <div className="relative">
                           <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                           <input
+                            id="ninja-phone"
+                            name="phone"
                             type="tel"
+                            autoComplete="tel"
                             value={formData.telefone}
                             onChange={(e) => setFormData({ ...formData, telefone: formatPhone(e.target.value) })}
                             className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
@@ -340,13 +349,16 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
 
                       {/* Empresa */}
                       <div>
-                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                        <label htmlFor="ninja-company" className="block text-sm font-medium text-card-foreground mb-2">
                           Empresa *
                         </label>
                         <div className="relative">
                           <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                           <input
+                            id="ninja-company"
+                            name="organization"
                             type="text"
+                            autoComplete="organization"
                             value={formData.empresa}
                             onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
                             className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 

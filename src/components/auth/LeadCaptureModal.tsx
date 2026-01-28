@@ -180,16 +180,19 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                <form onSubmit={handleSubmit} className="p-6 space-y-4" autoComplete="on">
                   {/* Nome */}
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label htmlFor="lead-name" className="block text-sm font-medium text-card-foreground mb-2">
                       Nome Completo *
                     </label>
                     <div className="relative">
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
+                        id="lead-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
                         value={formData.nome}
                         onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
@@ -204,13 +207,16 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
 
                   {/* Email */}
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label htmlFor="lead-email" className="block text-sm font-medium text-card-foreground mb-2">
                       E-mail *
                     </label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
+                        id="lead-email"
+                        name="email"
                         type="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
@@ -224,13 +230,16 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
 
                   {/* WhatsApp */}
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label htmlFor="lead-phone" className="block text-sm font-medium text-card-foreground mb-2">
                       WhatsApp *
                     </label>
                     <div className="relative">
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
+                        id="lead-phone"
+                        name="phone"
                         type="tel"
+                        autoComplete="tel"
                         value={formData.telefone}
                         onChange={(e) => handlePhoneChange(e.target.value)}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
@@ -245,13 +254,16 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
 
                   {/* Empresa */}
                   <div>
-                    <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <label htmlFor="lead-company" className="block text-sm font-medium text-card-foreground mb-2">
                       Empresa
                     </label>
                     <div className="relative">
                       <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
+                        id="lead-company"
+                        name="organization"
                         type="text"
+                        autoComplete="organization"
                         value={formData.empresa}
                         onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 

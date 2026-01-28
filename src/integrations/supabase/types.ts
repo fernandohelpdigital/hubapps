@@ -61,13 +61,14 @@ export type Database = {
           contacted_at: string | null
           converted_at: string | null
           created_at: string | null
+          email: string | null
           id: string
           interest_type: Database["public"]["Enums"]["interest_type"] | null
           metadata: Json | null
           referrer: string | null
           sales_notes: string | null
           status: Database["public"]["Enums"]["interest_status"] | null
-          user_id: string
+          user_id: string | null
           utm_campaign: string | null
           utm_medium: string | null
           utm_source: string | null
@@ -79,13 +80,14 @@ export type Database = {
           contacted_at?: string | null
           converted_at?: string | null
           created_at?: string | null
+          email?: string | null
           id?: string
           interest_type?: Database["public"]["Enums"]["interest_type"] | null
           metadata?: Json | null
           referrer?: string | null
           sales_notes?: string | null
           status?: Database["public"]["Enums"]["interest_status"] | null
-          user_id: string
+          user_id?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null
@@ -97,13 +99,14 @@ export type Database = {
           contacted_at?: string | null
           converted_at?: string | null
           created_at?: string | null
+          email?: string | null
           id?: string
           interest_type?: Database["public"]["Enums"]["interest_type"] | null
           metadata?: Json | null
           referrer?: string | null
           sales_notes?: string | null
           status?: Database["public"]["Enums"]["interest_status"] | null
-          user_id?: string
+          user_id?: string | null
           utm_campaign?: string | null
           utm_medium?: string | null
           utm_source?: string | null

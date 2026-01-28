@@ -26,59 +26,61 @@ const plans: Plan[] = [
     id: 'starter',
     name: 'Starter',
     range: '1 a 50 licenças',
-    price: 'R$ 18,90',
-    priceValue: 18.90,
+    price: 'R$ 26,90',
+    priceValue: 26.90,
     badge: 'Ideal para PMEs',
     icon: Zap,
-    color: 'ninjaone-primary',
+    color: 'primary',
     features: [
-      'Monitoramento em tempo real',
+      'Monitoramento em tempo real 24/7',
       'Patch management automatizado',
-      'Controle remoto',
+      'Controle remoto seguro',
       'Backup de endpoints',
-      'Suporte técnico por email',
+      '1 visita presencial mensal de especialista',
       'Dashboard centralizado',
-      'Alertas e notificações',
+      'Alertas e notificações inteligentes',
+      'Suporte técnico por email',
     ]
   },
   {
     id: 'professional',
     name: 'Professional',
     range: '51 a 100 licenças',
-    price: 'R$ 15,90',
-    priceValue: 15.90,
+    price: 'R$ 22,90',
+    priceValue: 22.90,
     badge: 'Melhor Custo-Benefício',
     icon: Star,
-    color: 'ninjaone-secondary',
+    color: 'success',
     popular: true,
     features: [
       'Tudo do Starter, mais:',
+      '3 visitas presenciais mensais de especialista',
       'Gestão de dispositivos móveis (MDM)',
       'Automação avançada com scripts',
       'Integrações PSA/ITSM',
       'Suporte prioritário 24/7',
       'Relatórios personalizados',
-      'API de integração',
+      'API de integração completa',
     ]
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
     range: '101+ licenças',
-    price: 'R$ 12,90',
-    priceValue: 12.90,
-    badge: 'Escalabilidade Máxima',
+    price: 'R$ 18,90',
+    priceValue: 18.90,
+    badge: 'Escalabilidade Total',
     icon: Crown,
-    color: 'ninjaone-accent',
+    color: 'warning',
     features: [
       'Tudo do Professional, mais:',
-      'Patch Intelligence AI',
-      'Backup SaaS (Dropsuite)',
+      '5+ visitas presenciais mensais de especialista',
+      'Patch Intelligence com IA',
+      'Backup SaaS incluído (Dropsuite)',
       'Gerente de conta dedicado',
       'Onboarding personalizado',
-      'SLA garantido',
-      'Conformidade FedRAMP/GovRAMP',
-      'Treinamento avançado',
+      'SLA garantido de 99,9%',
+      'Treinamento avançado para equipe',
     ]
   }
 ];
@@ -88,12 +90,13 @@ const comparisonFeatures = [
   { name: 'Patch Management', starter: true, professional: true, enterprise: true },
   { name: 'Controle Remoto', starter: true, professional: true, enterprise: true },
   { name: 'Backup de Endpoints', starter: true, professional: true, enterprise: true },
+  { name: 'Visitas Presenciais/Mês', starter: '1', professional: '3', enterprise: '5+' },
   { name: 'MDM (Mobile)', starter: false, professional: true, enterprise: true },
   { name: 'Automação com Scripts', starter: false, professional: true, enterprise: true },
   { name: 'Integrações PSA/ITSM', starter: false, professional: true, enterprise: true },
   { name: 'Patch Intelligence AI', starter: false, professional: false, enterprise: true },
   { name: 'Gerente Dedicado', starter: false, professional: false, enterprise: true },
-  { name: 'SLA Garantido', starter: false, professional: false, enterprise: true },
+  { name: 'SLA Garantido 99,9%', starter: false, professional: false, enterprise: true },
 ];
 
 const faqs = [
@@ -133,7 +136,7 @@ const NinjaOnePlanos = () => {
       <NinjaOneHeader />
       
       {/* Hero */}
-      <section className="bg-[hsl(var(--ninjaone-dark))] text-white pt-24 pb-16">
+      <section className="bg-[hsl(var(--dark))] text-white pt-24 pb-16">
         <div className="section-container py-0">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -161,17 +164,17 @@ const NinjaOnePlanos = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <Card className={`relative h-full flex flex-col ${plan.popular ? 'border-[hsl(var(--ninjaone-secondary))] border-2 shadow-lg' : ''}`}>
+              <Card className={`relative h-full flex flex-col ${plan.popular ? 'border-success border-2 shadow-lg' : ''}`}>
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="bg-[hsl(var(--ninjaone-secondary))] text-white text-xs font-semibold px-4 py-1 rounded-full">
+                    <span className="bg-success text-white text-xs font-semibold px-4 py-1 rounded-full">
                       Mais Popular
                     </span>
                   </div>
                 )}
                 <CardHeader className="text-center pb-4">
-                  <div className={`w-12 h-12 rounded-xl bg-[hsl(var(--${plan.color}))]/10 flex items-center justify-center mx-auto mb-4`}>
-                    <plan.icon className={`h-6 w-6 text-[hsl(var(--${plan.color}))]`} />
+                  <div className={`w-12 h-12 rounded-xl bg-${plan.color}/10 flex items-center justify-center mx-auto mb-4`}>
+                    <plan.icon className={`h-6 w-6 text-${plan.color}`} />
                   </div>
                   <CardTitle className="text-2xl">{plan.name}</CardTitle>
                   <CardDescription>{plan.range}</CardDescription>
@@ -187,7 +190,7 @@ const NinjaOnePlanos = () => {
                   <ul className="space-y-3">
                     {plan.features.map((feature, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <Check className={`h-5 w-5 text-[hsl(var(--${plan.color}))] shrink-0 mt-0.5`} />
+                        <Check className={`h-5 w-5 text-${plan.color} shrink-0 mt-0.5`} />
                         <span className={`text-sm ${feature.startsWith('Tudo do') ? 'font-semibold' : ''}`}>
                           {feature}
                         </span>
@@ -199,8 +202,8 @@ const NinjaOnePlanos = () => {
                   <Button 
                     onClick={() => handleSelectPlan(plan)}
                     className={`w-full ${plan.popular 
-                      ? 'bg-[hsl(var(--ninjaone-secondary))] hover:bg-[hsl(var(--ninjaone-secondary))]/90' 
-                      : 'bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90'
+                      ? 'bg-success hover:bg-success/90' 
+                      : 'bg-primary hover:bg-primary-dark'
                     } text-white`}
                   >
                     {plan.id === 'enterprise' ? 'Falar com Especialista' : 'Começar Agora'}
@@ -223,8 +226,8 @@ const NinjaOnePlanos = () => {
               <tr className="border-b">
                 <th className="text-left py-4 px-4 font-semibold">Recurso</th>
                 <th className="text-center py-4 px-4 font-semibold">Starter</th>
-                <th className="text-center py-4 px-4 font-semibold text-[hsl(var(--ninjaone-secondary))]">Professional</th>
-                <th className="text-center py-4 px-4 font-semibold">Enterprise</th>
+                <th className="text-center py-4 px-4 font-semibold text-success">Professional</th>
+                <th className="text-center py-4 px-4 font-semibold text-warning">Enterprise</th>
               </tr>
             </thead>
             <tbody>
@@ -232,22 +235,28 @@ const NinjaOnePlanos = () => {
                 <tr key={feature.name} className={index % 2 === 0 ? 'bg-muted/30' : ''}>
                   <td className="py-3 px-4 text-sm">{feature.name}</td>
                   <td className="text-center py-3 px-4">
-                    {feature.starter ? (
-                      <Check className="h-5 w-5 text-[hsl(var(--ninjaone-secondary))] mx-auto" />
+                    {typeof feature.starter === 'string' ? (
+                      <span className="font-semibold text-primary">{feature.starter}</span>
+                    ) : feature.starter ? (
+                      <Check className="h-5 w-5 text-primary mx-auto" />
                     ) : (
                       <X className="h-5 w-5 text-muted-foreground/50 mx-auto" />
                     )}
                   </td>
-                  <td className="text-center py-3 px-4 bg-[hsl(var(--ninjaone-secondary))]/5">
-                    {feature.professional ? (
-                      <Check className="h-5 w-5 text-[hsl(var(--ninjaone-secondary))] mx-auto" />
+                  <td className="text-center py-3 px-4 bg-success/5">
+                    {typeof feature.professional === 'string' ? (
+                      <span className="font-semibold text-success">{feature.professional}</span>
+                    ) : feature.professional ? (
+                      <Check className="h-5 w-5 text-success mx-auto" />
                     ) : (
                       <X className="h-5 w-5 text-muted-foreground/50 mx-auto" />
                     )}
                   </td>
-                  <td className="text-center py-3 px-4">
-                    {feature.enterprise ? (
-                      <Check className="h-5 w-5 text-[hsl(var(--ninjaone-secondary))] mx-auto" />
+                  <td className="text-center py-3 px-4 bg-warning/5">
+                    {typeof feature.enterprise === 'string' ? (
+                      <span className="font-semibold text-warning">{feature.enterprise}</span>
+                    ) : feature.enterprise ? (
+                      <Check className="h-5 w-5 text-warning mx-auto" />
                     ) : (
                       <X className="h-5 w-5 text-muted-foreground/50 mx-auto" />
                     )}
@@ -270,7 +279,7 @@ const NinjaOnePlanos = () => {
               <AccordionItem key={index} value={`item-${index}`}>
                 <AccordionTrigger className="text-left">
                   <div className="flex items-center gap-3">
-                    <HelpCircle className="h-5 w-5 text-[hsl(var(--ninjaone-primary))] shrink-0" />
+                    <HelpCircle className="h-5 w-5 text-primary shrink-0" />
                     {faq.question}
                   </div>
                 </AccordionTrigger>

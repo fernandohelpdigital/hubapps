@@ -31,13 +31,13 @@ const socialLinks = [
 
 const NinjaOneFooter = () => {
   return (
-    <footer className="bg-[hsl(var(--ninjaone-dark))] text-white">
+    <footer className="bg-[hsl(var(--dark))] text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-5 gap-8">
           {/* Brand */}
           <div className="md:col-span-2">
             <Link to="/ninjaone" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-[hsl(var(--ninjaone-primary))] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
                 <span className="font-bold text-white text-lg">N</span>
               </div>
               <span className="font-logo text-xl text-white">NinjaOne</span>
@@ -52,7 +52,7 @@ const NinjaOneFooter = () => {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-[hsl(var(--ninjaone-primary))] transition-colors"
+                  className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
                   aria-label={social.label}
                 >
                   <social.icon className="h-4 w-4" />

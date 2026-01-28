@@ -41,9 +41,9 @@ const leadSchema = z.object({
 type LeadFormData = z.infer<typeof leadSchema>;
 
 const planPrices: Record<string, { min: number; max: number; price: number }> = {
-  starter: { min: 1, max: 50, price: 18.90 },
-  professional: { min: 51, max: 100, price: 15.90 },
-  enterprise: { min: 101, max: 999999, price: 12.90 },
+  starter: { min: 1, max: 50, price: 26.90 },
+  professional: { min: 51, max: 100, price: 22.90 },
+  enterprise: { min: 101, max: 999999, price: 18.90 },
 };
 
 const comoConheceuOptions = [
@@ -226,14 +226,14 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
       <Dialog open={isOpen} onOpenChange={handleClose}>
         <DialogContent className="sm:max-w-md">
           <div className="text-center py-8">
-            <div className="w-16 h-16 rounded-full bg-[hsl(var(--ninjaone-secondary))]/20 flex items-center justify-center mx-auto mb-4">
-              <Check className="h-8 w-8 text-[hsl(var(--ninjaone-secondary))]" />
+            <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
+              <Check className="h-8 w-8 text-success" />
             </div>
             <h3 className="text-xl font-bold mb-2">Obrigado pelo interesse!</h3>
             <p className="text-muted-foreground mb-6">
               Nossa equipe entrará em contato em até 24 horas úteis.
             </p>
-            <Button onClick={handleClose} className="bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90">
+            <Button onClick={handleClose} className="bg-primary hover:bg-primary-dark">
               Fechar
             </Button>
           </div>
@@ -358,14 +358,14 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
           </div>
 
           {/* Price Calculator */}
-          <div className="bg-[hsl(var(--ninjaone-primary))]/10 rounded-lg p-4">
+          <div className="bg-primary/10 rounded-lg p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Calculator className="h-5 w-5 text-[hsl(var(--ninjaone-primary))]" />
+              <Calculator className="h-5 w-5 text-primary" />
               <span className="font-medium">Cálculo Estimado</span>
             </div>
             <div className="text-2xl font-bold text-foreground">
               {formData.numeroLicencas} licenças × R$ {planPrices[formData.plano]?.price.toFixed(2)} ={' '}
-              <span className="text-[hsl(var(--ninjaone-primary))]">
+              <span className="text-primary">
                 R$ {calculatedTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês
               </span>
             </div>
@@ -421,11 +421,11 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
               />
               <Label htmlFor="termos" className="text-sm leading-tight cursor-pointer">
                 Li e aceito os{' '}
-                <a href="/ninjaone/termos" className="text-[hsl(var(--ninjaone-primary))] underline">
+                <a href="/ninjaone/termos" className="text-primary underline">
                   Termos de Uso
                 </a>{' '}
                 e{' '}
-                <a href="/ninjaone/privacidade" className="text-[hsl(var(--ninjaone-primary))] underline">
+                <a href="/ninjaone/privacidade" className="text-primary underline">
                   Política de Privacidade
                 </a> *
               </Label>
@@ -436,7 +436,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-[hsl(var(--ninjaone-primary))] hover:bg-[hsl(var(--ninjaone-primary))]/90"
+            className="w-full bg-primary hover:bg-primary-dark"
           >
             {isSubmitting ? (
               <>

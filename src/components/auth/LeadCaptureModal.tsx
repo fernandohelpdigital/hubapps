@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Mail, Phone, Building, User, ExternalLink } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { supabase } from '@/integrations/supabase/client';
+import { X, Mail, Phone, Building, User, ExternalLink, Loader2, Check } from 'lucide-react';
+import { useLeadCapture, LeadData } from '@/hooks/useLeadCapture';
 import { toast } from 'sonner';
 import { App } from '@/types/app';
 
@@ -13,103 +12,110 @@ interface LeadCaptureModalProps {
 }
 
 const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
-  const { user } = useAuth();
-  const [loading, setLoading] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: '',
+  const { storedLead, isLoading, registerInterest, hasInterestIn } = useLeadCapture();
+  const [isSuccess, setIsSuccess] = useState(false);
+  
+  const [formData, setFormData] = useState<LeadData>({
+    nome: '',
     email: '',
-    phone: '',
-    companyName: ''
+    telefone: '',
+    empresa: ''
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  // Pre-fill form with stored lead data
+  useEffect(() => {
+    if (storedLead) {
+      setFormData({
+        nome: storedLead.nome || '',
+        email: storedLead.email || '',
+        telefone: storedLead.telefone || '',
+        empresa: storedLead.empresa || ''
+      });
+    }
+  }, [storedLead]);
 
-    try {
-      if (user) {
-        // Usuário já logado - registrar interesse
-        await registerInterest(user.id);
-      } else {
-        // Novo usuário - criar conta e registrar interesse
-        // Generate cryptographically secure password
-        const randomBytes = new Uint8Array(24);
-        crypto.getRandomValues(randomBytes);
-        const securePassword = Array.from(randomBytes, byte => byte.toString(16).padStart(2, '0')).join('') + 'A1!';
-        
-        const { data: authData, error: authError } = await supabase.auth.signUp({
-          email: formData.email,
-          password: securePassword,
-          options: {
-            emailRedirectTo: window.location.origin,
-            data: {
-              full_name: formData.fullName,
-              phone: formData.phone,
-              company_name: formData.companyName
-            }
-          }
-        });
-
-        if (authError) throw authError;
-
-        if (authData.user) {
-          await registerInterest(authData.user.id);
-        }
-      }
-
-      toast.success('Interesse registrado com sucesso!');
-      
-      // Redirecionar se tiver URL
+  // Check if already has interest - auto-redirect
+  useEffect(() => {
+    if (isOpen && storedLead && hasInterestIn(app.nome)) {
+      // User already registered for this app - just redirect
       if (app.url) {
         window.open(app.url, '_blank');
       } else if (app.whatsapp) {
         const whatsappUrl = `https://wa.me/${app.whatsapp}?text=Olá! Gostaria de saber mais sobre o app ${app.nome}`;
         window.open(whatsappUrl, '_blank');
       }
-      
       onClose();
-    } catch (error: any) {
-      console.error('Error:', error);
-      if (error.message?.includes('already registered')) {
-        toast.error('Este email já está cadastrado. Faça login para continuar.');
-      } else {
-        toast.error(error.message || 'Erro ao processar. Tente novamente.');
-      }
-    } finally {
-      setLoading(false);
+    }
+  }, [isOpen, storedLead, hasInterestIn, app, onClose]);
+
+  const formatPhone = (value: string) => {
+    const digits = value.replace(/\D/g, '');
+    if (digits.length <= 2) return `(${digits}`;
+    if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7, 11)}`;
+  };
+
+  const handlePhoneChange = (value: string) => {
+    const formatted = formatPhone(value);
+    setFormData(prev => ({ ...prev, telefone: formatted }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Validations
+    if (!formData.nome.trim() || formData.nome.length < 2) {
+      toast.error('Por favor, informe seu nome completo');
+      return;
+    }
+
+    if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      toast.error('Por favor, informe um e-mail válido');
+      return;
+    }
+
+    const phoneDigits = formData.telefone.replace(/\D/g, '');
+    if (phoneDigits.length < 10) {
+      toast.error('Por favor, informe um WhatsApp válido');
+      return;
+    }
+
+    const result = await registerInterest(formData, app.id, app.nome);
+
+    if (result.success) {
+      setIsSuccess(true);
+      toast.success('Dados salvos com sucesso!');
+      
+      // Auto-redirect after short delay
+      setTimeout(() => {
+        if (app.url) {
+          window.open(app.url, '_blank');
+        } else if (app.whatsapp) {
+          const whatsappUrl = `https://wa.me/${app.whatsapp}?text=Olá! Gostaria de saber mais sobre o app ${app.nome}`;
+          window.open(whatsappUrl, '_blank');
+        }
+        handleClose();
+      }, 1500);
+    } else {
+      toast.error(result.error || 'Erro ao processar. Tente novamente.');
     }
   };
 
-  const registerInterest = async (userId: string) => {
-    const { error } = await supabase
-      .from('app_interests')
-      .upsert({
-        user_id: userId,
-        app_id: app.id,
-        app_name: app.nome,
-        interest_type: 'access_attempt',
-        referrer: document.referrer || null
-      }, {
-        onConflict: 'user_id,app_id'
-      });
-
-    if (error) throw error;
-
-    // Log de acesso
-    await supabase.from('access_logs').insert({
-      user_id: userId,
-      action: 'app_interest',
-      resource_type: 'app',
-      resource_id: app.id.toString(),
-      metadata: { app_name: app.nome }
-    });
+  const handleClose = () => {
+    setIsSuccess(false);
+    onClose();
   };
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      handleClose();
     }
   };
+
+  // If already registered for this app, don't show modal
+  if (storedLead && hasInterestIn(app.nome)) {
+    return null;
+  }
 
   return (
     <AnimatePresence>
@@ -130,36 +136,51 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
             transition={{ duration: 0.2 }}
             className="bg-card rounded-2xl shadow-large max-w-md w-full overflow-hidden"
           >
-            {/* Header */}
-            <div className="p-6 border-b border-border">
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <ExternalLink className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h2 className="text-xl font-bold text-card-foreground">
-                      Acessar {app.nome}
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                      Preencha seus dados para continuar
-                    </p>
+            {isSuccess ? (
+              // Success State
+              <div className="p-8 text-center">
+                <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
+                  <Check className="h-8 w-8 text-success" />
+                </div>
+                <h3 className="text-xl font-bold text-card-foreground mb-2">
+                  Tudo pronto!
+                </h3>
+                <p className="text-muted-foreground">
+                  Redirecionando você...
+                </p>
+              </div>
+            ) : (
+              <>
+                {/* Header */}
+                <div className="p-6 border-b border-border">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <ExternalLink className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <h2 className="text-xl font-bold text-card-foreground">
+                          Acessar {app.nome}
+                        </h2>
+                        <p className="text-muted-foreground text-sm">
+                          {storedLead 
+                            ? 'Confirme seus dados para continuar' 
+                            : 'Preencha seus dados para continuar'}
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={handleClose}
+                      className="p-2 hover:bg-secondary rounded-lg transition-colors"
+                      aria-label="Fechar"
+                    >
+                      <X className="w-5 h-5 text-muted-foreground" />
+                    </button>
                   </div>
                 </div>
-                <button
-                  onClick={onClose}
-                  className="p-2 hover:bg-secondary rounded-lg transition-colors"
-                  aria-label="Fechar"
-                >
-                  <X className="w-5 h-5 text-muted-foreground" />
-                </button>
-              </div>
-            </div>
 
-            {/* Form */}
-            <form onSubmit={handleSubmit} className="p-6 space-y-4">
-              {!user && (
-                <>
+                {/* Form */}
+                <form onSubmit={handleSubmit} className="p-6 space-y-4">
                   {/* Nome */}
                   <div>
                     <label className="block text-sm font-medium text-card-foreground mb-2">
@@ -169,12 +190,14 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
                       <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
                         type="text"
-                        value={formData.fullName}
-                        onChange={(e) => setFormData({...formData, fullName: e.target.value})}
+                        value={formData.nome}
+                        onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
-                                   focus:border-primary focus:outline-none transition bg-background"
+                                   focus:border-primary focus:outline-none transition bg-background
+                                   text-card-foreground placeholder:text-muted-foreground"
                         placeholder="Seu nome completo"
                         required
+                        autoFocus={!storedLead}
                       />
                     </div>
                   </div>
@@ -189,9 +212,10 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
                       <input
                         type="email"
                         value={formData.email}
-                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
-                                   focus:border-primary focus:outline-none transition bg-background"
+                                   focus:border-primary focus:outline-none transition bg-background
+                                   text-card-foreground placeholder:text-muted-foreground"
                         placeholder="seu@email.com"
                         required
                       />
@@ -207,11 +231,13 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
                         type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                        value={formData.telefone}
+                        onChange={(e) => handlePhoneChange(e.target.value)}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
-                                   focus:border-primary focus:outline-none transition bg-background"
+                                   focus:border-primary focus:outline-none transition bg-background
+                                   text-card-foreground placeholder:text-muted-foreground"
                         placeholder="(11) 99999-9999"
+                        maxLength={15}
                         required
                       />
                     </div>
@@ -226,42 +252,56 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
                       <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                       <input
                         type="text"
-                        value={formData.companyName}
-                        onChange={(e) => setFormData({...formData, companyName: e.target.value})}
+                        value={formData.empresa}
+                        onChange={(e) => setFormData({ ...formData, empresa: e.target.value })}
                         className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
-                                   focus:border-primary focus:outline-none transition bg-background"
+                                   focus:border-primary focus:outline-none transition bg-background
+                                   text-card-foreground placeholder:text-muted-foreground"
                         placeholder="Nome da empresa (opcional)"
                       />
                     </div>
                   </div>
-                </>
-              )}
 
-              {user && (
-                <div className="text-center py-4">
-                  <p className="text-muted-foreground">
-                    Você está logado. Clique abaixo para acessar o app.
+                  {/* Submit */}
+                  <button
+                    type="submit"
+                    disabled={isLoading}
+                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground 
+                               font-semibold py-3 rounded-lg transition-all duration-200 
+                               disabled:opacity-50 disabled:cursor-not-allowed
+                               flex items-center justify-center gap-2"
+                  >
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                        Processando...
+                      </>
+                    ) : (
+                      'Acessar Agora'
+                    )}
+                  </button>
+
+                  {/* Termos */}
+                  <p className="text-center text-muted-foreground text-xs">
+                    Ao continuar, você concorda com nossos{' '}
+                    <a href="/termos" className="text-primary hover:underline">
+                      Termos de Uso
+                    </a>
+                    {' '}e{' '}
+                    <a href="/privacidade" className="text-primary hover:underline">
+                      Política de Privacidade
+                    </a>
                   </p>
-                </div>
-              )}
 
-              {/* Submit */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full btn-primary-gradient py-3 disabled:opacity-50"
-              >
-                {loading ? 'Processando...' : 'Acessar Agora'}
-              </button>
-
-              {/* Termos */}
-              <p className="text-center text-muted-foreground text-xs">
-                Ao continuar, você concorda com nossos{' '}
-                <a href="#" className="text-primary hover:underline">Termos de Uso</a>
-                {' '}e{' '}
-                <a href="#" className="text-primary hover:underline">Política de Privacidade</a>
-              </p>
-            </form>
+                  {/* Hint for returning users */}
+                  {storedLead && (
+                    <p className="text-center text-muted-foreground text-xs mt-2">
+                      ✓ Seus dados foram lembrados automaticamente
+                    </p>
+                  )}
+                </form>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}

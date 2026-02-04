@@ -18,6 +18,9 @@ import ComercialDashboard from "./pages/dashboard/comercial/Index";
 import ComercialPipeline from "./pages/dashboard/comercial/Pipeline";
 import AdminDashboard from "./pages/dashboard/admin/Index";
 
+// Auth pages
+import ResetPassword from "./pages/ResetPassword";
+
 // NinjaOne pages
 import NinjaOneIndex from "./pages/ninjaone/Index";
 import NinjaOnePlanos from "./pages/ninjaone/Planos";
@@ -33,6 +36,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
 
             {/* NinjaOne Routes */}
             <Route path="/ninjaone" element={<NinjaOneIndex />} />

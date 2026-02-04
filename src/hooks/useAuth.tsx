@@ -35,6 +35,7 @@ interface AuthContextType {
   signOut: () => Promise<void>;
   resetPassword: (email: string) => Promise<{ error: Error | null }>;
   updatePassword: (newPassword: string) => Promise<{ error: Error | null }>;
+  refreshProfile: () => Promise<void>;
   hasRole: (role: UserRole['role']) => boolean;
   isAdmin: boolean;
   isFranqueado: boolean;
@@ -183,6 +184,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const isAdmin = hasRole('admin');
   const isFranqueado = hasRole('franqueado');
 
+  const refreshProfile = async () => {
+    if (user) {
+      await fetchProfile(user.id);
+    }
+  };
+
   return (
     <AuthContext.Provider value={{
       user,
@@ -195,6 +202,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       signOut,
       resetPassword,
       updatePassword,
+      refreshProfile,
       hasRole,
       isAdmin,
       isFranqueado

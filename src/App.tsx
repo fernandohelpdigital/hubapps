@@ -27,6 +27,7 @@ import NinjaOnePlanos from "./pages/ninjaone/Planos";
 
 const queryClient = new QueryClient();
 
+// Main App component with all providers
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>

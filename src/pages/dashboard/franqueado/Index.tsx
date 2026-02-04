@@ -80,12 +80,21 @@ export default function FranqueadoDashboard() {
       if (projectsError) throw projectsError;
       setProjects(projectsData || []);
 
-      // Load leads interested in my projects
-      const { data: leadsData, error: leadsError } = await supabase
+      // Load leads interested in my projects (RLS filters automatically, but we add defense-in-depth)
+      const projectNames = projectsData?.map(p => p.name) || [];
+      
+      let leadsQuery = supabase
         .from('app_interests')
         .select('*')
         .order('created_at', { ascending: false })
         .limit(10);
+
+      // Only filter by project names if the franchisee has projects
+      if (projectNames.length > 0) {
+        leadsQuery = leadsQuery.in('app_name', projectNames);
+      }
+
+      const { data: leadsData, error: leadsError } = await leadsQuery;
 
       if (leadsError) throw leadsError;
       setLeads(leadsData || []);

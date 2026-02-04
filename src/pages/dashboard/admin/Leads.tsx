@@ -7,18 +7,26 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { 
   Users, 
-  Mail, 
   Phone, 
   Building2,
   Calendar,
-  Eye,
   Edit2,
   Trash2,
-  Search
+  Search,
+  Download,
+  Globe,
+  ExternalLink
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { EditLeadModal } from '@/components/dashboard/admin/EditLeadModal';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 interface Lead {
   id: string;
@@ -26,6 +34,10 @@ interface Lead {
   email: string | null;
   status: string | null;
   created_at: string | null;
+  referrer: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
   metadata: Record<string, unknown> | null;
 }
 
@@ -41,6 +53,7 @@ export default function AdminLeads() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
   const [editingLead, setEditingLead] = useState<Lead | null>(null);
 
   useEffect(() => {
@@ -57,13 +70,16 @@ export default function AdminLeads() {
 
       if (error) throw error;
       
-      // Map to Lead interface
       const mappedLeads: Lead[] = (data || []).map(item => ({
         id: item.id,
         app_name: item.app_name,
         email: item.email,
         status: item.status,
         created_at: item.created_at,
+        referrer: item.referrer,
+        utm_source: item.utm_source,
+        utm_medium: item.utm_medium,
+        utm_campaign: item.utm_campaign,
         metadata: typeof item.metadata === 'object' && item.metadata !== null 
           ? item.metadata as Record<string, unknown> 
           : null
@@ -96,6 +112,41 @@ export default function AdminLeads() {
     }
   };
 
+  const exportToCSV = () => {
+    const headers = ['Nome', 'Email', 'Telefone', 'Empresa', 'Data de Cadastro', 'Origem', 'App de Interesse', 'Status'];
+    const rows = filteredLeads.map(lead => [
+      String(lead.metadata?.nome || 'Sem nome'),
+      lead.email || '',
+      String(lead.metadata?.telefone || ''),
+      String(lead.metadata?.empresa || ''),
+      lead.created_at ? new Date(lead.created_at).toLocaleDateString('pt-BR') : '',
+      getOrigin(lead),
+      lead.app_name,
+      statusLabels[lead.status || 'new']?.label || 'Novo'
+    ]);
+
+    const csvContent = [headers.join(','), ...rows.map(row => row.map(cell => `"${cell}"`).join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `leads_${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    toast.success('Leads exportados com sucesso!');
+  };
+
+  const getOrigin = (lead: Lead): string => {
+    if (lead.utm_source) return lead.utm_source;
+    if (lead.referrer) {
+      try {
+        const url = new URL(lead.referrer);
+        return url.hostname.replace('www.', '');
+      } catch {
+        return lead.referrer;
+      }
+    }
+    return 'Direto';
+  };
+
   const filteredLeads = leads.filter(lead => {
     const searchLower = searchTerm.toLowerCase();
     const nome = String(lead.metadata?.nome || '').toLowerCase();
@@ -103,10 +154,14 @@ export default function AdminLeads() {
     const empresa = String(lead.metadata?.empresa || '').toLowerCase();
     const app = (lead.app_name || '').toLowerCase();
     
-    return nome.includes(searchLower) || 
+    const matchesSearch = nome.includes(searchLower) || 
            email.includes(searchLower) || 
            empresa.includes(searchLower) ||
            app.includes(searchLower);
+
+    const matchesStatus = statusFilter === 'all' || lead.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
   });
 
   const columns = [
@@ -155,17 +210,32 @@ export default function AdminLeads() {
       }
     },
     {
+      key: 'origin',
+      label: 'Origem',
+      render: (lead: Lead) => (
+        <div className="flex items-center gap-1 text-sm text-muted-foreground">
+          <Globe className="w-3 h-3" />
+          <span>{getOrigin(lead)}</span>
+        </div>
+      )
+    },
+    {
       key: 'interests',
       label: 'Apps de Interesse',
       render: (lead: Lead) => {
         const interests = (lead.metadata?.interests as string[]) || [lead.app_name];
         return (
-          <div className="flex flex-wrap gap-1">
-            {interests.map((app, index) => (
+          <div className="flex flex-wrap gap-1 max-w-[200px]">
+            {interests.slice(0, 3).map((app, index) => (
               <Badge key={index} variant="outline" className="text-xs">
                 {app}
               </Badge>
             ))}
+            {interests.length > 3 && (
+              <Badge variant="secondary" className="text-xs">
+                +{interests.length - 3}
+              </Badge>
+            )}
           </div>
         );
       }
@@ -232,6 +302,10 @@ export default function AdminLeads() {
             </p>
           </div>
           <div className="flex items-center gap-2">
+            <Button variant="outline" onClick={exportToCSV} className="gap-2">
+              <Download className="w-4 h-4" />
+              Exportar CSV
+            </Button>
             <Badge variant="secondary" className="text-base py-1 px-3">
               <Users className="w-4 h-4 mr-1" />
               {leads.length} leads
@@ -239,15 +313,30 @@ export default function AdminLeads() {
           </div>
         </div>
 
-        {/* Search */}
-        <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome, email, empresa ou app..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
-          />
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Buscar por nome, email, empresa ou app..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filtrar por status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos os status</SelectItem>
+              <SelectItem value="new">Novo</SelectItem>
+              <SelectItem value="contacted">Contatado</SelectItem>
+              <SelectItem value="qualified">Qualificado</SelectItem>
+              <SelectItem value="converted">Convertido</SelectItem>
+              <SelectItem value="lost">Perdido</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Table */}

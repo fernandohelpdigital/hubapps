@@ -7,16 +7,25 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { 
   Building2, 
-  Mail, 
   Phone, 
   Calendar,
   FolderKanban,
   Edit2,
-  Search
+  Search,
+  MapPin,
+  ToggleLeft,
+  ToggleRight
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
 import { EditFranqueadoModal } from '@/components/dashboard/admin/EditFranqueadoModal';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 interface Franqueado {
   id: string;
@@ -35,6 +44,7 @@ export default function AdminFranqueados() {
   const [franqueados, setFranqueados] = useState<Franqueado[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
   const [editingFranqueado, setEditingFranqueado] = useState<Franqueado | null>(null);
 
   useEffect(() => {
@@ -44,7 +54,6 @@ export default function AdminFranqueados() {
   const loadFranqueados = async () => {
     setLoading(true);
     try {
-      // Buscar todos os usuários com role franqueado
       const { data: roleData, error: roleError } = await supabase
         .from('user_roles')
         .select('user_id')
@@ -59,7 +68,6 @@ export default function AdminFranqueados() {
 
       const userIds = roleData.map(r => r.user_id);
 
-      // Buscar perfis dos franqueados
       const { data: profilesData, error: profilesError } = await supabase
         .from('profiles')
         .select('*')
@@ -68,14 +76,12 @@ export default function AdminFranqueados() {
 
       if (profilesError) throw profilesError;
 
-      // Buscar contagem de projetos por franqueado
       const { data: projectsData, error: projectsError } = await supabase
         .from('projects')
         .select('owner_id');
 
       if (projectsError) throw projectsError;
 
-      // Contar projetos por owner_id
       const projectCounts: Record<string, number> = {};
       projectsData?.forEach(p => {
         projectCounts[p.owner_id] = (projectCounts[p.owner_id] || 0) + 1;
@@ -95,11 +101,32 @@ export default function AdminFranqueados() {
     }
   };
 
+  const toggleStatus = async (franqueado: Franqueado) => {
+    const newStatus = franqueado.status === 'active' ? 'inactive' : 'active';
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ status: newStatus })
+        .eq('id', franqueado.id);
+
+      if (error) throw error;
+      toast.success(`Franqueado ${newStatus === 'active' ? 'ativado' : 'desativado'} com sucesso`);
+      loadFranqueados();
+    } catch (error) {
+      console.error('Erro ao atualizar status:', error);
+      toast.error('Erro ao atualizar status');
+    }
+  };
+
   const filteredFranqueados = franqueados.filter(f => {
     const searchLower = searchTerm.toLowerCase();
-    return f.full_name?.toLowerCase().includes(searchLower) ||
+    const matchesSearch = f.full_name?.toLowerCase().includes(searchLower) ||
            f.email?.toLowerCase().includes(searchLower) ||
            f.company_name?.toLowerCase().includes(searchLower);
+
+    const matchesStatus = statusFilter === 'all' || f.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
   });
 
   const columns = [
@@ -142,7 +169,8 @@ export default function AdminFranqueados() {
             </div>
           )}
           {(f.city || f.state) && (
-            <div className="text-sm text-muted-foreground">
+            <div className="flex items-center gap-1 text-sm text-muted-foreground">
+              <MapPin className="w-3 h-3" />
               {[f.city, f.state].filter(Boolean).join(' - ')}
             </div>
           )}
@@ -170,7 +198,7 @@ export default function AdminFranqueados() {
     },
     {
       key: 'created_at',
-      label: 'Cadastro',
+      label: 'Adesão',
       render: (f: Franqueado) => (
         <div className="flex items-center gap-1 text-sm text-muted-foreground">
           <Calendar className="w-3 h-3" />
@@ -182,17 +210,36 @@ export default function AdminFranqueados() {
       key: 'actions',
       label: 'Ações',
       render: (f: Franqueado) => (
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          className="h-8 w-8"
-          onClick={(e) => {
-            e.stopPropagation();
-            setEditingFranqueado(f);
-          }}
-        >
-          <Edit2 className="w-4 h-4" />
-        </Button>
+        <div className="flex items-center gap-1">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="h-8 w-8"
+            onClick={(e) => {
+              e.stopPropagation();
+              setEditingFranqueado(f);
+            }}
+            title="Editar"
+          >
+            <Edit2 className="w-4 h-4" />
+          </Button>
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="h-8 w-8"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleStatus(f);
+            }}
+            title={f.status === 'active' ? 'Desativar' : 'Ativar'}
+          >
+            {f.status === 'active' ? (
+              <ToggleRight className="w-4 h-4 text-primary" />
+            ) : (
+              <ToggleLeft className="w-4 h-4 text-muted-foreground" />
+            )}
+          </Button>
+        </div>
       )
     }
   ];
@@ -216,15 +263,27 @@ export default function AdminFranqueados() {
           </div>
         </div>
 
-        {/* Search */}
-        <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Buscar por nome, email ou empresa..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10"
-          />
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+              placeholder="Buscar por nome, email ou empresa..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+          <Select value={statusFilter} onValueChange={setStatusFilter}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Filtrar por status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">Todos os status</SelectItem>
+              <SelectItem value="active">Ativos</SelectItem>
+              <SelectItem value="inactive">Inativos</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Table */}

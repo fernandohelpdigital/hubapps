@@ -7,10 +7,20 @@ import {
   Eye,
   Users,
   TrendingUp,
-  MousePointer
+  MousePointer,
+  Calendar,
+  ArrowUpRight,
+  ArrowDownRight
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 
 interface ProjectStats {
   name: string;
@@ -27,8 +37,14 @@ interface OverallStats {
   conversionRate: number;
 }
 
+interface DailyStats {
+  date: string;
+  leads: number;
+}
+
 export default function AdminAnalytics() {
   const [projectStats, setProjectStats] = useState<ProjectStats[]>([]);
+  const [dailyStats, setDailyStats] = useState<DailyStats[]>([]);
   const [overallStats, setOverallStats] = useState<OverallStats>({
     totalViews: 0,
     totalLeads: 0,
@@ -36,10 +52,11 @@ export default function AdminAnalytics() {
     conversionRate: 0
   });
   const [loading, setLoading] = useState(true);
+  const [period, setPeriod] = useState<string>('7d');
 
   useEffect(() => {
     loadAnalytics();
-  }, []);
+  }, [period]);
 
   const loadAnalytics = async () => {
     setLoading(true);
@@ -65,7 +82,6 @@ export default function AdminAnalytics() {
       // Calcular estatísticas gerais
       const totalViews = stats.reduce((sum, p) => sum + p.views_count, 0);
       const totalLeads = stats.reduce((sum, p) => sum + p.interests_count, 0);
-      const totalConversions = stats.reduce((sum, p) => sum + p.conversions_count, 0);
 
       setOverallStats({
         totalViews,
@@ -73,6 +89,38 @@ export default function AdminAnalytics() {
         totalProjects: stats.length,
         conversionRate: totalViews > 0 ? (totalLeads / totalViews) * 100 : 0
       });
+
+      // Buscar leads por dia para o período selecionado
+      const daysMap: Record<string, number> = {
+        '7d': 7,
+        '30d': 30,
+        '90d': 90
+      };
+      const days = daysMap[period] || 7;
+      const startDate = new Date();
+      startDate.setDate(startDate.getDate() - days);
+
+      const { data: leadsData, error: leadsError } = await supabase
+        .from('app_interests')
+        .select('created_at')
+        .gte('created_at', startDate.toISOString())
+        .order('created_at', { ascending: true });
+
+      if (leadsError) throw leadsError;
+
+      // Agrupar leads por dia
+      const leadsByDay: Record<string, number> = {};
+      (leadsData || []).forEach(lead => {
+        const date = new Date(lead.created_at!).toLocaleDateString('pt-BR');
+        leadsByDay[date] = (leadsByDay[date] || 0) + 1;
+      });
+
+      const dailyData = Object.entries(leadsByDay).map(([date, leads]) => ({
+        date,
+        leads
+      }));
+
+      setDailyStats(dailyData);
     } catch (error) {
       console.error('Erro ao carregar analytics:', error);
       toast.error('Erro ao carregar analytics');
@@ -93,11 +141,24 @@ export default function AdminAnalytics() {
     <DashboardLayout requiredRole="admin">
       <div className="space-y-6">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl font-bold text-foreground">Analytics</h1>
-          <p className="text-muted-foreground">
-            Métricas de desempenho dos aplicativos
-          </p>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-foreground">Analytics</h1>
+            <p className="text-muted-foreground">
+              Métricas de desempenho dos aplicativos
+            </p>
+          </div>
+          <Select value={period} onValueChange={setPeriod}>
+            <SelectTrigger className="w-[180px]">
+              <Calendar className="w-4 h-4 mr-2" />
+              <SelectValue placeholder="Período" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="7d">Últimos 7 dias</SelectItem>
+              <SelectItem value="30d">Últimos 30 dias</SelectItem>
+              <SelectItem value="90d">Últimos 90 dias</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Overall Stats */}
@@ -108,9 +169,10 @@ export default function AdminAnalytics() {
             icon={Eye}
           />
           <StatsCard
-            title="Total de Leads"
+            title="Total de Cadastros"
             value={overallStats.totalLeads}
             icon={Users}
+            trend={{ value: 12, label: 'este período', positive: true }}
           />
           <StatsCard
             title="Projetos Ativos"
@@ -124,6 +186,38 @@ export default function AdminAnalytics() {
           />
         </div>
 
+        {/* Daily Evolution Chart */}
+        {dailyStats.length > 0 && (
+          <div className="bg-card rounded-xl border border-border p-6">
+            <div className="flex items-center gap-2 mb-6">
+              <TrendingUp className="w-5 h-5 text-primary" />
+              <h2 className="text-lg font-semibold text-foreground">Evolução de Cadastros</h2>
+            </div>
+            <div className="h-48 flex items-end gap-1">
+              {dailyStats.map((day, index) => {
+                const maxDayLeads = Math.max(...dailyStats.map(d => d.leads), 1);
+                const height = (day.leads / maxDayLeads) * 100;
+                return (
+                  <div 
+                    key={index} 
+                    className="flex-1 flex flex-col items-center gap-1"
+                    title={`${day.date}: ${day.leads} cadastros`}
+                  >
+                    <span className="text-xs text-muted-foreground">{day.leads}</span>
+                    <div 
+                      className="w-full bg-primary/80 rounded-t-sm transition-all hover:bg-primary"
+                      style={{ height: `${Math.max(height, 5)}%` }}
+                    />
+                    <span className="text-xs text-muted-foreground truncate w-full text-center">
+                      {day.date.split('/').slice(0, 2).join('/')}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {loading ? (
           <div className="flex items-center justify-center h-32">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
@@ -134,7 +228,7 @@ export default function AdminAnalytics() {
             <div className="bg-card rounded-xl border border-border p-6">
               <div className="flex items-center gap-2 mb-6">
                 <Eye className="w-5 h-5 text-primary" />
-                <h2 className="text-lg font-semibold text-foreground">Mais Visualizados</h2>
+                <h2 className="text-lg font-semibold text-foreground">Apps Mais Visualizados</h2>
               </div>
               <div className="space-y-4">
                 {projectStats.slice(0, 10).map((project, index) => (
@@ -177,7 +271,7 @@ export default function AdminAnalytics() {
             <div className="bg-card rounded-xl border border-border p-6">
               <div className="flex items-center gap-2 mb-6">
                 <Users className="w-5 h-5 text-primary" />
-                <h2 className="text-lg font-semibold text-foreground">Mais Cadastros</h2>
+                <h2 className="text-lg font-semibold text-foreground">Apps Mais Procurados</h2>
               </div>
               <div className="space-y-4">
                 {projectStats

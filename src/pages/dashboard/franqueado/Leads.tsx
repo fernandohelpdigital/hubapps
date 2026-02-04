@@ -54,23 +54,42 @@ export default function FranqueadoLeads() {
   const loadLeads = async () => {
     setLoading(true);
     try {
-      // Load leads
-      const { data: interestsData, error: interestsError } = await supabase
+      // First get the franchisee's projects to filter leads (defense-in-depth)
+      const { data: myProjects } = await supabase
+        .from('projects')
+        .select('name')
+        .eq('owner_id', user!.id);
+
+      const projectNames = myProjects?.map(p => p.name) || [];
+
+      // Load leads - RLS will filter automatically, but we add explicit filter for defense-in-depth
+      let query = supabase
         .from('app_interests')
         .select('*')
         .order('created_at', { ascending: false });
 
+      // Only filter by project names if the franchisee has projects
+      if (projectNames.length > 0) {
+        query = query.in('app_name', projectNames);
+      }
+
+      const { data: interestsData, error: interestsError } = await query;
+
       if (interestsError) throw interestsError;
 
       // Load profiles separately for each unique user_id
-      const userIds = [...new Set((interestsData || []).map(i => i.user_id))];
-      const { data: profilesData } = await supabase
-        .from('profiles')
-        .select('id, full_name, email, phone, company_name')
-        .in('id', userIds);
+      const userIds = [...new Set((interestsData || []).map(i => i.user_id).filter(Boolean))];
+      let profilesData: any[] = [];
+      if (userIds.length > 0) {
+        const { data } = await supabase
+          .from('profiles')
+          .select('id, full_name, email, phone, company_name')
+          .in('id', userIds);
+        profilesData = data || [];
+      }
 
       // Map profiles to interests
-      const profileMap = new Map(profilesData?.map(p => [p.id, p]) || []);
+      const profileMap = new Map(profilesData.map(p => [p.id, p]));
       const leadsWithProfiles = (interestsData || []).map(interest => ({
         ...interest,
         profile: profileMap.get(interest.user_id) as Lead['profile']

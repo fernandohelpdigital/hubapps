@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { DashboardLayout } from '@/components/dashboard/DashboardLayout';
 import { StatsCard } from '@/components/dashboard/StatsCard';
 import { DataTable } from '@/components/dashboard/DataTable';
@@ -9,38 +10,40 @@ import {
   TrendingUp, 
   Building2,
   Eye,
-  Shield
+  ArrowRight,
+  Calendar
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 
-interface User {
+interface Lead {
+  id: string;
+  metadata: Record<string, unknown> | null;
+  email: string | null;
+  app_name: string;
+  status: string | null;
+  created_at: string | null;
+}
+
+interface Franqueado {
   id: string;
   full_name: string;
   email: string;
   company_name: string | null;
   status: string | null;
-  created_at: string;
-}
-
-interface Project {
-  id: string;
-  name: string;
-  category: string | null;
-  status: string;
-  views_count: number;
-  created_at: string;
+  created_at: string | null;
 }
 
 export default function AdminDashboard() {
-  const [users, setUsers] = useState<User[]>([]);
-  const [projects, setProjects] = useState<Project[]>([]);
+  const [recentLeads, setRecentLeads] = useState<Lead[]>([]);
+  const [recentFranqueados, setRecentFranqueados] = useState<Franqueado[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
-    totalUsers: 0,
+    totalLeads: 0,
+    totalFranqueados: 0,
     totalProjects: 0,
-    totalViews: 0,
-    activeUsers: 0
+    totalViews: 0
   });
 
   useEffect(() => {
@@ -50,43 +53,70 @@ export default function AdminDashboard() {
   const loadData = async () => {
     setLoading(true);
     try {
-      // Load users (profiles)
-      const { data: usersData, error: usersError } = await supabase
-        .from('profiles')
+      // Load recent leads (app_interests)
+      const { data: leadsData, error: leadsError } = await supabase
+        .from('app_interests')
         .select('*')
         .order('created_at', { ascending: false })
-        .limit(10);
+        .limit(5);
 
-      if (usersError) throw usersError;
-      setUsers(usersData || []);
+      if (leadsError) throw leadsError;
+      
+      const mappedLeads: Lead[] = (leadsData || []).map(item => ({
+        id: item.id,
+        metadata: typeof item.metadata === 'object' && item.metadata !== null 
+          ? item.metadata as Record<string, unknown> 
+          : null,
+        email: item.email,
+        app_name: item.app_name,
+        status: item.status,
+        created_at: item.created_at
+      }));
+      
+      setRecentLeads(mappedLeads);
 
-      // Load projects
-      const { data: projectsData, error: projectsError } = await supabase
-        .from('projects')
-        .select('*')
-        .order('created_at', { ascending: false })
-        .limit(10);
+      // Load franqueados (users with franqueado role)
+      const { data: roleData, error: roleError } = await supabase
+        .from('user_roles')
+        .select('user_id')
+        .eq('role', 'franqueado');
 
-      if (projectsError) throw projectsError;
-      setProjects(projectsData || []);
+      if (roleError) throw roleError;
+
+      if (roleData && roleData.length > 0) {
+        const userIds = roleData.map(r => r.user_id);
+        
+        const { data: franqueadosData, error: franqueadosError } = await supabase
+          .from('profiles')
+          .select('*')
+          .in('id', userIds)
+          .order('created_at', { ascending: false })
+          .limit(5);
+
+        if (franqueadosError) throw franqueadosError;
+        setRecentFranqueados(franqueadosData || []);
+      }
 
       // Calculate stats
-      const { count: usersCount } = await supabase
-        .from('profiles')
+      const { count: leadsCount } = await supabase
+        .from('app_interests')
         .select('*', { count: 'exact', head: true });
 
       const { count: projectsCount } = await supabase
         .from('projects')
         .select('*', { count: 'exact', head: true });
 
+      const { data: projectsData } = await supabase
+        .from('projects')
+        .select('views_count');
+
       const totalViews = projectsData?.reduce((sum, p) => sum + (p.views_count || 0), 0) || 0;
-      const activeUsers = usersData?.filter(u => u.status === 'active').length || 0;
 
       setStats({
-        totalUsers: usersCount || 0,
+        totalLeads: leadsCount || 0,
+        totalFranqueados: roleData?.length || 0,
         totalProjects: projectsCount || 0,
-        totalViews,
-        activeUsers
+        totalViews
       });
     } catch (error) {
       console.error('Erro ao carregar dados:', error);
@@ -95,73 +125,77 @@ export default function AdminDashboard() {
     }
   };
 
-  const userColumns = [
+  const leadColumns = [
     {
-      key: 'user',
-      label: 'Usuário',
-      render: (user: User) => (
+      key: 'lead',
+      label: 'Lead',
+      render: (lead: Lead) => {
+        const nome = String(lead.metadata?.nome || 'Sem nome');
+        return (
+          <div className="flex items-center gap-3">
+            <Avatar className="h-8 w-8">
+              <AvatarFallback className="bg-primary/10 text-primary text-xs">
+                {nome.charAt(0).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            <div>
+              <p className="font-medium text-foreground text-sm">{nome}</p>
+              <p className="text-xs text-muted-foreground">{lead.email || '-'}</p>
+            </div>
+          </div>
+        );
+      }
+    },
+    {
+      key: 'app',
+      label: 'Interesse',
+      render: (lead: Lead) => (
+        <Badge variant="outline" className="text-xs">{lead.app_name}</Badge>
+      )
+    },
+    {
+      key: 'date',
+      label: 'Data',
+      render: (lead: Lead) => (
+        <span className="text-xs text-muted-foreground">
+          {lead.created_at ? new Date(lead.created_at).toLocaleDateString('pt-BR') : '-'}
+        </span>
+      )
+    }
+  ];
+
+  const franqueadoColumns = [
+    {
+      key: 'franqueado',
+      label: 'Franqueado',
+      render: (f: Franqueado) => (
         <div className="flex items-center gap-3">
-          <Avatar className="h-9 w-9">
-            <AvatarFallback className="bg-primary/10 text-primary">
-              {user.full_name?.charAt(0).toUpperCase() || 'U'}
+          <Avatar className="h-8 w-8">
+            <AvatarFallback className="bg-primary/10 text-primary text-xs">
+              {f.full_name?.charAt(0).toUpperCase() || 'F'}
             </AvatarFallback>
           </Avatar>
           <div>
-            <p className="font-medium text-foreground">{user.full_name}</p>
-            <p className="text-sm text-muted-foreground">{user.email}</p>
+            <p className="font-medium text-foreground text-sm">{f.full_name}</p>
+            <p className="text-xs text-muted-foreground">{f.email}</p>
           </div>
         </div>
       )
     },
     {
-      key: 'company_name',
+      key: 'company',
       label: 'Empresa',
-      render: (user: User) => user.company_name || '-'
+      render: (f: Franqueado) => (
+        <span className="text-sm">{f.company_name || '-'}</span>
+      )
     },
     {
       key: 'status',
       label: 'Status',
-      render: (user: User) => (
-        <Badge variant={user.status === 'active' ? 'default' : 'secondary'}>
-          {user.status === 'active' ? 'Ativo' : 'Inativo'}
+      render: (f: Franqueado) => (
+        <Badge variant={f.status === 'active' ? 'default' : 'secondary'} className="text-xs">
+          {f.status === 'active' ? 'Ativo' : 'Inativo'}
         </Badge>
-      )
-    },
-    {
-      key: 'created_at',
-      label: 'Cadastro',
-      render: (user: User) => new Date(user.created_at).toLocaleDateString('pt-BR')
-    }
-  ];
-
-  const projectColumns = [
-    {
-      key: 'name',
-      label: 'Nome',
-      render: (project: Project) => (
-        <span className="font-medium text-foreground">{project.name}</span>
-      )
-    },
-    {
-      key: 'category',
-      label: 'Categoria',
-      render: (project: Project) => project.category || '-'
-    },
-    {
-      key: 'status',
-      label: 'Status',
-      render: (project: Project) => (
-        <Badge variant="outline">{project.status}</Badge>
-      )
-    },
-    {
-      key: 'views_count',
-      label: 'Visualizações',
-      render: (project: Project) => (
-        <div className="flex items-center gap-1">
-          <Eye className="w-4 h-4 text-muted-foreground" />
-          {project.views_count || 0}
-        </div>
       )
     }
   ];
@@ -173,20 +207,25 @@ export default function AdminDashboard() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">Administração</h1>
           <p className="text-muted-foreground">
-            Gerencie usuários, projetos e configurações do sistema.
+            Visão geral de leads, franqueados e projetos.
           </p>
         </div>
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatsCard
-            title="Total de Usuários"
-            value={stats.totalUsers}
+            title="Total de Leads"
+            value={stats.totalLeads}
             icon={Users}
-            trend={{ value: 8, label: 'este mês', positive: true }}
+            trend={{ value: 12, label: 'este mês', positive: true }}
           />
           <StatsCard
-            title="Total de Projetos"
+            title="Franqueados"
+            value={stats.totalFranqueados}
+            icon={Building2}
+          />
+          <StatsCard
+            title="Projetos"
             value={stats.totalProjects}
             icon={FolderKanban}
           />
@@ -195,49 +234,54 @@ export default function AdminDashboard() {
             value={stats.totalViews}
             icon={Eye}
           />
-          <StatsCard
-            title="Usuários Ativos"
-            value={stats.activeUsers}
-            icon={TrendingUp}
-          />
         </div>
 
         {/* Tables Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Recent Users */}
+          {/* Recent Leads */}
           <div className="bg-card rounded-xl border border-border p-6">
-            <h2 className="text-lg font-semibold text-foreground mb-4">
-              Usuários Recentes
-            </h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-foreground">Leads Recentes</h2>
+              <Link to="/dashboard/admin/leads">
+                <Button variant="ghost" size="sm" className="gap-1">
+                  Ver todos <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
             {loading ? (
               <div className="flex items-center justify-center h-32">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
               </div>
             ) : (
               <DataTable
-                data={users}
-                columns={userColumns}
+                data={recentLeads}
+                columns={leadColumns}
                 pageSize={5}
-                emptyMessage="Nenhum usuário encontrado"
+                emptyMessage="Nenhum lead encontrado"
               />
             )}
           </div>
 
-          {/* Recent Projects */}
+          {/* Recent Franqueados */}
           <div className="bg-card rounded-xl border border-border p-6">
-            <h2 className="text-lg font-semibold text-foreground mb-4">
-              Projetos Recentes
-            </h2>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-lg font-semibold text-foreground">Franqueados</h2>
+              <Link to="/dashboard/admin/franqueados">
+                <Button variant="ghost" size="sm" className="gap-1">
+                  Ver todos <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </div>
             {loading ? (
               <div className="flex items-center justify-center h-32">
                 <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
               </div>
             ) : (
               <DataTable
-                data={projects}
-                columns={projectColumns}
+                data={recentFranqueados}
+                columns={franqueadoColumns}
                 pageSize={5}
-                emptyMessage="Nenhum projeto encontrado"
+                emptyMessage="Nenhum franqueado encontrado"
               />
             )}
           </div>

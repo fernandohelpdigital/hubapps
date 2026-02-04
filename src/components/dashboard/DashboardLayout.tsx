@@ -12,12 +12,15 @@ import {
   X,
   ChevronRight,
   Building2,
-  Bell
+  Bell,
+  UserCircle
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { useState as useReactState } from 'react';
+import { EditProfileModal } from '@/components/dashboard/admin/EditProfileModal';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -47,7 +50,7 @@ const menuConfig: Record<string, MenuItem[]> = {
   ],
   admin: [
     { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard/admin' },
-    { icon: Users, label: 'Usuários', href: '/dashboard/admin/usuarios' },
+    { icon: Users, label: 'Leads', href: '/dashboard/admin/leads' },
     { icon: Building2, label: 'Franqueados', href: '/dashboard/admin/franqueados' },
     { icon: FolderKanban, label: 'Projetos', href: '/dashboard/admin/projetos' },
     { icon: BarChart3, label: 'Analytics', href: '/dashboard/admin/analytics' }
@@ -64,6 +67,7 @@ const roleLabels: Record<string, string> = {
 export const DashboardLayout = ({ children, requiredRole }: DashboardLayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileModalOpen, setProfileModalOpen] = useReactState(false);
   const { user, profile, roles, loading, signOut, hasRole, isAdmin, isFranqueado } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -183,14 +187,20 @@ export const DashboardLayout = ({ children, requiredRole }: DashboardLayoutProps
         {/* User Info + Logout */}
         <div className="p-4 border-t border-border">
           {profile && (
-            <div className={cn("flex items-center gap-3 mb-3", !sidebarOpen && "justify-center")}>
+            <div 
+              className={cn(
+                "flex items-center gap-3 mb-3 cursor-pointer hover:bg-muted/50 rounded-lg p-2 -m-2", 
+                !sidebarOpen && "justify-center"
+              )}
+              onClick={() => setProfileModalOpen(true)}
+            >
               <Avatar className="h-10 w-10">
                 <AvatarFallback className="bg-primary text-primary-foreground">
                   {profile.full_name?.charAt(0).toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
               {sidebarOpen && (
-                <div className="overflow-hidden">
+                <div className="overflow-hidden flex-1">
                   <p className="font-semibold text-foreground truncate text-sm">
                     {profile.full_name}
                   </p>
@@ -199,6 +209,7 @@ export const DashboardLayout = ({ children, requiredRole }: DashboardLayoutProps
                   </p>
                 </div>
               )}
+              {sidebarOpen && <UserCircle className="w-4 h-4 text-muted-foreground" />}
             </div>
           )}
           
@@ -334,6 +345,12 @@ export const DashboardLayout = ({ children, requiredRole }: DashboardLayoutProps
           {children}
         </div>
       </main>
+
+      {/* Edit Profile Modal */}
+      <EditProfileModal 
+        open={profileModalOpen} 
+        onClose={() => setProfileModalOpen(false)} 
+      />
     </div>
   );
 };

@@ -17,6 +17,10 @@ import FranqueadoLeads from "./pages/dashboard/franqueado/Leads";
 import ComercialDashboard from "./pages/dashboard/comercial/Index";
 import ComercialPipeline from "./pages/dashboard/comercial/Pipeline";
 import AdminDashboard from "./pages/dashboard/admin/Index";
+import AdminLeads from "./pages/dashboard/admin/Leads";
+import AdminFranqueados from "./pages/dashboard/admin/Franqueados";
+import AdminProjetos from "./pages/dashboard/admin/Projetos";
+import AdminAnalytics from "./pages/dashboard/admin/Analytics";
 
 // Auth pages
 import ResetPassword from "./pages/ResetPassword";
@@ -93,6 +97,26 @@ const App = () => (
             <Route path="/dashboard/admin" element={
               <ProtectedRoute requiredRole="admin">
                 <AdminDashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/admin/leads" element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminLeads />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/admin/franqueados" element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminFranqueados />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/admin/projetos" element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminProjetos />
+              </ProtectedRoute>
+            } />
+            <Route path="/dashboard/admin/analytics" element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminAnalytics />
               </ProtectedRoute>
             } />
 

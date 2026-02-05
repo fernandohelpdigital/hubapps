@@ -60,12 +60,12 @@ export const apps: App[] = [
     descricao: "Controle financeiro simplificado para pequenos negócios",
     descricaoCompleta: "Sistema completo de gestão financeira que simplifica o controle de receitas, despesas, contas a pagar e receber. Interface intuitiva desenvolvida especialmente para empreendedores que não são da área financeira.",
     categoria: "Gestão",
-    status: "disponivel",
+    status: "desenvolvimento",
     icone: "Wallet",
     whatsapp: "5562985139000",
     paraQuemE: "Pequenos e médios empresários, profissionais liberais, clínicas, escritórios e comércios que precisam organizar suas finanças de forma simples e eficiente.",
     oqueFaz: "Controla fluxo de caixa, emite boletos, gerencia contas a pagar e receber, categoriza despesas automaticamente, gera relatórios gerenciais e permite conciliação bancária simplificada.",
-    comoConseguirClientes: "Pergunte: 'Você sabe exatamente quanto lucrou no mês passado?' ou 'Tem controle real sobre todas as contas a receber?'. Ofereça um diagnóstico gratuito da saúde financeira atual e mostre o que está sendo perdido por falta de organização."
+    comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q2 2026. Cadastre-se na lista de espera para ser o primeiro a testar."
   },
   {
     id: 5,
@@ -86,13 +86,12 @@ export const apps: App[] = [
     descricao: "Captação e gestão de leads via WhatsApp",
     descricaoCompleta: "Sistema inteligente de captura de leads que integra formulários, landing pages e WhatsApp. Qualifica leads automaticamente, distribui para vendedores e acompanha toda a jornada até o fechamento.",
     categoria: "Vendas",
-    status: "disponivel",
+    status: "desenvolvimento",
     icone: "Target",
-    url: "https://leadcapture.helpdigitalti.com.br",
     whatsapp: "5562985139000",
     paraQuemE: "Empresas que investem em marketing digital, corretores de imóveis, escolas, academias, clínicas e qualquer negócio que gera leads online e precisa convertê-los em vendas.",
     oqueFaz: "Captura leads de múltiplas fontes, qualifica automaticamente com pontuação, distribui inteligentemente para a equipe, integra com WhatsApp para contato imediato e rastreia toda a jornada até a conversão.",
-    comoConseguirClientes: "Pergunte: 'Quantos leads você recebe por dia e quantos viram clientes?' Mostre a taxa de conversão atual e quanto dinheiro está sendo deixado na mesa. Demonstre como a resposta rápida e automática aumenta conversões."
+    comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q2 2026. Cadastre-se na lista de espera para ser o primeiro a testar."
   },
   {
     id: 7,
@@ -100,26 +99,11 @@ export const apps: App[] = [
     descricao: "Gestão de estoque com alertas inteligentes",
     descricaoCompleta: "Sistema completo de controle de estoque com alertas de ruptura, curva ABC, rastreamento de movimentações, controle de validade e relatórios de giro. Evite perdas e otimize capital parado.",
     categoria: "Operações",
-    status: "disponivel",
+    status: "desenvolvimento",
     icone: "Package",
     whatsapp: "5562985139000",
     paraQuemE: "Comércios, distribuidoras, farmácias, mercados, lojas de autopeças, restaurantes e qualquer negócio que trabalhe com produtos físicos em estoque.",
     oqueFaz: "Controla entradas e saídas, alerta quando produtos estão acabando, identifica itens parados, rastreia validade de perecíveis, gera curva ABC para decisões de compra e oferece relatórios de lucratividade por produto.",
-    comoConseguirClientes: "Mostre quanto o cliente perde com: produtos vencidos no estoque, rupturas que causam vendas perdidas, capital parado em produtos que não giram. Calcule o prejuízo real e mostre como o sistema se paga rapidamente."
-  },
-
-  // ===== APPS EM DESENVOLVIMENTO =====
-  {
-    id: 8,
-    nome: "DocSign",
-    descricao: "Assinatura digital de contratos e documentos",
-    descricaoCompleta: "Plataforma de assinatura eletrônica com validade jurídica para agilizar fechamento de contratos. Envie documentos, colete assinaturas digitais e armazene tudo com segurança certificada.",
-    categoria: "Documentos",
-    status: "desenvolvimento",
-    icone: "FileSignature",
-    whatsapp: "5562985139000",
-    paraQuemE: "Empresas que precisam coletar assinaturas de clientes, funcionários ou parceiros: RH para admissões, vendas para contratos, jurídico para documentos legais.",
-    oqueFaz: "Permite criar, enviar e coletar assinaturas digitais com validade jurídica. Rastreia status de cada documento, envia lembretes automáticos e armazena tudo com certificação digital.",
     comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q2 2026. Cadastre-se na lista de espera para ser o primeiro a testar."
   },
   {
@@ -148,7 +132,6 @@ export const apps: App[] = [
     oqueFaz: "Gerencia todo o funil de vendas, automatiza follow-ups, registra histórico completo de interações, prevê vendas futuras e identifica oportunidades de upsell e cross-sell.",
     comoConseguirClientes: "Em desenvolvimento - Beta fechado em Q2 2026. Vagas limitadas para empresas parceiras testarem antes do lançamento oficial."
   },
-
   // ===== APPS EM BREVE =====
   {
     id: 11,
@@ -162,18 +145,5 @@ export const apps: App[] = [
     paraQuemE: "Gestores e empresários que precisam ter visão consolidada do negócio sem depender de planilhas manuais ou relatórios complexos.",
     oqueFaz: "Integra dados de vendas, financeiro, estoque e marketing em dashboards visuais. Atualização automática, alertas de anomalias e relatórios prontos para apresentações.",
     comoConseguirClientes: "Em breve - Previsão de lançamento Q4 2026. Cadastre seu interesse para receber notificações de lançamento e condições especiais."
-  },
-  {
-    id: 12,
-    nome: "NotaFácil",
-    descricao: "Emissão automática de notas fiscais",
-    descricaoCompleta: "Emissão de NFe, NFSe e NFCe totalmente automatizada e integrada com seu sistema de vendas. Cumprimento fiscal simplificado com envio automático para contabilidade.",
-    categoria: "Fiscal",
-    status: "embreve",
-    icone: "Receipt",
-    whatsapp: "5562985139000",
-    paraQuemE: "Comércios, prestadores de serviço e e-commerces que precisam emitir notas fiscais e querem automatizar esse processo integrando com vendas.",
-    oqueFaz: "Emite notas automaticamente após cada venda, calcula impostos corretamente, envia XML para contabilidade, gerencia certificados digitais e mantém backup de todas as notas.",
-    comoConseguirClientes: "Em breve - Previsão de lançamento Q1 2027. Entre na lista VIP para garantir desconto no primeiro ano de uso."
   }
 ];

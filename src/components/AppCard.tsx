@@ -1,6 +1,7 @@
 import { ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { icons, LucideProps, Box } from 'lucide-react';
+import { icons, LucideProps, Box, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { App, statusConfig } from '@/types/app';
 
 interface AppCardProps {
@@ -12,6 +13,8 @@ interface AppCardProps {
 const AppCard = ({ app, index, onClick }: AppCardProps) => {
   const IconComponent: ComponentType<LucideProps> = (icons as Record<string, ComponentType<LucideProps>>)[app.icone] || Box;
   const status = statusConfig[app.status];
+  const navigate = useNavigate();
+  const hasInternalPage = app.url?.startsWith('/');
 
   return (
     <motion.div
@@ -54,10 +57,23 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
         {app.descricao}
       </p>
 
-      {/* Category */}
-      <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
-        {app.categoria}
-      </span>
+      {/* Category + Saiba Mais */}
+      <div className="flex items-center justify-between">
+        <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
+          {app.categoria}
+        </span>
+        {hasInternalPage && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(app.url!);
+            }}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline transition-colors"
+          >
+            Saiba Mais <ArrowRight className="w-4 h-4" />
+          </button>
+        )}
+      </div>
     </motion.div>
   );
 };

@@ -49,6 +49,9 @@ const App = () => (
             {/* NinjaOne Routes */}
             <Route path="/ninjaone" element={<NinjaOneIndex />} />
             <Route path="/ninjaone/planos" element={<NinjaOnePlanos />} />
+
+            {/* HelpERP Routes */}
+            <Route path="/helperp" element={<HelpERPIndex />} />
             
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={

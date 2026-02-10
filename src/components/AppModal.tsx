@@ -1,6 +1,6 @@
-import { ComponentType } from 'react';
+import { ComponentType, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { icons, LucideProps, Box, X, ExternalLink, MessageCircle, Users, Wrench, Target } from 'lucide-react';
+import { icons, LucideProps, Box, X, ExternalLink, MessageCircle, Users, Wrench, Target, Monitor, Copy, Check } from 'lucide-react';
 import { App, statusConfig } from '@/types/app';
 
 interface AppModalProps {
@@ -11,10 +11,18 @@ interface AppModalProps {
 }
 
 const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
   if (!app) return null;
 
   const IconComponent: ComponentType<LucideProps> = (icons as Record<string, ComponentType<LucideProps>>)[app.icone] || Box;
   const status = statusConfig[app.status];
+
+  const copyToClipboard = (text: string, field: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
@@ -118,6 +126,45 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                     {app.comoConseguirClientes}
                   </p>
                 </div>
+
+                {/* Demo credentials */}
+                {app.demoUrl && app.demoUser && (
+                  <div className="bg-accent/30 border border-accent rounded-xl p-5 mt-6">
+                    <div className="flex items-center gap-3 mb-3">
+                      <Monitor className="w-5 h-5 text-primary" />
+                      <h3 className="font-semibold text-card-foreground">Acessar Demo</h3>
+                    </div>
+                    <div className="space-y-2 pl-8">
+                      <div className="flex items-center justify-between bg-background/80 rounded-lg px-3 py-2">
+                        <div>
+                          <span className="text-xs text-muted-foreground">Usuário</span>
+                          <p className="text-sm font-medium text-card-foreground">{app.demoUser}</p>
+                        </div>
+                        <button onClick={() => copyToClipboard(app.demoUser!, 'user')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">
+                          {copiedField === 'user' ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4 text-muted-foreground" />}
+                        </button>
+                      </div>
+                      <div className="flex items-center justify-between bg-background/80 rounded-lg px-3 py-2">
+                        <div>
+                          <span className="text-xs text-muted-foreground">Senha</span>
+                          <p className="text-sm font-medium text-card-foreground">{app.demoPassword}</p>
+                        </div>
+                        <button onClick={() => copyToClipboard(app.demoPassword!, 'pass')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">
+                          {copiedField === 'pass' ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4 text-muted-foreground" />}
+                        </button>
+                      </div>
+                      <a
+                        href={app.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 mt-2 text-sm font-semibold text-primary hover:underline"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        Abrir Demo
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 

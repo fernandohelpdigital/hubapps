@@ -57,10 +57,23 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
         {app.descricao}
       </p>
 
-      {/* Category */}
-      <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
-        {app.categoria}
-      </span>
+      {/* Category + Saiba Mais */}
+      <div className="flex items-center justify-between">
+        <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
+          {app.categoria}
+        </span>
+        {hasInternalPage && (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              navigate(app.url!);
+            }}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline transition-colors"
+          >
+            Saiba Mais <ArrowRight className="w-4 h-4" />
+          </button>
+        )}
+      </div>
     </motion.div>
   );
 };

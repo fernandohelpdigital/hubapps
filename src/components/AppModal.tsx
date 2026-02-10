@@ -1,4 +1,4 @@
-import { ComponentType } from 'react';
+import { ComponentType, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { icons, LucideProps, Box, X, ExternalLink, MessageCircle, Users, Wrench, Target, Monitor, Copy, Check } from 'lucide-react';
 import { App, statusConfig } from '@/types/app';

@@ -107,6 +107,9 @@ serve(async (req) => {
         })
         .eq('id', existingLead.id);
 
+      // Send email notification for new interest
+      await sendNotificationEmail({ nome, email: emailLower, telefone, empresa, app_name, isUpdate: true, allApps: existingApps });
+
       return new Response(
         JSON.stringify({ 
           success: true, 

@@ -11,10 +11,18 @@ interface AppModalProps {
 }
 
 const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+
   if (!app) return null;
 
   const IconComponent: ComponentType<LucideProps> = (icons as Record<string, ComponentType<LucideProps>>)[app.icone] || Box;
   const status = statusConfig[app.status];
+
+  const copyToClipboard = (text: string, field: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {

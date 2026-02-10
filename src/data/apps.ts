@@ -140,7 +140,7 @@ export const apps: App[] = [
     categoria: "Gestão",
     status: "disponivel",
     icone: "Building2",
-    url: "https://apps.helpdigitalti.com.br",
+    url: "https://erp.helpdigitalti.com.br",
     paraQuemE: "Franqueados HelpDigital, revendedores de software, empresas de TI e profissionais que desejam revender um ERP completo com sua própria marca, gerando receita recorrente com margens de até 70%.",
     oqueFaz: "Oferece customização total de marca (White Label), gestão de licenças, faturamento direto ao cliente final e suporte especializado. Permite revender um sistema de gestão empresarial completo como se fosse seu próprio produto.",
     comoConseguirClientes: "Apresente o ERP como solução própria da sua empresa. Mostre que o cliente terá um sistema completo de gestão com suporte local e personalizado. Use a Central de Vendas (ajuda.vendaerp.com.br) e o portal Aprenda ERP (ajuda.aprendaerp.com.br) para se capacitar e fechar mais contratos."

@@ -10,7 +10,7 @@ export const apps: App[] = [
     categoria: "Gestão",
     status: "disponivel",
     icone: "Building2",
-    url: "https://erp.helpdigitalti.com.br",
+    url: "/helperp",
     demoUrl: "https://erp.helpdigitalti.com.br",
     demoUser: "financeiro@helpdigitalti.com.br",
     demoPassword: "@Demo123",

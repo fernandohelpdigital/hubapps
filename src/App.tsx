@@ -29,6 +29,9 @@ import ResetPassword from "./pages/ResetPassword";
 import NinjaOneIndex from "./pages/ninjaone/Index";
 import NinjaOnePlanos from "./pages/ninjaone/Planos";
 
+// HelpERP pages
+import HelpERPIndex from "./pages/helperp/Index";
+
 const queryClient = new QueryClient();
 
 // Main App component with all providers
@@ -46,6 +49,9 @@ const App = () => (
             {/* NinjaOne Routes */}
             <Route path="/ninjaone" element={<NinjaOneIndex />} />
             <Route path="/ninjaone/planos" element={<NinjaOnePlanos />} />
+
+            {/* HelpERP Routes */}
+            <Route path="/helperp" element={<HelpERPIndex />} />
             
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={

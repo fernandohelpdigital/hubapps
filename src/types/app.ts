@@ -11,6 +11,9 @@ export interface App {
   paraQuemE: string;
   oqueFaz: string;
   comoConseguirClientes: string;
+  demoUrl?: string;
+  demoUser?: string;
+  demoPassword?: string;
 }
 
 export type FilterStatus = 'todos' | 'disponivel' | 'desenvolvimento' | 'embreve';

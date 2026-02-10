@@ -29,6 +29,9 @@ import ResetPassword from "./pages/ResetPassword";
 import NinjaOneIndex from "./pages/ninjaone/Index";
 import NinjaOnePlanos from "./pages/ninjaone/Planos";
 
+// HelpERP pages
+import HelpERPIndex from "./pages/helperp/Index";
+
 const queryClient = new QueryClient();
 
 // Main App component with all providers

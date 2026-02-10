@@ -13,6 +13,8 @@ interface AppCardProps {
 const AppCard = ({ app, index, onClick }: AppCardProps) => {
   const IconComponent: ComponentType<LucideProps> = (icons as Record<string, ComponentType<LucideProps>>)[app.icone] || Box;
   const status = statusConfig[app.status];
+  const navigate = useNavigate();
+  const hasInternalPage = app.url?.startsWith('/');
 
   return (
     <motion.div

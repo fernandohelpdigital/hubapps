@@ -5,8 +5,8 @@ export const apps: App[] = [
   {
     id: 12,
     nome: "HelpERP",
-    descricao: "Sua própria marca de ERP com margens de lucro de até 70%",
-    descricaoCompleta: "Plataforma 100% White Label de gestão empresarial (ERP). Personalize com suas cores e logotipo, fortalecendo sua autoridade perante o cliente final. Transforme sua franquia em uma potência de receita recorrente revendendo a melhor gestão empresarial do mercado.",
+    descricao: "Sistema de gestão empresarial completo para você revender e lucrar até 70%",
+    descricaoCompleta: "O HelpERP é um sistema de gestão empresarial completo que você pode revender para seus clientes com margens de lucro de até 70%. Ofereça uma solução profissional de ERP com módulos financeiro, fiscal, estoque, vendas e muito mais. Gere receita recorrente e fidelize seus clientes com uma ferramenta robusta e fácil de usar.",
     categoria: "Gestão",
     status: "disponivel",
     icone: "Building2",
@@ -14,9 +14,9 @@ export const apps: App[] = [
     demoUrl: "https://erp.helpdigitalti.com.br",
     demoUser: "financeiro@helpdigitalti.com.br",
     demoPassword: "@Demo123",
-    paraQuemE: "Franqueados HelpDigital, revendedores de software, empresas de TI e profissionais que desejam revender um ERP completo com sua própria marca, gerando receita recorrente com margens de até 70%.",
-    oqueFaz: "Oferece customização total de marca (White Label), gestão de licenças, faturamento direto ao cliente final e suporte especializado. Permite revender um sistema de gestão empresarial completo como se fosse seu próprio produto.",
-    comoConseguirClientes: "Apresente o ERP como solução própria da sua empresa. Mostre que o cliente terá um sistema completo de gestão com suporte local e personalizado. Use a Central de Vendas (ajuda.vendaerp.com.br) e o portal Aprenda ERP (ajuda.aprendaerp.com.br) para se capacitar e fechar mais contratos."
+    paraQuemE: "Franqueados HelpDigital e profissionais de TI que querem aumentar seu faturamento revendendo um ERP completo para empresas de todos os portes.",
+    oqueFaz: "Sistema completo de gestão empresarial com módulos de financeiro, fiscal, estoque, vendas, compras, controle de caixa, emissão de notas fiscais e relatórios gerenciais. Tudo o que o cliente precisa para gerenciar o negócio em um só lugar.",
+    comoConseguirClientes: "Mostre ao empresário quanto tempo e dinheiro ele perde sem um sistema de gestão. Ofereça uma demonstração gratuita do HelpERP e destaque os benefícios: controle financeiro, redução de erros e visão completa do negócio. Use a Central de Vendas (ajuda.vendaerp.com.br) para se capacitar."
   },
   {
     id: 0,

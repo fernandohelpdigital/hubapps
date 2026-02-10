@@ -142,6 +142,9 @@ serve(async (req) => {
       );
     }
 
+    // Send email notification
+    await sendNotificationEmail({ nome, email: emailLower, telefone, empresa, app_name, isUpdate: false });
+
     return new Response(
       JSON.stringify({ 
         success: true, 

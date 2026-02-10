@@ -1,6 +1,7 @@
 import { ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { icons, LucideProps, Box } from 'lucide-react';
+import { icons, LucideProps, Box, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { App, statusConfig } from '@/types/app';
 
 interface AppCardProps {

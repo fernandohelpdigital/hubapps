@@ -145,19 +145,6 @@ export const apps: App[] = [
     oqueFaz: "Gerencia todo o funil de vendas, automatiza follow-ups, registra histórico completo de interações, prevê vendas futuras e identifica oportunidades de upsell e cross-sell.",
     comoConseguirClientes: "Em desenvolvimento - Beta fechado em Q2 2026. Vagas limitadas para empresas parceiras testarem antes do lançamento oficial."
   },
-  {
-    id: 12,
-    nome: "HelpERP",
-    descricao: "Sua própria marca de ERP com margens de lucro de até 70%",
-    descricaoCompleta: "Plataforma 100% White Label de gestão empresarial (ERP). Personalize com suas cores e logotipo, fortalecendo sua autoridade perante o cliente final. Transforme sua franquia em uma potência de receita recorrente revendendo a melhor gestão empresarial do mercado.",
-    categoria: "Gestão",
-    status: "disponivel",
-    icone: "Building2",
-    url: "https://erp.helpdigitalti.com.br",
-    paraQuemE: "Franqueados HelpDigital, revendedores de software, empresas de TI e profissionais que desejam revender um ERP completo com sua própria marca, gerando receita recorrente com margens de até 70%.",
-    oqueFaz: "Oferece customização total de marca (White Label), gestão de licenças, faturamento direto ao cliente final e suporte especializado. Permite revender um sistema de gestão empresarial completo como se fosse seu próprio produto.",
-    comoConseguirClientes: "Apresente o ERP como solução própria da sua empresa. Mostre que o cliente terá um sistema completo de gestão com suporte local e personalizado. Use a Central de Vendas (ajuda.vendaerp.com.br) e o portal Aprenda ERP (ajuda.aprendaerp.com.br) para se capacitar e fechar mais contratos."
-  },
   // ===== APPS EM BREVE =====
   {
     id: 11,

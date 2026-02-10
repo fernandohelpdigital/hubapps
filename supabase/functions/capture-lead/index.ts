@@ -28,7 +28,7 @@ async function sendNotificationEmail(data: {
     if (!resendKey) { console.warn("RESEND_API_KEY not configured, skipping email"); return; }
     const resend = new Resend(resendKey);
     const { nome, email, telefone, empresa, app_name, isUpdate, allApps } = data;
-    await resend.emails.send({
+    const result = await resend.emails.send({
       from: "HubApps <onboarding@resend.dev>",
       to: ["fernando.aurelio@gmail.com"],
       subject: `🔔 ${isUpdate ? 'Novo interesse' : 'Novo lead'}: ${nome} → ${app_name}`,
@@ -45,7 +45,7 @@ async function sendNotificationEmail(data: {
         <p style="color:#888;margin-top:16px">Enviado automaticamente pelo HubApps</p>
       `,
     });
-    console.log("Notification email sent successfully");
+    console.log("Resend API response:", JSON.stringify(result));
   } catch (err) {
     console.error("Failed to send notification email:", err);
   }

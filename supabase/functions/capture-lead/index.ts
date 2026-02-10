@@ -19,6 +19,38 @@ interface LeadCaptureRequest {
   metadata?: Record<string, unknown>;
 }
 
+async function sendNotificationEmail(data: {
+  nome: string; email: string; telefone: string; empresa?: string | null;
+  app_name: string; isUpdate: boolean; allApps?: string[];
+}) {
+  try {
+    const resendKey = Deno.env.get("RESEND_API_KEY");
+    if (!resendKey) { console.warn("RESEND_API_KEY not configured, skipping email"); return; }
+    const resend = new Resend(resendKey);
+    const { nome, email, telefone, empresa, app_name, isUpdate, allApps } = data;
+    await resend.emails.send({
+      from: "HubApps <onboarding@resend.dev>",
+      to: ["fernando.aurelio@gmail.com"],
+      subject: `🔔 ${isUpdate ? 'Novo interesse' : 'Novo lead'}: ${nome} → ${app_name}`,
+      html: `
+        <h2>${isUpdate ? '📌 Lead existente demonstrou novo interesse' : '🆕 Novo lead capturado!'}</h2>
+        <table style="border-collapse:collapse;width:100%">
+          <tr><td style="padding:8px;font-weight:bold">Nome</td><td style="padding:8px">${nome}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold">Email</td><td style="padding:8px">${email}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold">WhatsApp</td><td style="padding:8px">${telefone}</td></tr>
+          ${empresa ? `<tr><td style="padding:8px;font-weight:bold">Empresa</td><td style="padding:8px">${empresa}</td></tr>` : ''}
+          <tr><td style="padding:8px;font-weight:bold">App</td><td style="padding:8px">${app_name}</td></tr>
+          ${allApps ? `<tr><td style="padding:8px;font-weight:bold">Todos interesses</td><td style="padding:8px">${allApps.join(', ')}</td></tr>` : ''}
+        </table>
+        <p style="color:#888;margin-top:16px">Enviado automaticamente pelo HubApps</p>
+      `,
+    });
+    console.log("Notification email sent successfully");
+  } catch (err) {
+    console.error("Failed to send notification email:", err);
+  }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });

@@ -57,13 +57,13 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay }}
       className="bg-dark-foreground/10 backdrop-blur border border-dark-foreground/20 
-                 rounded-2xl p-8 hover:bg-dark-foreground/15 transition-all duration-300
+                 rounded-2xl p-5 sm:p-8 hover:bg-dark-foreground/15 transition-all duration-300
                  hover:-translate-y-1 cursor-default"
     >
-      <span className="text-5xl md:text-6xl font-bold text-primary font-logo block mb-2">
+      <span className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary font-logo block mb-1 sm:mb-2">
         {count}
       </span>
-      <span className="text-lg font-semibold text-dark-foreground/90">
+      <span className="text-base sm:text-lg font-semibold text-dark-foreground/90">
         {label}
       </span>
     </motion.div>
@@ -91,22 +91,22 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+    <section className="relative min-h-[85vh] sm:min-h-screen flex items-center hero-gradient overflow-hidden">
       {/* Background overlays */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-success rounded-full blur-3xl" />
+        <div className="absolute top-0 left-0 w-48 sm:w-96 h-48 sm:h-96 bg-primary rounded-full blur-3xl" />
+        <div className="absolute bottom-0 right-0 w-48 sm:w-96 h-48 sm:h-96 bg-success rounded-full blur-3xl" />
       </div>
 
       {/* Content */}
-      <div className="relative section-container pt-32 pb-20 z-10">
+      <div className="relative section-container pt-24 sm:pt-32 pb-16 sm:pb-20 z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Heading */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-dark-foreground mb-6 leading-tight tracking-tight"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-dark-foreground mb-4 sm:mb-6 leading-tight tracking-tight"
           >
             Seu Hub de Aplicativos para{' '}
             <span className="text-primary">Conquistar Clientes</span>
@@ -117,7 +117,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-dark-foreground/90 mb-12 max-w-3xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg md:text-xl text-dark-foreground/90 mb-8 sm:mb-12 max-w-3xl mx-auto leading-relaxed px-2"
           >
             Ferramentas digitais exclusivas para franqueados HelpDigital 
             transformarem atendimentos em contratos
@@ -128,7 +128,7 @@ const Hero = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16"
+            className="grid grid-cols-3 gap-3 sm:gap-6 mt-10 sm:mt-16"
           >
             {stats.map((stat, index) => (
               <StatCard

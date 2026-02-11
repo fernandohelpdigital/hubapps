@@ -8,20 +8,20 @@ const Footer = () => {
   return (
     <>
       {/* CTA Section */}
-      <section id="contato" className="bg-dark text-dark-foreground py-20 relative overflow-hidden">
+      <section id="contato" className="bg-dark text-dark-foreground py-12 sm:py-20 relative overflow-hidden">
         {/* Background overlays */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-success/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-primary/20 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-48 sm:w-96 h-48 sm:h-96 bg-success/10 rounded-full blur-3xl" />
         </div>
 
         {/* Content */}
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-5xl font-bold mb-6"
+            className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4 sm:mb-6"
           >
             Pronto para <span className="text-primary">transformar</span> seu negócio?
           </motion.h2>
@@ -30,7 +30,7 @@ const Footer = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-dark-foreground/80 text-lg md:text-xl mb-10 max-w-2xl mx-auto"
+            className="text-dark-foreground/80 text-base sm:text-lg md:text-xl mb-8 sm:mb-10 max-w-2xl mx-auto px-2"
           >
             Entre em contato conosco e descubra como nossos aplicativos podem 
             revolucionar sua forma de conquistar e fidelizar clientes
@@ -53,9 +53,9 @@ const Footer = () => {
 
       {/* Footer */}
       <footer className="bg-dark text-dark-foreground border-t border-dark-foreground/10">
-        <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
           {/* Grid de conteúdo */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12">
             {/* Coluna 1: Marca com logo branca grande */}
             <div className="md:col-span-2">
               <a href="#" className="inline-block mb-6">

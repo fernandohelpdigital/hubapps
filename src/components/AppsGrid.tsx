@@ -38,14 +38,14 @@ const AppsGrid = () => {
   };
 
   return (
-    <section id="aplicativos" className="max-w-7xl mx-auto px-6 py-20">
+    <section id="aplicativos" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
       {/* Section header */}
-      <div className="text-center mb-16">
+      <div className="text-center mb-10 sm:mb-16">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-bold text-foreground mb-4"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4"
         >
           Nossos Aplicativos
         </motion.h2>
@@ -54,7 +54,7 @@ const AppsGrid = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="text-xl text-muted-foreground"
+          className="text-base sm:text-xl text-muted-foreground px-2"
         >
           Escolha a ferramenta perfeita para seu negócio
         </motion.p>
@@ -66,7 +66,7 @@ const AppsGrid = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: 0.2 }}
-        className="mb-12"
+        className="mb-8 sm:mb-12"
       >
         <FilterButtons
           activeFilter={activeFilter}
@@ -75,7 +75,7 @@ const AppsGrid = () => {
       </motion.div>
 
       {/* Apps grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
         {filteredApps.map((app, index) => (
           <AppCard
             key={app.id}

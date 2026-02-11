@@ -27,8 +27,8 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       tabIndex={0}
       role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
-      className="bg-surface rounded-2xl p-8 cursor-pointer border border-border/50 
-                 hover:border-primary/20 transition-all duration-300 hover:-translate-y-2
+      className="bg-surface rounded-2xl p-5 sm:p-8 cursor-pointer border border-border/50 
+                 hover:border-primary/20 transition-all duration-300 active:scale-[0.98] sm:hover:-translate-y-2
                  hover:shadow-large group relative overflow-hidden"
     >
       {/* Top colored line - appears on hover */}
@@ -36,15 +36,15 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
                       scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
 
       {/* Icon */}
-      <div className="w-16 h-16 rounded-xl bg-primary-dark 
-                      flex items-center justify-center text-primary-foreground mb-6
+      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-primary-dark 
+                      flex items-center justify-center text-primary-foreground mb-4 sm:mb-6
                       group-hover:scale-105 transition-transform">
-        <IconComponent size={32} />
+        <IconComponent className="w-6 h-6 sm:w-8 sm:h-8" />
       </div>
 
       {/* Header with name and badge */}
-      <div className="flex justify-between items-start gap-3 mb-4">
-        <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+      <div className="flex justify-between items-start gap-2 sm:gap-3 mb-3 sm:mb-4">
+        <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
           {app.nome}
         </h3>
         <span className={`${status.className} text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap`}>
@@ -53,7 +53,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       </div>
 
       {/* Description */}
-      <p className="text-muted-foreground leading-relaxed mb-4">
+      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3 sm:mb-4">
         {app.descricao}
       </p>
 

@@ -48,7 +48,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleBackdropClick}
-          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -58,16 +58,19 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="bg-card rounded-2xl shadow-large max-w-2xl w-full max-h-[90vh] overflow-hidden"
+            className="bg-card rounded-t-2xl sm:rounded-2xl shadow-large max-w-2xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-hidden"
           >
             {/* Header */}
-            <div className="p-6 border-b border-border flex items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <IconComponent className="w-8 h-8 text-primary" />
+            {/* Drag handle for mobile */}
+            <div className="sm:hidden w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-1" />
+            
+            <div className="p-4 sm:p-6 border-b border-border flex items-start justify-between gap-3 sm:gap-4">
+              <div className="flex items-center gap-3 sm:gap-4">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                  <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
                 </div>
                 <div>
-                  <h2 id="modal-title" className="text-2xl font-bold text-card-foreground">
+                  <h2 id="modal-title" className="text-xl sm:text-2xl font-bold text-card-foreground">
                     {app.nome}
                   </h2>
                   <div className="flex items-center gap-2 mt-2">
@@ -90,7 +93,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             </div>
 
             {/* Content */}
-            <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)]">
+            <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(85vh-220px)] sm:max-h-[calc(90vh-200px)] overscroll-contain">
               <p className="text-muted-foreground leading-relaxed mb-8">
                 {app.descricaoCompleta}
               </p>
@@ -169,7 +172,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             </div>
 
             {/* Footer */}
-            <div className="p-6 border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-3">
+            <div className="p-4 sm:p-6 border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-3 safe-area-bottom">
               {app.status === 'disponivel' && (
                 <button
                   onClick={handleAccessClick}

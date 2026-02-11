@@ -12,6 +12,7 @@ import {
   Building2
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import helperpLogo from '@/assets/logo-helperp.png';
 
 const HelpERPLandingPage = () => {
   const navigate = useNavigate();
@@ -50,10 +51,7 @@ const HelpERPLandingPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
-                <Building2 className="w-6 h-6 text-primary-foreground" />
-              </div>
-              <span className="text-xl font-bold font-mono tracking-tight">HelpERP</span>
+              <img src={helperpLogo} alt="HelpERP" className="h-10 sm:h-12 w-auto" />
             </div>
             <button
               onClick={() => navigate('/')}
@@ -274,10 +272,7 @@ const HelpERPLandingPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                <Building2 className="w-5 h-5 text-primary-foreground" />
-              </div>
-              <span className="font-bold font-mono">HelpERP</span>
+              <img src={helperpLogo} alt="HelpERP" className="h-8 w-auto" />
             </div>
             <div className="flex gap-6 text-sm text-muted-foreground">
               <a href="https://ajuda.vendaerp.com.br" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">

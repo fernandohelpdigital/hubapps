@@ -57,13 +57,13 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay }}
       className="bg-dark-foreground/10 backdrop-blur border border-dark-foreground/20 
-                 rounded-2xl p-5 sm:p-8 hover:bg-dark-foreground/15 transition-all duration-300
-                 hover:-translate-y-1 cursor-default"
+                 rounded-2xl p-4 sm:p-8 hover:bg-dark-foreground/15 transition-all duration-300
+                 hover:-translate-y-1 cursor-default text-center"
     >
-      <span className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary font-logo block mb-1 sm:mb-2">
+      <span className="text-3xl sm:text-5xl md:text-6xl font-bold text-primary font-logo block mb-1 sm:mb-2">
         {count}
       </span>
-      <span className="text-base sm:text-lg font-semibold text-dark-foreground/90">
+      <span className="text-xs sm:text-base md:text-lg font-semibold text-dark-foreground/90 leading-tight block">
         {label}
       </span>
     </motion.div>

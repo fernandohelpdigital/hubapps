@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Mail, Phone, Building, User, Calculator, Loader2, Check, Users, Briefcase } from 'lucide-react';
+import { X, Mail, Phone, Building, User, Calculator, Loader2, Check, Users, Briefcase, ArrowLeft } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useLeadCapture, LeadData } from '@/hooks/useLeadCapture';
 import { toast } from 'sonner';
@@ -34,7 +34,8 @@ const comoConheceuOptions = [
 const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalProps) => {
   const { storedLead, isLoading, registerInterest } = useLeadCapture();
   const [isSuccess, setIsSuccess] = useState(false);
-  const [step, setStep] = useState<'form' | 'details'>('form');
+  // Start with calculator, ask for data only at the end
+  const [step, setStep] = useState<'calculator' | 'form'>('calculator');
 
   const [formData, setFormData] = useState<LeadData & {
     cnpj: string;
@@ -66,10 +67,6 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
         telefone: storedLead.telefone || '',
         empresa: storedLead.empresa || '',
       }));
-      // If we have stored data, skip to details
-      if (storedLead.nome && storedLead.email && storedLead.telefone) {
-        setStep('details');
-      }
     }
   }, [storedLead]);
 
@@ -118,7 +115,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
     return `${digits.slice(0, 2)}.${digits.slice(2, 5)}.${digits.slice(5, 8)}/${digits.slice(8, 12)}-${digits.slice(12, 14)}`;
   };
 
-  const validateStep1 = () => {
+  const validateForm = () => {
     if (!formData.nome.trim() || formData.nome.length < 2) {
       toast.error('Por favor, informe seu nome completo');
       return false;
@@ -132,27 +129,25 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
       toast.error('Por favor, informe um WhatsApp válido');
       return false;
     }
+    if (!formData.empresa.trim()) {
+      toast.error('Por favor, informe o nome da empresa');
+      return false;
+    }
     return true;
   };
 
-  const handleContinue = () => {
-    if (validateStep1()) {
-      setStep('details');
+  const handleGetDiagnosis = () => {
+    if (formData.numeroLicencas < 1) {
+      toast.error('Informe a quantidade de licenças');
+      return;
     }
+    setStep('form');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.empresa.trim()) {
-      toast.error('Por favor, informe o nome da empresa');
-      return;
-    }
-
-    if (formData.numeroLicencas < 1) {
-      toast.error('Informe a quantidade de licenças');
-      return;
-    }
+    if (!validateForm()) return;
 
     const additionalMetadata = {
       cnpj: formData.cnpj || null,
@@ -173,7 +168,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
         telefone: formData.telefone,
         empresa: formData.empresa,
       },
-      100, // NinjaOne app_id
+      100,
       'NinjaOne',
       additionalMetadata
     );
@@ -188,7 +183,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
 
   const handleClose = () => {
     setIsSuccess(false);
-    setStep('form');
+    setStep('calculator');
     onClose();
   };
 
@@ -206,7 +201,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleBackdropClick}
-          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
           role="dialog"
           aria-modal="true"
         >
@@ -215,10 +210,12 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="bg-card rounded-2xl shadow-large max-w-lg w-full max-h-[90vh] overflow-y-auto"
+            className="bg-card rounded-t-2xl sm:rounded-2xl shadow-large max-w-lg w-full max-h-[90vh] overflow-hidden"
           >
+            {/* Mobile drag handle */}
+            <div className="sm:hidden w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-1" />
+
             {isSuccess ? (
-              // Success State
               <div className="p-8 text-center">
                 <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
                   <Check className="h-8 w-8 text-success" />
@@ -239,20 +236,20 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
             ) : (
               <>
                 {/* Header */}
-                <div className="p-6 border-b border-border">
+                <div className="p-4 sm:p-6 border-b border-border">
                   <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Calculator className="w-6 h-6 text-primary" />
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <Calculator className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                       </div>
                       <div>
-                        <h2 className="text-xl font-bold text-card-foreground">
-                          {step === 'form' ? 'Seus Dados' : 'Detalhes do Projeto'}
+                        <h2 className="text-lg sm:text-xl font-bold text-card-foreground">
+                          {step === 'calculator' ? 'Calculadora de Investimento' : 'Seus Dados'}
                         </h2>
-                        <p className="text-muted-foreground text-sm">
-                          {step === 'form' 
-                            ? 'Passo 1 de 2 - Informações básicas'
-                            : 'Passo 2 de 2 - Configuração'}
+                        <p className="text-muted-foreground text-xs sm:text-sm">
+                          {step === 'calculator' 
+                            ? 'Simule o custo para sua operação'
+                            : 'Preencha para receber seu diagnóstico'}
                         </p>
                       </div>
                     </div>
@@ -267,15 +264,142 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
 
                   {/* Progress indicator */}
                   <div className="flex gap-2 mt-4">
-                    <div className={`h-1 flex-1 rounded-full transition-colors ${step === 'form' ? 'bg-primary' : 'bg-primary'}`} />
-                    <div className={`h-1 flex-1 rounded-full transition-colors ${step === 'details' ? 'bg-primary' : 'bg-border'}`} />
+                    <div className="h-1 flex-1 rounded-full bg-primary" />
+                    <div className={`h-1 flex-1 rounded-full transition-colors ${step === 'form' ? 'bg-primary' : 'bg-border'}`} />
                   </div>
                 </div>
 
-                {/* Form */}
-                <form onSubmit={handleSubmit} className="p-6 space-y-4" autoComplete="on">
-                  {step === 'form' ? (
-                    <>
+                {/* Content */}
+                <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-140px)] overscroll-contain">
+                  {step === 'calculator' ? (
+                    <div className="space-y-4">
+                      {/* Licenses and Plan */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            Nº de Licenças *
+                          </label>
+                          <div className="relative">
+                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                            <input
+                              type="number"
+                              min={1}
+                              max={999999}
+                              value={formData.numeroLicencas}
+                              onChange={(e) => setFormData({ ...formData, numeroLicencas: parseInt(e.target.value) || 1 })}
+                              className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                         focus:border-primary focus:outline-none transition bg-background
+                                         text-card-foreground"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            Plano
+                          </label>
+                          <Select
+                            value={formData.plano}
+                            onValueChange={(value) => setFormData({ ...formData, plano: value })}
+                          >
+                            <SelectTrigger className="h-[50px] bg-background">
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="starter">Starter (1-50)</SelectItem>
+                              <SelectItem value="professional">Professional (51-100)</SelectItem>
+                              <SelectItem value="enterprise">Enterprise (101+)</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      {/* Price Calculator */}
+                      <div className="bg-primary/10 rounded-xl p-4 sm:p-5">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Calculator className="h-5 w-5 text-primary" />
+                          <span className="font-medium text-card-foreground">Estimativa Mensal</span>
+                        </div>
+                        <div className="text-sm sm:text-base text-muted-foreground">
+                          {formData.numeroLicencas} licenças × R$ {planPrices[formData.plano]?.price.toFixed(2)}
+                        </div>
+                        <div className="text-2xl sm:text-3xl font-bold text-primary mt-1">
+                          R$ {calculatedTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          + {planPrices[formData.plano]?.visits}
+                        </p>
+                      </div>
+
+                      {/* CNPJ and Cargo */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            CNPJ
+                          </label>
+                          <input
+                            type="text"
+                            value={formData.cnpj}
+                            onChange={(e) => setFormData({ ...formData, cnpj: formatCNPJ(e.target.value) })}
+                            className="w-full px-4 py-3 border-2 border-border rounded-lg 
+                                       focus:border-primary focus:outline-none transition bg-background
+                                       text-card-foreground placeholder:text-muted-foreground"
+                            placeholder="00.000.000/0000-00"
+                            maxLength={18}
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-card-foreground mb-2">
+                            Cargo
+                          </label>
+                          <div className="relative">
+                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+                            <input
+                              type="text"
+                              value={formData.cargo}
+                              onChange={(e) => setFormData({ ...formData, cargo: e.target.value })}
+                              className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
+                                         focus:border-primary focus:outline-none transition bg-background
+                                         text-card-foreground placeholder:text-muted-foreground"
+                              placeholder="Gerente de TI"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Como conheceu */}
+                      <div>
+                        <label className="block text-sm font-medium text-card-foreground mb-2">
+                          Como nos conheceu?
+                        </label>
+                        <Select
+                          value={formData.comoConheceu}
+                          onValueChange={(value) => setFormData({ ...formData, comoConheceu: value })}
+                        >
+                          <SelectTrigger className="bg-background">
+                            <SelectValue placeholder="Selecione..." />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {comoConheceuOptions.map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      {/* CTA - go to form */}
+                      <button
+                        type="button"
+                        onClick={handleGetDiagnosis}
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground 
+                                   font-semibold py-3 rounded-lg transition-colors"
+                      >
+                        Acessar Diagnóstico
+                      </button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4" autoComplete="on">
                       {/* Nome */}
                       <div>
                         <label htmlFor="ninja-name" className="block text-sm font-medium text-card-foreground mb-2">
@@ -295,7 +419,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                                        text-card-foreground placeholder:text-muted-foreground"
                             placeholder="Seu nome completo"
                             required
-                            autoFocus={!storedLead}
+                            autoFocus
                           />
                         </div>
                       </div>
@@ -370,147 +494,21 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                         </div>
                       </div>
 
-                      {/* Continue Button */}
-                      <button
-                        type="button"
-                        onClick={handleContinue}
-                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground 
-                                   font-semibold py-3 rounded-lg transition-colors"
-                      >
-                        Continuar
-                      </button>
-
                       {storedLead && (
                         <p className="text-center text-muted-foreground text-xs">
                           ✓ Seus dados foram lembrados automaticamente
                         </p>
                       )}
-                    </>
-                  ) : (
-                    <>
-                      {/* CNPJ */}
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-card-foreground mb-2">
-                            CNPJ
-                          </label>
-                          <input
-                            type="text"
-                            value={formData.cnpj}
-                            onChange={(e) => setFormData({ ...formData, cnpj: formatCNPJ(e.target.value) })}
-                            className="w-full px-4 py-3 border-2 border-border rounded-lg 
-                                       focus:border-primary focus:outline-none transition bg-background
-                                       text-card-foreground placeholder:text-muted-foreground"
-                            placeholder="00.000.000/0000-00"
-                            maxLength={18}
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-card-foreground mb-2">
-                            Cargo
-                          </label>
-                          <div className="relative">
-                            <Briefcase className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                            <input
-                              type="text"
-                              value={formData.cargo}
-                              onChange={(e) => setFormData({ ...formData, cargo: e.target.value })}
-                              className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
-                                         focus:border-primary focus:outline-none transition bg-background
-                                         text-card-foreground placeholder:text-muted-foreground"
-                              placeholder="Gerente de TI"
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Licenses and Plan */}
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-card-foreground mb-2">
-                            Nº de Licenças *
-                          </label>
-                          <div className="relative">
-                            <Users className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                            <input
-                              type="number"
-                              min={1}
-                              max={999999}
-                              value={formData.numeroLicencas}
-                              onChange={(e) => setFormData({ ...formData, numeroLicencas: parseInt(e.target.value) || 1 })}
-                              className="w-full pl-11 pr-4 py-3 border-2 border-border rounded-lg 
-                                         focus:border-primary focus:outline-none transition bg-background
-                                         text-card-foreground"
-                            />
-                          </div>
-                        </div>
-                        <div>
-                          <label className="block text-sm font-medium text-card-foreground mb-2">
-                            Plano
-                          </label>
-                          <Select
-                            value={formData.plano}
-                            onValueChange={(value) => setFormData({ ...formData, plano: value })}
-                          >
-                            <SelectTrigger className="h-[50px] bg-background">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectItem value="starter">Starter (1-50)</SelectItem>
-                              <SelectItem value="professional">Professional (51-100)</SelectItem>
-                              <SelectItem value="enterprise">Enterprise (101+)</SelectItem>
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-
-                      {/* Price Calculator */}
-                      <div className="bg-primary/10 rounded-lg p-4">
-                        <div className="flex items-center gap-2 mb-2">
-                          <Calculator className="h-5 w-5 text-primary" />
-                          <span className="font-medium text-card-foreground">Estimativa Mensal</span>
-                        </div>
-                        <div className="text-lg font-bold text-card-foreground">
-                          {formData.numeroLicencas} licenças × R$ {planPrices[formData.plano]?.price.toFixed(2)}
-                        </div>
-                        <div className="text-2xl font-bold text-primary">
-                          R$ {calculatedTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}/mês
-                        </div>
-                        <p className="text-sm text-muted-foreground mt-1">
-                          + {planPrices[formData.plano]?.visits}
-                        </p>
-                      </div>
-
-                      {/* Como conheceu */}
-                      <div>
-                        <label className="block text-sm font-medium text-card-foreground mb-2">
-                          Como nos conheceu?
-                        </label>
-                        <Select
-                          value={formData.comoConheceu}
-                          onValueChange={(value) => setFormData({ ...formData, comoConheceu: value })}
-                        >
-                          <SelectTrigger className="bg-background">
-                            <SelectValue placeholder="Selecione..." />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {comoConheceuOptions.map((option) => (
-                              <SelectItem key={option.value} value={option.value}>
-                                {option.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </div>
 
                       {/* Buttons */}
                       <div className="flex gap-3">
                         <button
                           type="button"
-                          onClick={() => setStep('form')}
-                          className="flex-1 border-2 border-border text-card-foreground font-semibold 
+                          onClick={() => setStep('calculator')}
+                          className="flex items-center justify-center gap-2 flex-1 border-2 border-border text-card-foreground font-semibold 
                                      py-3 rounded-lg hover:bg-secondary transition-colors"
                         >
+                          <ArrowLeft className="w-4 h-4" />
                           Voltar
                         </button>
                         <button
@@ -542,9 +540,9 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                           Privacidade
                         </a>
                       </p>
-                    </>
+                    </form>
                   )}
-                </form>
+                </div>
               </>
             )}
           </motion.div>

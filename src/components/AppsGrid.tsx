@@ -32,6 +32,12 @@ const AppsGrid = () => {
   };
 
   const handleAccessApp = (app: App) => {
+    // Skip lead capture for apps that handle their own (e.g., Calculadora da Improdutividade)
+    if (app.skipLeadCapture && app.url) {
+      window.open(app.url, '_blank');
+      handleCloseModal();
+      return;
+    }
     setAppForLeadCapture(app);
     setIsLeadCaptureOpen(true);
     handleCloseModal();

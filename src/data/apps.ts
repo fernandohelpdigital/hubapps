@@ -40,6 +40,7 @@ export const apps: App[] = [
     status: "disponivel",
     icone: "Calculator",
     url: "https://calculadora.helpdigitalti.com.br",
+    skipLeadCapture: true,
     paraQuemE: "Profissionais de TI, empresas de suporte técnico, MSPs e franqueados HelpDigital que querem mostrar para potenciais clientes o real impacto financeiro de não investir em tecnologia de qualidade.",
     oqueFaz: "Calcula quanto uma empresa perde em dinheiro por ter uma TI deficiente: tempo perdido com computadores lentos, funcionários navegando em redes sociais, sistemas fora do ar, retrabalho por falta de backup, entre outros. Gera um relatório visual do prejuízo mensal e anual.",
     comoConseguirClientes: "Use a calculadora como ferramenta de prospecção: ofereça gratuitamente para empresários uma análise de quanto eles estão perdendo por mês. Quando virem o número real de prejuízo (geralmente milhares de reais), a contratação do serviço de TI se justifica sozinha. É a porta de entrada perfeita para fechar contratos."

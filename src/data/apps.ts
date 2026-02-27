@@ -46,6 +46,20 @@ export const apps: App[] = [
     comoConseguirClientes: "Use a calculadora como ferramenta de prospecção: ofereça gratuitamente para empresários uma análise de quanto eles estão perdendo por mês. Quando virem o número real de prejuízo (geralmente milhares de reais), a contratação do serviço de TI se justifica sozinha. É a porta de entrada perfeita para fechar contratos."
   },
   {
+    id: 13,
+    nome: "Raio X TI",
+    descricao: "Diagnóstico completo da infraestrutura de TI da sua empresa",
+    descricaoCompleta: "O Raio X TI analisa toda a infraestrutura tecnológica da empresa — rede, servidores, estações de trabalho e segurança — gerando um relatório detalhado com pontos críticos e recomendações de melhoria. Ferramenta essencial para prospecção e fechamento de contratos de TI.",
+    categoria: "Vendas",
+    status: "disponivel",
+    icone: "SearchCheck",
+    url: "https://diagnostico.helpdigitalti.com.br",
+    skipLeadCapture: true,
+    paraQuemE: "Profissionais de TI, MSPs e franqueados HelpDigital que precisam de uma ferramenta de diagnóstico para identificar problemas e oportunidades na infraestrutura de TI dos clientes.",
+    oqueFaz: "Realiza uma análise completa da infraestrutura de TI da empresa: avalia rede, servidores, estações de trabalho, segurança, backup e políticas de TI. Gera um relatório visual com score de maturidade e recomendações prioritárias.",
+    comoConseguirClientes: "Ofereça o diagnóstico gratuito como porta de entrada para empresários. Ao mostrar os riscos e falhas da TI atual com dados concretos, o empresário entende a urgência de investir. É a ferramenta perfeita para abrir portas e fechar contratos."
+  },
+  {
     id: 2,
     nome: "Whats CRM",
     descricao: "Controle, gerencie e otimize o trabalho do seu time comercial com inteligência",

@@ -32,12 +32,6 @@ import NinjaOnePlanos from "./pages/ninjaone/Planos";
 // HelpERP pages
 import HelpERPIndex from "./pages/helperp/Index";
 
-// CAF pages
-import CAFIndex from "./pages/caf/Index";
-import CAFApps from "./pages/caf/Apps";
-import CAFAvisos from "./pages/caf/Avisos";
-import CAFBiblioteca from "./pages/caf/Biblioteca";
-import CAFTarefas from "./pages/caf/Tarefas";
 
 const queryClient = new QueryClient();
 
@@ -60,32 +54,6 @@ const App = () => (
             {/* HelpERP Routes */}
             <Route path="/helperp" element={<HelpERPIndex />} />
 
-            {/* CAF Routes */}
-            <Route path="/caf" element={
-              <ProtectedRoute requiredRole="franqueado">
-                <CAFIndex />
-              </ProtectedRoute>
-            } />
-            <Route path="/caf/apps" element={
-              <ProtectedRoute requiredRole="franqueado">
-                <CAFApps />
-              </ProtectedRoute>
-            } />
-            <Route path="/caf/avisos" element={
-              <ProtectedRoute requiredRole="franqueado">
-                <CAFAvisos />
-              </ProtectedRoute>
-            } />
-            <Route path="/caf/biblioteca" element={
-              <ProtectedRoute requiredRole="franqueado">
-                <CAFBiblioteca />
-              </ProtectedRoute>
-            } />
-            <Route path="/caf/tarefas" element={
-              <ProtectedRoute requiredRole="franqueado">
-                <CAFTarefas />
-              </ProtectedRoute>
-            } />
             
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={

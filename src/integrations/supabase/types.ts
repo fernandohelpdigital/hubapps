@@ -113,6 +113,117 @@ export type Database = {
         }
         Relationships: []
       }
+      caf_announcements: {
+        Row: {
+          content: string
+          created_at: string
+          created_by: string
+          id: string
+          is_published: boolean
+          priority: Database["public"]["Enums"]["caf_priority"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          created_by: string
+          id?: string
+          is_published?: boolean
+          priority?: Database["public"]["Enums"]["caf_priority"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          created_by?: string
+          id?: string
+          is_published?: boolean
+          priority?: Database["public"]["Enums"]["caf_priority"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      caf_resources: {
+        Row: {
+          category: string | null
+          created_at: string
+          created_by: string
+          description: string | null
+          file_path: string | null
+          id: string
+          title: string
+          type: Database["public"]["Enums"]["caf_resource_type"]
+          updated_at: string
+          url: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          created_by: string
+          description?: string | null
+          file_path?: string | null
+          id?: string
+          title: string
+          type: Database["public"]["Enums"]["caf_resource_type"]
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          file_path?: string | null
+          id?: string
+          title?: string
+          type?: Database["public"]["Enums"]["caf_resource_type"]
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      caf_tasks: {
+        Row: {
+          assigned_to: string
+          created_at: string
+          created_by: string
+          description: string | null
+          due_date: string | null
+          id: string
+          priority: Database["public"]["Enums"]["caf_priority"]
+          status: Database["public"]["Enums"]["caf_task_status"]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_to: string
+          created_at?: string
+          created_by: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: Database["public"]["Enums"]["caf_priority"]
+          status?: Database["public"]["Enums"]["caf_task_status"]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          due_date?: string | null
+          id?: string
+          priority?: Database["public"]["Enums"]["caf_priority"]
+          status?: Database["public"]["Enums"]["caf_task_status"]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -340,6 +451,9 @@ export type Database = {
     }
     Enums: {
       app_role: "lead" | "profissional_ti" | "franqueado" | "admin"
+      caf_priority: "normal" | "importante" | "urgente"
+      caf_resource_type: "video" | "artigo" | "documento" | "imagem"
+      caf_task_status: "pendente" | "em_andamento" | "concluida"
       interest_status: "new" | "contacted" | "qualified" | "converted" | "lost"
       interest_type: "view" | "demo_request" | "access_attempt" | "download"
       lead_stage:
@@ -484,6 +598,9 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["lead", "profissional_ti", "franqueado", "admin"],
+      caf_priority: ["normal", "importante", "urgente"],
+      caf_resource_type: ["video", "artigo", "documento", "imagem"],
+      caf_task_status: ["pendente", "em_andamento", "concluida"],
       interest_status: ["new", "contacted", "qualified", "converted", "lost"],
       interest_type: ["view", "demo_request", "access_attempt", "download"],
       lead_stage: [

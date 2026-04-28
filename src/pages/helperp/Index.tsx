@@ -1,4 +1,5 @@
 import HelpERPHero from './components/HelpERPHero';
+import HelpERPDemo from './components/HelpERPDemo';
 import HelpERPNumbers from './components/HelpERPNumbers';
 import HelpERPWhy from './components/HelpERPWhy';
 import HelpERPMath from './components/HelpERPMath';
@@ -13,6 +14,7 @@ import HelpERPFooter from './components/HelpERPFooter';
 const HelpERPLandingPage = () => (
   <div className="min-h-screen bg-[#f5f7f9] text-[#1a3150]">
     <HelpERPHero />
+    <HelpERPDemo />
     <HelpERPNumbers />
     <HelpERPWhy />
     <HelpERPMath />

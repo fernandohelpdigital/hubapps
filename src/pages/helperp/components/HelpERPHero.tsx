@@ -55,9 +55,7 @@ const HelpERPHero = () => {
               Quero Aumentar Minha Receita <ArrowRight className="w-5 h-5" />
             </a>
             <a
-              href="https://erp.helpdigitalti.com.br"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#demo"
               className="inline-flex items-center justify-center gap-2 border border-white/20 text-white px-8 py-4 rounded-lg font-semibold text-base sm:text-lg hover:bg-white/10 transition-colors active:scale-[0.98]"
             >
               Ver Demonstração <PlayCircle className="w-5 h-5" />

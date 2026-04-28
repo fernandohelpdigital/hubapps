@@ -57,6 +57,14 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
         {app.descricao}
       </p>
 
+      {/* Demo availability hint */}
+      {app.demoUrl && (
+        <div className="inline-flex items-center gap-1.5 mb-3 sm:mb-4 text-xs font-semibold text-primary-dark bg-primary/10 px-3 py-1 rounded-full">
+          <PlayCircle className="w-3.5 h-3.5" />
+          Acesso de demonstração disponível
+        </div>
+      )}
+
       {/* Category + Actions */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">

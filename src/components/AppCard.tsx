@@ -1,6 +1,6 @@
 import { ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { icons, LucideProps, Box, ArrowRight } from 'lucide-react';
+import { icons, LucideProps, Box, ArrowRight, PlayCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { App, statusConfig } from '@/types/app';
 
@@ -57,22 +57,35 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
         {app.descricao}
       </p>
 
-      {/* Category + Saiba Mais */}
-      <div className="flex items-center justify-between">
+      {/* Category + Actions */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
         <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
           {app.categoria}
         </span>
-        {hasInternalPage && (
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              navigate(app.url!);
-            }}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline transition-colors"
-          >
-            Saiba Mais <ArrowRight className="w-4 h-4" />
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {app.demoUrl && (
+            <a
+              href={app.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary-dark hover:underline transition-colors"
+            >
+              <PlayCircle className="w-4 h-4" /> Demo
+            </a>
+          )}
+          {hasInternalPage && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                navigate(app.url!);
+              }}
+              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline transition-colors"
+            >
+              Saiba Mais <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
       </div>
     </motion.div>
   );

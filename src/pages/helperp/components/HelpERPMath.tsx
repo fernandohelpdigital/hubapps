@@ -24,7 +24,7 @@ const HelpERPMath = () => (
           <span className="text-3xl sm:text-4xl font-extrabold text-cta">2.5X</span>
         </div>
         <ArrowRight className="w-8 h-8 text-primary rotate-90 md:rotate-0 shrink-0" />
-        <div className="bg-primary/10 rounded-xl p-6 sm:p-8 text-center shadow-sm border border-[hsl(217 84% 53%)]/20 flex-1 w-full md:w-auto">
+        <div className="bg-primary/10 rounded-xl p-6 sm:p-8 text-center shadow-sm border border-primary/20 flex-1 w-full md:w-auto">
           <span className="text-sm text-primary block mb-1">Margem</span>
           <span className="text-3xl sm:text-4xl font-extrabold text-primary">150%</span>
         </div>

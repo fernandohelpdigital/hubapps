@@ -92,8 +92,8 @@ const Header = () => {
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
                     className="flex items-center gap-2 px-3 py-1.5 text-[15px] font-semibold text-muted-foreground 
-                               hover:text-primary transition-colors border border-border rounded-md
-                               hover:border-primary"
+                               hover:text-navy transition-colors border border-border rounded-md
+                               hover:border-navy"
                   >
                     <User className="w-4 h-4" />
                     Entrar

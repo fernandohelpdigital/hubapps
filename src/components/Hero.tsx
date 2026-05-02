@@ -73,7 +73,7 @@ const Hero = () => {
           className="text-4xl sm:text-5xl md:text-display font-extrabold text-foreground leading-[1.1] tracking-tight mb-5"
         >
           Seu Hub de Aplicativos para{' '}
-          <span className="text-primary">Conquistar Clientes</span>
+          <span className="text-brand-orange">Conquistar Clientes</span>
         </motion.h1>
 
         <motion.p
@@ -100,7 +100,7 @@ const Hero = () => {
           </a>
           <a
             href="#sobre"
-            className="text-[18px] font-semibold text-primary hover:text-cta-hover transition-colors"
+            className="text-[18px] font-semibold text-navy hover:text-brand-orange transition-colors"
           >
             Saber mais
           </a>

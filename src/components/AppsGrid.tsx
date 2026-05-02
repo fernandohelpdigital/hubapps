@@ -48,19 +48,19 @@ const AppsGrid = () => {
       {/* Section header */}
       <div className="text-center mb-10 sm:mb-16">
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3 sm:mb-4"
+          className="text-3xl sm:text-display font-extrabold text-foreground mb-3"
         >
           Nossos Aplicativos
         </motion.h2>
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-base sm:text-xl text-muted-foreground px-2"
+          transition={{ delay: 0.05 }}
+          className="text-subheading text-muted-foreground"
         >
           Escolha a ferramenta perfeita para seu negócio
         </motion.p>
@@ -81,7 +81,7 @@ const AppsGrid = () => {
       </motion.div>
 
       {/* Apps grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         {filteredApps.map((app, index) => (
           <AppCard
             key={app.id}

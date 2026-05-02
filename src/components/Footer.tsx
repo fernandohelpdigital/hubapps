@@ -78,7 +78,7 @@ const Footer = () => {
           </div>
 
           <div className="mt-10 pt-6 border-t border-border">
-            <p className="text-caption text-muted-foreground text-center">
+            <p className="text-body-xs text-muted-foreground text-center">
               © {currentYear} HelpDigital. Todos os direitos reservados.
             </p>
           </div>

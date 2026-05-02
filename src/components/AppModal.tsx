@@ -74,10 +74,10 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                     {app.nome}
                   </h2>
                   <div className="flex items-center gap-2 mt-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${status.className}`}>
+                    <span className={`px-3 py-1 rounded-full text-caption-xs font-semibold ${status.className}`}>
                       {status.label}
                     </span>
-                    <span className="px-3 py-1 bg-secondary rounded-full text-xs font-medium text-secondary-foreground">
+                    <span className="px-3 py-1 bg-secondary rounded-full text-caption-xs font-medium text-secondary-foreground">
                       {app.categoria}
                     </span>
                   </div>

@@ -61,7 +61,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
 
       {/* Category + Actions */}
       <div className="flex items-center justify-between gap-2 flex-wrap mt-auto">
-        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-caption font-semibold text-graphite">
+        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-body-xs font-semibold text-graphite">
           {app.categoria}
         </span>
         <div className="flex items-center gap-3">

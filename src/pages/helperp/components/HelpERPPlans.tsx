@@ -66,20 +66,20 @@ const HelpERPPlans = () => (
             }`}
           >
             {plan.popular && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-foreground text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-foreground text-caption-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
                 ⭐ MAIS VENDIDO
               </span>
             )}
             <h3 className="text-lg sm:text-xl font-bold text-foreground">{plan.name}</h3>
             <p className="text-sm text-muted-foreground mb-1">{plan.subtitle}</p>
-            <p className="text-xs text-muted-foreground mb-3">{plan.users}</p>
+            <p className="text-body-sm text-muted-foreground mb-3">{plan.users}</p>
             <div className="mb-3">
               <span className="text-2xl sm:text-3xl font-extrabold text-foreground">{plan.price}</span>
               {plan.name !== 'Enterprise' && (
                 <span className="text-sm text-muted-foreground">/mês</span>
               )}
             </div>
-            <span className="inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-4">
+            <span className="inline-block text-body-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-4">
               {plan.marginBadge}
             </span>
             <ul className="space-y-2.5 mb-6">

@@ -32,6 +32,8 @@ import NinjaOnePlanos from "./pages/ninjaone/Planos";
 // HelpERP pages
 import HelpERPIndex from "./pages/helperp/Index";
 
+// Service pages
+import IASobDemanda from "./pages/IASobDemanda";
 
 const queryClient = new QueryClient();
 
@@ -54,7 +56,9 @@ const App = () => (
             {/* HelpERP Routes */}
             <Route path="/helperp" element={<HelpERPIndex />} />
 
-            
+            {/* Service Routes */}
+            <Route path="/ia-sob-demanda" element={<IASobDemanda />} />
+
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={
               <ProtectedRoute>

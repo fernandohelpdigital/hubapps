@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { apps } from '@/data/apps';
 
 interface StatCardProps {
@@ -90,7 +91,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="flex items-center justify-center gap-3 mb-12 sm:mb-16"
+          className="flex flex-wrap items-center justify-center gap-3 mb-12 sm:mb-16"
         >
           <a
             href="#aplicativos"
@@ -98,6 +99,12 @@ const Hero = () => {
           >
             Ver Aplicativos <ArrowRight className="w-4 h-4" />
           </a>
+          <Link
+            to="/ia-sob-demanda"
+            className="inline-flex items-center gap-2 bg-background border border-border hover:border-brand-orange hover:text-brand-orange text-navy font-semibold rounded-md px-[17px] py-[7px] transition-colors"
+          >
+            <Sparkles className="w-4 h-4" /> IA sob demanda
+          </Link>
           <a
             href="#sobre"
             className="text-[18px] font-semibold text-navy hover:text-brand-orange transition-colors"

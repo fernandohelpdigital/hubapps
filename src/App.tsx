@@ -32,6 +32,8 @@ import NinjaOnePlanos from "./pages/ninjaone/Planos";
 // HelpERP pages
 import HelpERPIndex from "./pages/helperp/Index";
 
+// Service pages
+import IASobDemanda from "./pages/IASobDemanda";
 
 const queryClient = new QueryClient();
 

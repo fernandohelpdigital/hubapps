@@ -6,15 +6,23 @@
  * Clean, bright, system-font. Brand orange lives only inside logo images. */
 @layer base {
   :root {
-    /* Brand — Ocean Blue (replaces former orange primary) */
+    /* Brand — Ocean Blue kept for links/highlights only */
     --primary: 217 84% 53%;            /* #2576eb Ocean Blue */
-    --primary-dark: 217 84% 53%;       /* alias kept for compat */
+    --primary-dark: 217 84% 53%;
     --primary-foreground: 0 0% 100%;
 
-    /* CTA Button — slightly lighter, action-friendly blue */
-    --cta: 215 95% 65%;                /* #4f91fb */
+    /* Brand Orange — HelpDigital signature, used for app icons + CTAs */
+    --brand-orange: 21 78% 53%;        /* #e5682b */
+    --brand-orange-foreground: 0 0% 100%;
+
+    /* CTA Button — back to brand orange */
+    --cta: 21 78% 53%;                 /* #e5682b */
     --cta-foreground: 0 0% 100%;
-    --cta-hover: 215 87% 67%;          /* #5c9cf5 */
+    --cta-hover: 21 78% 46%;           /* darker orange on hover */
+
+    /* Navy / Graphite — used where blue text felt off-brand */
+    --navy: 220 35% 18%;               /* #1f2a44 */
+    --graphite: 220 9% 27%;            /* #3f4654 */
 
     /* "Dark" hero/CTA backgrounds repurposed to clean light surface */
     --dark: 210 17% 96%;               /* Cloud Gray as soft hero bg */

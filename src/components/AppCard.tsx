@@ -27,18 +27,18 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       tabIndex={0}
       role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
-      className="bg-card rounded-lg p-[18px] cursor-pointer transition-shadow duration-200
-                 hover:shadow-things group relative"
+      className="bg-card rounded-lg p-5 sm:p-6 cursor-pointer transition-shadow duration-200
+                 hover:shadow-things group relative h-full flex flex-col"
     >
-      {/* Icon — Ocean Blue square, 3px radius (Things-style icon container) */}
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-primary
-                      flex items-center justify-center text-primary-foreground mb-4">
+      {/* Icon — Brand Orange square, 3px radius */}
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-brand-orange
+                      flex items-center justify-center text-brand-orange-foreground mb-4">
         <IconComponent className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
 
       {/* Header */}
       <div className="flex justify-between items-start gap-3 mb-2">
-        <h3 className="text-subheading font-bold text-foreground group-hover:text-primary transition-colors">
+        <h3 className="text-subheading font-bold text-foreground group-hover:text-navy transition-colors">
           {app.nome}
         </h3>
         <span className={`${status.className} text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md whitespace-nowrap`}>
@@ -47,21 +47,21 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       </div>
 
       {/* Description */}
-      <p className="text-body text-muted-foreground mb-3">
+      <p className="text-body text-muted-foreground mb-3 flex-1">
         {app.descricao}
       </p>
 
-      {/* Demo availability hint */}
+      {/* Demo availability hint — navy on light surface */}
       {app.demoUrl && (
-        <div className="inline-flex items-center gap-1.5 mb-3 text-caption font-semibold text-primary bg-background border border-border px-2.5 py-1 rounded-md">
+        <div className="inline-flex items-center gap-1.5 mb-3 self-start text-caption font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
           <PlayCircle className="w-3.5 h-3.5" />
           Acesso de demonstração disponível
         </div>
       )}
 
       {/* Category + Actions */}
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-caption font-semibold text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 flex-wrap mt-auto">
+        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-caption font-semibold text-graphite">
           {app.categoria}
         </span>
         <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-caption font-semibold text-primary hover:text-cta-hover transition-colors"
+              className="inline-flex items-center gap-1 text-caption font-semibold text-navy hover:text-brand-orange transition-colors"
             >
               <PlayCircle className="w-4 h-4" /> Demo
             </a>
@@ -82,7 +82,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
                 e.stopPropagation();
                 navigate(app.url!);
               }}
-              className="inline-flex items-center gap-1 text-caption font-semibold text-primary hover:text-cta-hover transition-colors"
+              className="inline-flex items-center gap-1 text-caption font-semibold text-navy hover:text-brand-orange transition-colors"
             >
               Saiba Mais <ArrowRight className="w-4 h-4" />
             </button>

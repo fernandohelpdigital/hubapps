@@ -50,7 +50,7 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       transition={{ duration: 0.4, delay }}
       className="bg-card rounded-lg p-5 sm:p-6 text-center"
     >
-      <span className="text-display font-extrabold text-primary block mb-1">{count}</span>
+      <span className="text-display font-extrabold text-brand-orange block mb-1">{count}</span>
       <span className="text-caption font-semibold text-muted-foreground block">{label}</span>
     </motion.div>
   );
@@ -73,7 +73,7 @@ const Hero = () => {
           className="text-4xl sm:text-5xl md:text-display font-extrabold text-foreground leading-[1.1] tracking-tight mb-5"
         >
           Seu Hub de Aplicativos para{' '}
-          <span className="text-primary">Conquistar Clientes</span>
+          <span className="text-brand-orange">Conquistar Clientes</span>
         </motion.h1>
 
         <motion.p
@@ -100,7 +100,7 @@ const Hero = () => {
           </a>
           <a
             href="#sobre"
-            className="text-[18px] font-semibold text-primary hover:text-cta-hover transition-colors"
+            className="text-[18px] font-semibold text-navy hover:text-brand-orange transition-colors"
           >
             Saber mais
           </a>

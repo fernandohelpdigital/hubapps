@@ -78,6 +78,36 @@
     /* Transitions */
     --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Numeric spacing scale (inspired by external design system).
+     * Use for editorial/precision layouts; Tailwind p-/m-/gap- utilities still work. */
+    --spacing-5: 5px;
+    --spacing-6: 6px;
+    --spacing-10: 10px;
+    --spacing-15: 15px;
+    --spacing-16: 16px;
+    --spacing-20: 20px;
+    --spacing-24: 24px;
+    --spacing-25: 25px;
+    --spacing-30: 30px;
+    --spacing-32: 32px;
+    --spacing-44: 44px;
+    --spacing-50: 50px;
+    --spacing-54: 54px;
+    --spacing-55: 55px;
+    --spacing-60: 60px;
+    --spacing-123: 123px;
+
+    /* Layout rhythm tokens */
+    --section-gap: 48px;
+    --card-padding: 20px;
+    --element-gap: 10px;
+
+    /* Editorial type scale (compact, line-height 1.78) — for captions, meta, dense lists */
+    --text-caption-xs: 11px;
+    --text-body-sm: 12px;
+    --text-body-xs: 13px;
+    --leading-editorial: 1.78;
   }
 
   .dark {

@@ -178,7 +178,7 @@ const NinjaOnePlanos = () => {
                   </div>
                   <CardTitle className="text-2xl">{plan.name}</CardTitle>
                   <CardDescription>{plan.range}</CardDescription>
-                  <span className="inline-block text-xs font-medium px-3 py-1 rounded-full bg-muted text-muted-foreground mt-2">
+                  <span className="inline-block text-body-sm font-medium px-3 py-1 rounded-full bg-muted text-muted-foreground mt-2">
                     {plan.badge}
                   </span>
                 </CardHeader>

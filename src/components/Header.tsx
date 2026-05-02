@@ -54,7 +54,7 @@ const Header = () => {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-[15px] font-semibold text-muted-foreground hover:text-primary transition-colors"
+                  className="text-[15px] font-semibold text-muted-foreground hover:text-navy transition-colors"
                 >
                   {link.label}
                 </a>

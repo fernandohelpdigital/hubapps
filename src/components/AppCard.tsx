@@ -71,7 +71,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-caption font-semibold text-navy hover:text-brand-orange transition-colors"
+              className="inline-flex items-center gap-1 text-body-xs font-semibold text-navy hover:text-brand-orange transition-colors"
             >
               <PlayCircle className="w-4 h-4" /> Demo
             </a>

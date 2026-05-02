@@ -53,7 +53,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
 
       {/* Demo availability hint — navy on light surface */}
       {app.demoUrl && (
-        <div className="inline-flex items-center gap-1.5 mb-3 self-start text-caption font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
+        <div className="inline-flex items-center gap-1.5 mb-3 self-start text-body-xs font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
           <PlayCircle className="w-3.5 h-3.5" />
           Acesso de demonstração disponível
         </div>

@@ -291,7 +291,7 @@ const SimpleLeadModal = ({
                   </button>
 
                   {/* Termos */}
-                  <p className="text-center text-muted-foreground text-xs">
+                  <p className="text-center text-muted-foreground text-body-sm">
                     Ao continuar, você concorda com nossos{' '}
                     <a href="/termos" className="text-primary hover:underline">
                       Termos de Uso
@@ -304,7 +304,7 @@ const SimpleLeadModal = ({
 
                   {/* Hint for returning users */}
                   {storedLead && (
-                    <p className="text-center text-muted-foreground text-xs mt-2">
+                    <p className="text-center text-muted-foreground text-body-sm mt-2">
                       ✓ Seus dados foram lembrados automaticamente
                     </p>
                   )}

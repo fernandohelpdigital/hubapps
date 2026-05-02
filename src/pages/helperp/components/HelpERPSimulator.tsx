@@ -38,19 +38,19 @@ const HelpERPSimulator = () => {
 
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
             <div className="bg-card rounded-xl p-5 sm:p-6 text-center">
-              <span className="block text-xs sm:text-sm text-muted-foreground mb-1">Receita Mensal</span>
+              <span className="block text-body-sm sm:text-body-xs text-muted-foreground mb-1">Receita Mensal</span>
               <span className="block text-2xl sm:text-3xl font-extrabold text-cta">
                 {fmt(monthlyRevenue)}
               </span>
             </div>
             <div className="bg-card rounded-xl p-5 sm:p-6 text-center">
-              <span className="block text-xs sm:text-sm text-muted-foreground mb-1">Receita Anual</span>
+              <span className="block text-body-sm sm:text-body-xs text-muted-foreground mb-1">Receita Anual</span>
               <span className="block text-2xl sm:text-3xl font-extrabold text-primary">
                 {fmt(annualRevenue)}
               </span>
             </div>
           </div>
-          <p className="text-center text-xs sm:text-sm text-muted-foreground mt-4">
+          <p className="text-center text-body-sm sm:text-body-xs text-muted-foreground mt-4">
             Com margem de 150% em todos
           </p>
         </div>

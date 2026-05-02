@@ -32,7 +32,7 @@ const HelpERPFeatures = () => (
             className="bg-background rounded-xl p-4 flex flex-col items-center text-center border border-border hover:shadow-md transition-shadow duration-200"
           >
             <f.icon className="w-6 h-6 text-cta mb-2" />
-            <span className="text-xs sm:text-sm font-semibold text-foreground">{f.label}</span>
+            <span className="text-body-sm sm:text-body-xs font-semibold text-foreground">{f.label}</span>
           </div>
         ))}
       </div>

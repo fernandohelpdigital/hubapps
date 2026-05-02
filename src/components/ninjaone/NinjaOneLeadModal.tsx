@@ -246,7 +246,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                         <h2 className="text-lg sm:text-xl font-bold text-card-foreground">
                           {step === 'calculator' ? 'Calculadora de Investimento' : 'Seus Dados'}
                         </h2>
-                        <p className="text-muted-foreground text-xs sm:text-sm">
+                        <p className="text-muted-foreground text-body-sm sm:text-body-xs">
                           {step === 'calculator' 
                             ? 'Simule o custo para sua operação'
                             : 'Preencha para receber seu diagnóstico'}
@@ -495,7 +495,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {storedLead && (
-                        <p className="text-center text-muted-foreground text-xs">
+                        <p className="text-center text-muted-foreground text-body-sm">
                           ✓ Seus dados foram lembrados automaticamente
                         </p>
                       )}
@@ -530,7 +530,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {/* Terms */}
-                      <p className="text-center text-muted-foreground text-xs">
+                      <p className="text-center text-muted-foreground text-body-sm">
                         Ao enviar, você concorda com nossos{' '}
                         <a href="/ninjaone/termos" className="text-primary hover:underline">
                           Termos

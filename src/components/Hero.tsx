@@ -51,7 +51,7 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       className="bg-card rounded-lg p-5 sm:p-6 text-center"
     >
       <span className="text-display font-extrabold text-brand-orange block mb-1">{count}</span>
-      <span className="text-caption font-semibold text-muted-foreground block">{label}</span>
+      <span className="text-body-xs font-semibold text-muted-foreground block">{label}</span>
     </motion.div>
   );
 };

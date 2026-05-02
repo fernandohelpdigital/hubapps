@@ -74,10 +74,10 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                     {app.nome}
                   </h2>
                   <div className="flex items-center gap-2 mt-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${status.className}`}>
+                    <span className={`px-3 py-1 rounded-full text-caption-xs font-semibold ${status.className}`}>
                       {status.label}
                     </span>
-                    <span className="px-3 py-1 bg-secondary rounded-full text-xs font-medium text-secondary-foreground">
+                    <span className="px-3 py-1 bg-secondary rounded-full text-caption-xs font-medium text-secondary-foreground">
                       {app.categoria}
                     </span>
                   </div>
@@ -140,7 +140,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                     <div className="space-y-2 pl-8">
                       <div className="flex items-center justify-between bg-background/80 rounded-lg px-3 py-2">
                         <div>
-                          <span className="text-xs text-muted-foreground">Usuário</span>
+                          <span className="text-body-sm text-muted-foreground">Usuário</span>
                           <p className="text-sm font-medium text-card-foreground">{app.demoUser}</p>
                         </div>
                         <button onClick={() => copyToClipboard(app.demoUser!, 'user')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">
@@ -149,7 +149,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                       </div>
                       <div className="flex items-center justify-between bg-background/80 rounded-lg px-3 py-2">
                         <div>
-                          <span className="text-xs text-muted-foreground">Senha</span>
+                          <span className="text-body-sm text-muted-foreground">Senha</span>
                           <p className="text-sm font-medium text-card-foreground">{app.demoPassword}</p>
                         </div>
                         <button onClick={() => copyToClipboard(app.demoPassword!, 'pass')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">

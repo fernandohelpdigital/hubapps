@@ -62,23 +62,23 @@ const Footer = () => {
             <div>
               <h4 className="font-semibold text-body text-foreground mb-3">Links Rápidos</h4>
               <ul className="space-y-2">
-                <li><a href="#aplicativos" className="text-caption text-muted-foreground hover:text-primary transition-colors">Aplicativos</a></li>
-                <li><a href="#sobre" className="text-caption text-muted-foreground hover:text-primary transition-colors">Sobre Nós</a></li>
-                <li><a href="#contato" className="text-caption text-muted-foreground hover:text-primary transition-colors">Contato</a></li>
+                <li><a href="#aplicativos" className="text-body-xs text-muted-foreground hover:text-primary transition-colors">Aplicativos</a></li>
+                <li><a href="#sobre" className="text-body-xs text-muted-foreground hover:text-primary transition-colors">Sobre Nós</a></li>
+                <li><a href="#contato" className="text-body-xs text-muted-foreground hover:text-primary transition-colors">Contato</a></li>
               </ul>
             </div>
 
             <div>
               <h4 className="font-semibold text-body text-foreground mb-3">Legal</h4>
               <ul className="space-y-2">
-                <li><a href="#" className="text-caption text-muted-foreground hover:text-primary transition-colors">Termos de Uso</a></li>
-                <li><a href="#" className="text-caption text-muted-foreground hover:text-primary transition-colors">Política de Privacidade</a></li>
+                <li><a href="#" className="text-body-xs text-muted-foreground hover:text-primary transition-colors">Termos de Uso</a></li>
+                <li><a href="#" className="text-body-xs text-muted-foreground hover:text-primary transition-colors">Política de Privacidade</a></li>
               </ul>
             </div>
           </div>
 
           <div className="mt-10 pt-6 border-t border-border">
-            <p className="text-caption text-muted-foreground text-center">
+            <p className="text-body-xs text-muted-foreground text-center">
               © {currentYear} HelpDigital. Todos os direitos reservados.
             </p>
           </div>

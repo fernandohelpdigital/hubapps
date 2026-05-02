@@ -41,7 +41,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
         <h3 className="text-subheading font-bold text-foreground group-hover:text-navy transition-colors">
           {app.nome}
         </h3>
-        <span className={`${status.className} text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md whitespace-nowrap`}>
+        <span className={`${status.className} text-caption-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md whitespace-nowrap`}>
           {status.label}
         </span>
       </div>
@@ -53,7 +53,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
 
       {/* Demo availability hint — navy on light surface */}
       {app.demoUrl && (
-        <div className="inline-flex items-center gap-1.5 mb-3 self-start text-caption font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
+        <div className="inline-flex items-center gap-1.5 mb-3 self-start text-body-xs font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
           <PlayCircle className="w-3.5 h-3.5" />
           Acesso de demonstração disponível
         </div>
@@ -61,7 +61,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
 
       {/* Category + Actions */}
       <div className="flex items-center justify-between gap-2 flex-wrap mt-auto">
-        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-caption font-semibold text-graphite">
+        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-body-xs font-semibold text-graphite">
           {app.categoria}
         </span>
         <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-caption font-semibold text-navy hover:text-brand-orange transition-colors"
+              className="inline-flex items-center gap-1 text-body-xs font-semibold text-navy hover:text-brand-orange transition-colors"
             >
               <PlayCircle className="w-4 h-4" /> Demo
             </a>
@@ -82,7 +82,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
                 e.stopPropagation();
                 navigate(app.url!);
               }}
-              className="inline-flex items-center gap-1 text-caption font-semibold text-navy hover:text-brand-orange transition-colors"
+              className="inline-flex items-center gap-1 text-body-xs font-semibold text-navy hover:text-brand-orange transition-colors"
             >
               Saiba Mais <ArrowRight className="w-4 h-4" />
             </button>

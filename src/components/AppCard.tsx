@@ -27,17 +27,17 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       tabIndex={0}
       role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
-      className="bg-card rounded-lg p-5 sm:p-6 cursor-pointer transition-shadow duration-200
+      className="bg-card rounded-lg p-card cursor-pointer transition-shadow duration-200
                  hover:shadow-things group relative h-full flex flex-col"
     >
       {/* Icon — Brand Orange square, 3px radius */}
       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-brand-orange
-                      flex items-center justify-center text-brand-orange-foreground mb-4">
+                      flex items-center justify-center text-brand-orange-foreground mb-15px">
         <IconComponent className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
 
       {/* Header */}
-      <div className="flex justify-between items-start gap-3 mb-2">
+      <div className="flex justify-between items-start gap-element mb-6px">
         <h3 className="text-subheading font-bold text-foreground group-hover:text-navy transition-colors">
           {app.nome}
         </h3>
@@ -47,24 +47,24 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       </div>
 
       {/* Description */}
-      <p className="text-body text-muted-foreground mb-3 flex-1">
+      <p className="text-body text-muted-foreground mb-10px flex-1">
         {app.descricao}
       </p>
 
       {/* Demo availability hint — navy on light surface */}
       {app.demoUrl && (
-        <div className="inline-flex items-center gap-1.5 mb-3 self-start text-body-xs font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
+        <div className="inline-flex items-center gap-1.5 mb-10px self-start text-body-xs font-semibold text-navy bg-background border border-border px-2.5 py-1 rounded-md">
           <PlayCircle className="w-3.5 h-3.5" />
           Acesso de demonstração disponível
         </div>
       )}
 
       {/* Category + Actions */}
-      <div className="flex items-center justify-between gap-2 flex-wrap mt-auto">
+      <div className="flex items-center justify-between gap-element flex-wrap mt-auto">
         <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-body-xs font-semibold text-graphite">
           {app.categoria}
         </span>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-15px">
           {app.demoUrl && (
             <a
               href={app.demoUrl}

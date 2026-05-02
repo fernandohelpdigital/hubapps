@@ -152,9 +152,9 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
             ) : (
               <>
                 {/* Header */}
-                <div className="p-6 border-b border-border">
+                <div className="p-card sm:p-24px border-b border-border">
                   <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-15px">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                         <ExternalLink className="w-6 h-6 text-primary" />
                       </div>
@@ -180,7 +180,7 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="p-6 space-y-4" autoComplete="on">
+                <form onSubmit={handleSubmit} className="p-card sm:p-24px space-y-15px" autoComplete="on">
                   {/* Nome */}
                   <div>
                     <label htmlFor="lead-name" className="block text-sm font-medium text-card-foreground mb-2">

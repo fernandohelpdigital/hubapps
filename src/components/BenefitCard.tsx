@@ -15,12 +15,12 @@ const BenefitCard = ({ icon: Icon, title, description, index }: BenefitCardProps
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ delay: index * 0.05 }}
-    className="bg-card rounded-lg p-[18px] transition-shadow duration-200 hover:shadow-things"
+    className="bg-card rounded-lg p-card transition-shadow duration-200 hover:shadow-things"
   >
-    <div className="w-11 h-11 rounded-sm bg-primary flex items-center justify-center mb-4">
+    <div className="w-11 h-11 rounded-sm bg-primary flex items-center justify-center mb-15px">
       <Icon className="w-5 h-5 text-primary-foreground" />
     </div>
-    <h3 className="text-subheading font-bold text-foreground mb-1.5">{title}</h3>
+    <h3 className="text-subheading font-bold text-foreground mb-6px">{title}</h3>
     <p className="text-body text-muted-foreground">{description}</p>
   </motion.div>
 );

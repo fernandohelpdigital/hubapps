@@ -5,7 +5,7 @@ const HelpERPFooter = () => (
     <div className="max-w-[900px] mx-auto px-4 sm:px-6">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <img src={helperpLogo} alt="HelpERP" className="h-8 w-auto" />
-        <div className="flex gap-6 text-caption">
+        <div className="flex gap-6 text-body-xs">
           <a href="https://ajuda.vendaerp.com.br" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
             Central de Vendas
           </a>
@@ -14,7 +14,7 @@ const HelpERPFooter = () => (
           </a>
         </div>
       </div>
-      <div className="mt-6 text-center text-caption text-muted-foreground">
+      <div className="mt-6 text-center text-body-xs text-muted-foreground">
         © 2026 HelpDigital TI. Todos os direitos reservados.
       </div>
     </div>

@@ -167,7 +167,7 @@ const NinjaOnePlanos = () => {
               <Card className={`relative h-full flex flex-col ${plan.popular ? 'border-success border-2 shadow-lg' : ''}`}>
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="bg-success text-white text-xs font-semibold px-4 py-1 rounded-full">
+                    <span className="bg-success text-white text-caption-xs font-semibold px-4 py-1 rounded-full">
                       Mais Popular
                     </span>
                   </div>

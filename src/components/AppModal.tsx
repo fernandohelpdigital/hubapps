@@ -64,8 +64,8 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             {/* Drag handle for mobile */}
             <div className="sm:hidden w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-1" />
             
-            <div className="p-4 sm:p-6 border-b border-border flex items-start justify-between gap-3 sm:gap-4">
-              <div className="flex items-center gap-3 sm:gap-4">
+            <div className="p-card sm:p-24px border-b border-border flex items-start justify-between gap-15px">
+              <div className="flex items-center gap-15px">
                 <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                   <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
                 </div>
@@ -73,7 +73,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                   <h2 id="modal-title" className="text-xl sm:text-2xl font-bold text-card-foreground">
                     {app.nome}
                   </h2>
-                  <div className="flex items-center gap-2 mt-2">
+                  <div className="flex items-center gap-element mt-element">
                     <span className={`px-3 py-1 rounded-full text-caption-xs font-semibold ${status.className}`}>
                       {status.label}
                     </span>
@@ -93,15 +93,15 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             </div>
 
             {/* Content */}
-            <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(85vh-220px)] sm:max-h-[calc(90vh-200px)] overscroll-contain">
-              <p className="text-muted-foreground leading-relaxed mb-8">
+            <div className="p-card sm:p-24px overflow-y-auto max-h-[calc(85vh-220px)] sm:max-h-[calc(90vh-200px)] overscroll-contain">
+              <p className="text-muted-foreground leading-relaxed mb-30px">
                 {app.descricaoCompleta}
               </p>
 
               {/* Info sections */}
-              <div className="space-y-6">
-                <div className="bg-secondary/50 rounded-xl p-5">
-                  <div className="flex items-center gap-3 mb-3">
+              <div className="space-y-24px">
+                <div className="bg-secondary/50 rounded-xl p-card">
+                  <div className="flex items-center gap-15px mb-10px">
                     <Users className="w-5 h-5 text-primary" />
                     <h3 className="font-semibold text-card-foreground">Para quem é?</h3>
                   </div>
@@ -110,8 +110,8 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                   </p>
                 </div>
 
-                <div className="bg-secondary/50 rounded-xl p-5">
-                  <div className="flex items-center gap-3 mb-3">
+                <div className="bg-secondary/50 rounded-xl p-card">
+                  <div className="flex items-center gap-15px mb-10px">
                     <Wrench className="w-5 h-5 text-primary" />
                     <h3 className="font-semibold text-card-foreground">O que faz?</h3>
                   </div>
@@ -120,8 +120,8 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                   </p>
                 </div>
 
-                <div className="bg-secondary/50 rounded-xl p-5">
-                  <div className="flex items-center gap-3 mb-3">
+                <div className="bg-secondary/50 rounded-xl p-card">
+                  <div className="flex items-center gap-15px mb-10px">
                     <Target className="w-5 h-5 text-primary" />
                     <h3 className="font-semibold text-card-foreground">Como conseguir clientes?</h3>
                   </div>
@@ -132,12 +132,12 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
 
                 {/* Demo credentials */}
                 {app.demoUrl && app.demoUser && (
-                  <div className="bg-accent/30 border border-accent rounded-xl p-5 mt-6">
-                    <div className="flex items-center gap-3 mb-3">
+                  <div className="bg-accent/30 border border-accent rounded-xl p-card mt-24px">
+                    <div className="flex items-center gap-15px mb-10px">
                       <Monitor className="w-5 h-5 text-primary" />
                       <h3 className="font-semibold text-card-foreground">Acessar Demo</h3>
                     </div>
-                    <div className="space-y-2 pl-8">
+                    <div className="space-y-element pl-8">
                       <div className="flex items-center justify-between bg-background/80 rounded-lg px-3 py-2">
                         <div>
                           <span className="text-body-sm text-muted-foreground">Usuário</span>
@@ -160,7 +160,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                         href={app.demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 mt-2 text-sm font-semibold text-primary hover:underline"
+                        className="inline-flex items-center gap-element mt-element text-sm font-semibold text-primary hover:underline"
                       >
                         <ExternalLink className="w-4 h-4" />
                         Abrir Demo
@@ -172,7 +172,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             </div>
 
             {/* Footer */}
-            <div className="p-4 sm:p-6 border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-3 safe-area-bottom">
+            <div className="p-card sm:p-24px border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-15px safe-area-bottom">
               {app.status === 'disponivel' && (
                 <button
                   onClick={handleAccessClick}

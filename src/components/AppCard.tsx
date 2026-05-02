@@ -82,7 +82,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
                 e.stopPropagation();
                 navigate(app.url!);
               }}
-              className="inline-flex items-center gap-1 text-caption font-semibold text-navy hover:text-brand-orange transition-colors"
+              className="inline-flex items-center gap-1 text-body-xs font-semibold text-navy hover:text-brand-orange transition-colors"
             >
               Saiba Mais <ArrowRight className="w-4 h-4" />
             </button>

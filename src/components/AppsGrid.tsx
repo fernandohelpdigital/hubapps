@@ -44,7 +44,7 @@ const AppsGrid = () => {
   };
 
   return (
-    <section id="aplicativos" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+    <section id="aplicativos" className="max-w-[900px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
       {/* Section header */}
       <div className="text-center mb-10 sm:mb-16">
         <motion.h2

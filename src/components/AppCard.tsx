@@ -18,48 +18,42 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.1 }}
+      transition={{ duration: 0.3, delay: index * 0.05 }}
       onClick={onClick}
       onKeyDown={(e) => e.key === 'Enter' && onClick()}
       tabIndex={0}
       role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
-      className="bg-surface rounded-2xl p-5 sm:p-8 cursor-pointer border border-border/50 
-                 hover:border-primary/20 transition-all duration-300 active:scale-[0.98] sm:hover:-translate-y-2
-                 hover:shadow-large group relative overflow-hidden"
+      className="bg-card rounded-lg p-[18px] cursor-pointer transition-shadow duration-200
+                 hover:shadow-things group relative"
     >
-      {/* Top colored line - appears on hover */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-primary 
-                      scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-
-      {/* Icon */}
-      <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-primary-dark 
-                      flex items-center justify-center text-primary-foreground mb-4 sm:mb-6
-                      group-hover:scale-105 transition-transform">
-        <IconComponent className="w-6 h-6 sm:w-8 sm:h-8" />
+      {/* Icon — Ocean Blue square, 3px radius (Things-style icon container) */}
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-primary
+                      flex items-center justify-center text-primary-foreground mb-4">
+        <IconComponent className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
 
-      {/* Header with name and badge */}
-      <div className="flex justify-between items-start gap-2 sm:gap-3 mb-3 sm:mb-4">
-        <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+      {/* Header */}
+      <div className="flex justify-between items-start gap-3 mb-2">
+        <h3 className="text-subheading font-bold text-foreground group-hover:text-primary transition-colors">
           {app.nome}
         </h3>
-        <span className={`${status.className} text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full whitespace-nowrap`}>
+        <span className={`${status.className} text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md whitespace-nowrap`}>
           {status.label}
         </span>
       </div>
 
       {/* Description */}
-      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-3 sm:mb-4">
+      <p className="text-body text-muted-foreground mb-3">
         {app.descricao}
       </p>
 
       {/* Demo availability hint */}
       {app.demoUrl && (
-        <div className="inline-flex items-center gap-1.5 mb-3 sm:mb-4 text-xs font-semibold text-primary-dark bg-primary/10 px-3 py-1 rounded-full">
+        <div className="inline-flex items-center gap-1.5 mb-3 text-caption font-semibold text-primary bg-background border border-border px-2.5 py-1 rounded-md">
           <PlayCircle className="w-3.5 h-3.5" />
           Acesso de demonstração disponível
         </div>
@@ -67,7 +61,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
 
       {/* Category + Actions */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <span className="inline-block px-4 py-2 bg-secondary rounded-full text-sm font-semibold text-muted-foreground">
+        <span className="inline-block px-3 py-1 bg-background border border-border rounded-md text-caption font-semibold text-muted-foreground">
           {app.categoria}
         </span>
         <div className="flex items-center gap-3">
@@ -77,7 +71,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary-dark hover:underline transition-colors"
+              className="inline-flex items-center gap-1 text-caption font-semibold text-primary hover:text-cta-hover transition-colors"
             >
               <PlayCircle className="w-4 h-4" /> Demo
             </a>
@@ -88,7 +82,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
                 e.stopPropagation();
                 navigate(app.url!);
               }}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline transition-colors"
+              className="inline-flex items-center gap-1 text-caption font-semibold text-primary hover:text-cta-hover transition-colors"
             >
               Saiba Mais <ArrowRight className="w-4 h-4" />
             </button>

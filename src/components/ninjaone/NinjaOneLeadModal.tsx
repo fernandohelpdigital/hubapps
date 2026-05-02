@@ -216,7 +216,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
             <div className="sm:hidden w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-1" />
 
             {isSuccess ? (
-              <div className="p-8 text-center">
+              <div className="p-24px text-center">
                 <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
                   <Check className="h-8 w-8 text-success" />
                 </div>
@@ -274,7 +274,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                   {step === 'calculator' ? (
                     <div className="space-y-15px">
                       {/* Licenses and Plan */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-15px">
                         <div>
                           <label className="block text-sm font-medium text-card-foreground mb-2">
                             Nº de Licenças *
@@ -331,7 +331,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {/* CNPJ and Cargo */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-15px">
                         <div>
                           <label className="block text-sm font-medium text-card-foreground mb-2">
                             CNPJ

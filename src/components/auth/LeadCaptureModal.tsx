@@ -138,7 +138,7 @@ const LeadCaptureModal = ({ isOpen, onClose, app }: LeadCaptureModalProps) => {
           >
             {isSuccess ? (
               // Success State
-              <div className="p-8 text-center">
+              <div className="p-24px text-center">
                 <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
                   <Check className="h-8 w-8 text-success" />
                 </div>

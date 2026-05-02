@@ -1,7 +1,7 @@
 import helperpLogo from '@/assets/logo-helperp.png';
 
 const HelpERPFooter = () => (
-  <footer className="bg-[#0d2137] border-t border-white/10 py-8 sm:py-10">
+  <footer className="bg-[hsl(220 6% 21%)] border-t border-white/10 py-8 sm:py-10">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
         <img src={helperpLogo} alt="HelpERP" className="h-8 w-auto brightness-0 invert" />

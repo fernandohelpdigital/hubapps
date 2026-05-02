@@ -6,11 +6,11 @@ const HelpERPHero = () => {
   const navigate = useNavigate();
 
   return (
-    <section className="relative overflow-hidden bg-[#0d2137]">
+    <section className="relative overflow-hidden bg-[hsl(220 6% 21%)]">
       {/* Background effects */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#f7941d]/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#28a745]/5 rounded-full blur-[120px]" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[hsl(215 95% 65%)]/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-[hsl(217 84% 53%)]/5 rounded-full blur-[120px]" />
       </div>
 
       {/* Nav */}
@@ -30,13 +30,13 @@ const HelpERPHero = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 md:pt-16 md:pb-28">
         <div className="max-w-3xl mx-auto text-center space-y-6 sm:space-y-8">
           {/* Badge */}
-          <span className="inline-flex items-center gap-2 bg-[#f7941d]/15 text-[#f7941d] text-sm sm:text-base font-semibold px-5 py-2 rounded-full border border-[#f7941d]/30">
+          <span className="inline-flex items-center gap-2 bg-[hsl(215 95% 65%)]/15 text-[hsl(215 95% 65%)] text-sm sm:text-base font-semibold px-5 py-2 rounded-full border border-[hsl(215 95% 65%)]/30">
             💰 Margem de 150% garantida
           </span>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
             Transforme sua base de clientes em{' '}
-            <span className="text-[#f7941d]">receita recorrente</span>{' '}
+            <span className="text-[hsl(215 95% 65%)]">receita recorrente</span>{' '}
             com o HelpERP
           </h1>
 
@@ -50,7 +50,7 @@ const HelpERPHero = () => {
               href="https://wa.me/5562985139000?text=Quero%20revender%20o%20HelpERP"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#f7941d] text-white px-8 py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-[#e8880f] transition-colors active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 bg-[hsl(215 95% 65%)] text-white px-8 py-4 rounded-lg font-bold text-base sm:text-lg hover:bg-[hsl(215 87% 67%)] transition-colors active:scale-[0.98]"
             >
               Quero Aumentar Minha Receita <ArrowRight className="w-5 h-5" />
             </a>

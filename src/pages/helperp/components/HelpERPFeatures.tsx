@@ -20,9 +20,9 @@ const features = [
 ];
 
 const HelpERPFeatures = () => (
-  <section className="py-16 sm:py-24 bg-[#f5f7f9]">
+  <section className="py-16 sm:py-24 bg-[hsl(210 17% 96%)]">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0d2137] text-center mb-10 sm:mb-14">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[hsl(220 6% 21%)] text-center mb-10 sm:mb-14">
         Um ERP completo com sua marca
       </h2>
       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4 sm:gap-5">
@@ -31,8 +31,8 @@ const HelpERPFeatures = () => (
             key={f.label}
             className="bg-white rounded-xl p-4 flex flex-col items-center text-center border border-gray-100 hover:shadow-md transition-shadow duration-200"
           >
-            <f.icon className="w-6 h-6 text-[#f7941d] mb-2" />
-            <span className="text-xs sm:text-sm font-semibold text-[#0d2137]">{f.label}</span>
+            <f.icon className="w-6 h-6 text-[hsl(215 95% 65%)] mb-2" />
+            <span className="text-xs sm:text-sm font-semibold text-[hsl(220 6% 21%)]">{f.label}</span>
           </div>
         ))}
       </div>

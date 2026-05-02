@@ -14,12 +14,12 @@ const HelpERPMath = () => (
 
       {/* Visual flow */}
       <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-10">
-        <div className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border flex-1 w-full md:w-auto">
+        <div className="bg-background rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border flex-1 w-full md:w-auto">
           <span className="text-sm text-muted-foreground block mb-1">Seu custo</span>
           <span className="text-3xl sm:text-4xl font-extrabold text-foreground">X</span>
         </div>
         <ArrowRight className="w-8 h-8 text-cta rotate-90 md:rotate-0 shrink-0" />
-        <div className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border flex-1 w-full md:w-auto">
+        <div className="bg-background rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border flex-1 w-full md:w-auto">
           <span className="text-sm text-muted-foreground block mb-1">Você cobra</span>
           <span className="text-3xl sm:text-4xl font-extrabold text-cta">2.5X</span>
         </div>

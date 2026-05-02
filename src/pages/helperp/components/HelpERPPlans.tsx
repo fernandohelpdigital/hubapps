@@ -44,7 +44,7 @@ const plans = [
 ];
 
 const HelpERPPlans = () => (
-  <section className="py-16 sm:py-24 bg-white">
+  <section className="py-16 sm:py-24 bg-background">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-12 sm:mb-16">
         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
@@ -59,7 +59,7 @@ const HelpERPPlans = () => (
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className={`relative bg-white rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border ${
+            className={`relative bg-background rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border ${
               plan.popular
                 ? 'border-cta shadow-lg shadow-cta/10 ring-1 ring-cta/20'
                 : 'border-border'

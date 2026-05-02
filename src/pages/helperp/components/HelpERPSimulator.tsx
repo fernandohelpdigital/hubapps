@@ -23,7 +23,7 @@ const HelpERPSimulator = () => {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 sm:p-10 shadow-sm border border-border">
+        <div className="bg-background rounded-xl p-6 sm:p-10 shadow-sm border border-border">
           <label className="block text-sm font-semibold text-foreground mb-4">
             Número de clientes ativos: <span className="text-cta">{clients}</span>
           </label>

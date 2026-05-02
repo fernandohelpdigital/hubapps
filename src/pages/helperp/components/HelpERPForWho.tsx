@@ -8,7 +8,7 @@ const audiences = [
 ];
 
 const HelpERPForWho = () => (
-  <section className="py-16 sm:py-24 bg-white">
+  <section className="py-16 sm:py-24 bg-background">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground text-center mb-10 sm:mb-14">
         Para quem é o programa de revenda HelpERP?

@@ -233,7 +233,7 @@ const IASobDemanda = () => {
         </section>
 
         {/* How to start */}
-        <section className="bg-card border-y border-border py-16 sm:py-20">
+        <section className="bg-card border-y border-border py-section sm:py-20">
           <div className="max-w-[900px] mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
               <span className="inline-block text-caption-xs font-bold uppercase tracking-wider text-graphite mb-2">
@@ -277,7 +277,7 @@ const IASobDemanda = () => {
         </section>
 
         {/* Service CTA — IA sob demanda */}
-        <section className="max-w-[900px] mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <section className="max-w-[900px] mx-auto px-4 sm:px-6 py-section sm:py-20">
           <div className="bg-card rounded-lg p-8 sm:p-12">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-center">
               <div>

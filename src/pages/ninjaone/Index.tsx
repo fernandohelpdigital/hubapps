@@ -166,7 +166,7 @@ const NinjaOneIndex = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-[hsl(var(--dark))] text-white py-16">
+      <section className="bg-[hsl(var(--dark))] text-white py-section sm:py-20">
         <div className="section-container py-0">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -221,7 +221,7 @@ const NinjaOneIndex = () => {
       </section>
 
       {/* LATAM Expansion Section */}
-      <section className="bg-gradient-to-br from-primary/10 to-transparent py-16">
+      <section className="bg-gradient-to-br from-primary/10 to-transparent py-section sm:py-20">
         <div className="section-container py-0">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>

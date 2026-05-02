@@ -12,7 +12,7 @@ const HelpERPSimulator = () => {
     v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
 
   return (
-    <section className="py-16 sm:py-24 bg-card">
+    <section className="py-section sm:py-20 bg-card">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 sm:mb-14">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">

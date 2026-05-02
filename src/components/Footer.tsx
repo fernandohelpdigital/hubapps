@@ -8,7 +8,7 @@ const Footer = () => {
   return (
     <>
       {/* CTA Section — Cloud Gray card-like */}
-      <section id="contato" className="bg-background py-12 sm:py-20">
+      <section id="contato" className="bg-background py-section sm:py-20">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6">
           <div className="bg-card rounded-lg p-8 sm:p-12 text-center">
             <motion.h2

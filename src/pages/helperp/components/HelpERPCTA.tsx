@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 
 const HelpERPCTA = () => (
-  <section className="bg-background py-16 sm:py-20">
+  <section className="bg-background py-section sm:py-20">
     <div className="max-w-[900px] mx-auto px-4 sm:px-6">
       <div className="bg-card rounded-lg p-8 sm:p-12 text-center">
         <h2 className="text-3xl sm:text-display font-extrabold text-foreground leading-tight mb-3">

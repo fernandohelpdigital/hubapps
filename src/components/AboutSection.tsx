@@ -16,7 +16,7 @@ const benefits = [
 
 const AboutSection = () => {
   return (
-    <section id="sobre" className="bg-background py-12 sm:py-20">
+    <section id="sobre" className="bg-background py-section sm:py-20">
       <div className="max-w-[900px] mx-auto px-4 sm:px-6">
         <div className="text-center mb-10 sm:mb-12">
           <motion.h2

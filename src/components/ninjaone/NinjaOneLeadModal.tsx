@@ -495,7 +495,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {storedLead && (
-                        <p className="text-center text-muted-foreground text-xs">
+                        <p className="text-center text-muted-foreground text-body-sm">
                           ✓ Seus dados foram lembrados automaticamente
                         </p>
                       )}

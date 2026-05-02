@@ -291,7 +291,7 @@ const SimpleLeadModal = ({
                   </button>
 
                   {/* Termos */}
-                  <p className="text-center text-muted-foreground text-xs">
+                  <p className="text-center text-muted-foreground text-body-sm">
                     Ao continuar, você concorda com nossos{' '}
                     <a href="/termos" className="text-primary hover:underline">
                       Termos de Uso

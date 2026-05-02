@@ -80,8 +80,8 @@ const AppsGrid = () => {
         />
       </motion.div>
 
-      {/* Apps grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+      {/* Apps grid — equal-height cards, consistent gap */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
         {filteredApps.map((app, index) => (
           <AppCard
             key={app.id}

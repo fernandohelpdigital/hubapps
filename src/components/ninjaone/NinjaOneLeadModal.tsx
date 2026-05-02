@@ -216,7 +216,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
             <div className="sm:hidden w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-1" />
 
             {isSuccess ? (
-              <div className="p-8 text-center">
+              <div className="p-24px text-center">
                 <div className="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
                   <Check className="h-8 w-8 text-success" />
                 </div>
@@ -236,9 +236,9 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
             ) : (
               <>
                 {/* Header */}
-                <div className="p-4 sm:p-6 border-b border-border">
+                <div className="p-card sm:p-24px border-b border-border">
                   <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3 sm:gap-4">
+                    <div className="flex items-center gap-15px">
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center">
                         <Calculator className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                       </div>
@@ -263,18 +263,18 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                   </div>
 
                   {/* Progress indicator */}
-                  <div className="flex gap-2 mt-4">
+                  <div className="flex gap-element mt-element">
                     <div className="h-1 flex-1 rounded-full bg-primary" />
                     <div className={`h-1 flex-1 rounded-full transition-colors ${step === 'form' ? 'bg-primary' : 'bg-border'}`} />
                   </div>
                 </div>
 
                 {/* Content */}
-                <div className="p-4 sm:p-6 overflow-y-auto max-h-[calc(90vh-140px)] overscroll-contain">
+                <div className="p-card sm:p-24px overflow-y-auto max-h-[calc(90vh-140px)] overscroll-contain">
                   {step === 'calculator' ? (
-                    <div className="space-y-4">
+                    <div className="space-y-15px">
                       {/* Licenses and Plan */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-15px">
                         <div>
                           <label className="block text-sm font-medium text-card-foreground mb-2">
                             Nº de Licenças *
@@ -314,7 +314,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {/* Price Calculator */}
-                      <div className="bg-primary/10 rounded-xl p-4 sm:p-5">
+                      <div className="bg-primary/10 rounded-xl p-card">
                         <div className="flex items-center gap-2 mb-2">
                           <Calculator className="h-5 w-5 text-primary" />
                           <span className="font-medium text-card-foreground">Estimativa Mensal</span>
@@ -331,7 +331,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {/* CNPJ and Cargo */}
-                      <div className="grid grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 gap-15px">
                         <div>
                           <label className="block text-sm font-medium text-card-foreground mb-2">
                             CNPJ
@@ -399,7 +399,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </button>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmit} className="space-y-4" autoComplete="on">
+                    <form onSubmit={handleSubmit} className="space-y-15px" autoComplete="on">
                       {/* Nome */}
                       <div>
                         <label htmlFor="ninja-name" className="block text-sm font-medium text-card-foreground mb-2">
@@ -501,7 +501,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       )}
 
                       {/* Buttons */}
-                      <div className="flex gap-3">
+                      <div className="flex gap-15px">
                         <button
                           type="button"
                           onClick={() => setStep('calculator')}

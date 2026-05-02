@@ -91,8 +91,8 @@ const AuthModal = ({ isOpen, onClose, initialMode = 'login', onSuccess }: AuthMo
             className="bg-card rounded-2xl shadow-large max-w-md w-full overflow-hidden"
           >
             {/* Header */}
-            <div className="p-6 border-b border-border flex items-center justify-between">
-              <div className="flex items-center gap-3">
+            <div className="p-card sm:p-24px border-b border-border flex items-center justify-between">
+              <div className="flex items-center gap-element">
                 {mode === 'forgot' && (
                   <button
                     onClick={() => {
@@ -128,7 +128,7 @@ const AuthModal = ({ isOpen, onClose, initialMode = 'login', onSuccess }: AuthMo
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+            <form onSubmit={handleSubmit} className="p-card sm:p-24px space-y-15px">
               {/* Forgot Password - Email Sent Success */}
               {mode === 'forgot' && resetEmailSent ? (
                 <div className="text-center py-4">

@@ -73,9 +73,9 @@ const Header = () => {
                     </span>
                     <Link
                       to="/dashboard"
-                      className="flex items-center gap-2 px-3 py-1.5 text-[15px] font-semibold text-primary 
-                                 hover:text-cta-hover transition-colors border border-border rounded-md
-                                 hover:border-primary"
+                      className="flex items-center gap-2 px-3 py-1.5 text-[15px] font-semibold text-navy 
+                                 hover:text-brand-orange transition-colors border border-border rounded-md
+                                 hover:border-brand-orange"
                     >
                       <LayoutDashboard className="w-4 h-4" />
                       Dashboard

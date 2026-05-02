@@ -246,7 +246,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                         <h2 className="text-lg sm:text-xl font-bold text-card-foreground">
                           {step === 'calculator' ? 'Calculadora de Investimento' : 'Seus Dados'}
                         </h2>
-                        <p className="text-muted-foreground text-xs sm:text-sm">
+                        <p className="text-muted-foreground text-body-sm sm:text-body-xs">
                           {step === 'calculator' 
                             ? 'Simule o custo para sua operação'
                             : 'Preencha para receber seu diagnóstico'}

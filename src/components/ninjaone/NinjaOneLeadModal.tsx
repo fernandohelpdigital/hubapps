@@ -530,7 +530,7 @@ const NinjaOneLeadModal = ({ isOpen, onClose, selectedPlan }: NinjaOneLeadModalP
                       </div>
 
                       {/* Terms */}
-                      <p className="text-center text-muted-foreground text-xs">
+                      <p className="text-center text-muted-foreground text-body-sm">
                         Ao enviar, você concorda com nossos{' '}
                         <a href="/ninjaone/termos" className="text-primary hover:underline">
                           Termos

@@ -56,7 +56,9 @@ const App = () => (
             {/* HelpERP Routes */}
             <Route path="/helperp" element={<HelpERPIndex />} />
 
-            
+            {/* Service Routes */}
+            <Route path="/ia-sob-demanda" element={<IASobDemanda />} />
+
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={
               <ProtectedRoute>

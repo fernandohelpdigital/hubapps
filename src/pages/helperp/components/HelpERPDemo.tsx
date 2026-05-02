@@ -15,7 +15,7 @@ const HelpERPDemo = () => {
   };
 
   return (
-    <section id="demo" className="bg-background py-16 sm:py-20">
+    <section id="demo" className="bg-background py-section sm:py-20">
       <div className="max-w-[900px] mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-2 bg-card text-primary text-caption font-semibold px-4 py-1.5 rounded-xl mb-4">

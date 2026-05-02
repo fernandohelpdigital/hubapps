@@ -20,7 +20,7 @@ const features = [
 ];
 
 const HelpERPFeatures = () => (
-  <section className="py-16 sm:py-24 bg-card">
+  <section className="py-section sm:py-20 bg-card">
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground text-center mb-10 sm:mb-14">
         Um ERP completo com sua marca

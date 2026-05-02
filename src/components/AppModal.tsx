@@ -149,7 +149,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                       </div>
                       <div className="flex items-center justify-between bg-background/80 rounded-lg px-3 py-2">
                         <div>
-                          <span className="text-xs text-muted-foreground">Senha</span>
+                          <span className="text-body-sm text-muted-foreground">Senha</span>
                           <p className="text-sm font-medium text-card-foreground">{app.demoPassword}</p>
                         </div>
                         <button onClick={() => copyToClipboard(app.demoPassword!, 'pass')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">

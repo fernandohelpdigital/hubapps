@@ -39,7 +39,7 @@ const HelpERPWhy = () => (
         {cards.map((c) => (
           <div
             key={c.title}
-            className="bg-card rounded-xl p-6 sm:p-8 hover:-translate-y-1 transition-transform duration-300 hover:shadow-lg border border-gray-100"
+            className="bg-card rounded-xl p-6 sm:p-8 hover:-translate-y-1 transition-transform duration-300 hover:shadow-lg border border-border"
           >
             <div className={`w-12 h-12 ${c.bg} rounded-xl flex items-center justify-center mb-5`}>
               <c.icon className={`w-6 h-6 ${c.color}`} />

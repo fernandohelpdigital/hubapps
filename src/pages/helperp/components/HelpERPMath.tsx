@@ -14,12 +14,12 @@ const HelpERPMath = () => (
 
       {/* Visual flow */}
       <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-10">
-        <div className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-gray-100 flex-1 w-full md:w-auto">
+        <div className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border flex-1 w-full md:w-auto">
           <span className="text-sm text-muted-foreground block mb-1">Seu custo</span>
           <span className="text-3xl sm:text-4xl font-extrabold text-foreground">X</span>
         </div>
         <ArrowRight className="w-8 h-8 text-cta rotate-90 md:rotate-0 shrink-0" />
-        <div className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-gray-100 flex-1 w-full md:w-auto">
+        <div className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border flex-1 w-full md:w-auto">
           <span className="text-sm text-muted-foreground block mb-1">Você cobra</span>
           <span className="text-3xl sm:text-4xl font-extrabold text-cta">2.5X</span>
         </div>
@@ -35,10 +35,10 @@ const HelpERPMath = () => (
       </p>
 
       <div className="bg-card rounded-xl p-6 sm:p-8 text-center">
-        <p className="text-white/90 text-sm sm:text-base md:text-lg leading-relaxed">
+        <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed">
           "Se você já atende <span className="text-cta font-bold">10 empresas de TI</span> e adiciona o ERP como serviço, 
           são <span className="text-cta font-bold">10 novas fontes de receita recorrente</span> com margem de 150%. 
-          <span className="text-white font-bold"> Sem prospectar ninguém novo.</span>"
+          <span className="text-foreground font-bold"> Sem prospectar ninguém novo.</span>"
         </p>
       </div>
     </div>

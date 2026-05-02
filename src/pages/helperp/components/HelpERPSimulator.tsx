@@ -23,7 +23,7 @@ const HelpERPSimulator = () => {
           </p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 sm:p-10 shadow-sm border border-gray-100">
+        <div className="bg-white rounded-xl p-6 sm:p-10 shadow-sm border border-border">
           <label className="block text-sm font-semibold text-foreground mb-4">
             Número de clientes ativos: <span className="text-cta">{clients}</span>
           </label>
@@ -38,13 +38,13 @@ const HelpERPSimulator = () => {
 
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
             <div className="bg-card rounded-xl p-5 sm:p-6 text-center">
-              <span className="block text-xs sm:text-sm text-white/60 mb-1">Receita Mensal</span>
+              <span className="block text-xs sm:text-sm text-muted-foreground mb-1">Receita Mensal</span>
               <span className="block text-2xl sm:text-3xl font-extrabold text-cta">
                 {fmt(monthlyRevenue)}
               </span>
             </div>
             <div className="bg-card rounded-xl p-5 sm:p-6 text-center">
-              <span className="block text-xs sm:text-sm text-white/60 mb-1">Receita Anual</span>
+              <span className="block text-xs sm:text-sm text-muted-foreground mb-1">Receita Anual</span>
               <span className="block text-2xl sm:text-3xl font-extrabold text-primary">
                 {fmt(annualRevenue)}
               </span>

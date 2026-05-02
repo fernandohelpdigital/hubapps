@@ -12,7 +12,7 @@ const HelpERPNumbers = () => (
         {stats.map((s) => (
           <div
             key={s.value}
-            className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-gray-100 hover:-translate-y-1 transition-transform duration-300"
+            className="bg-white rounded-xl p-6 sm:p-8 text-center shadow-sm border border-border hover:-translate-y-1 transition-transform duration-300"
           >
             <span className="block text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">
               {s.value}

@@ -62,11 +62,11 @@ const HelpERPPlans = () => (
             className={`relative bg-white rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border ${
               plan.popular
                 ? 'border-cta shadow-lg shadow-cta/10 ring-1 ring-cta/20'
-                : 'border-gray-200'
+                : 'border-border'
             }`}
           >
             {plan.popular && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-white text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-foreground text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
                 ⭐ MAIS VENDIDO
               </span>
             )}
@@ -96,7 +96,7 @@ const HelpERPPlans = () => (
               rel="noopener noreferrer"
               className={`block w-full text-center py-3 rounded-lg font-semibold text-sm transition-colors active:scale-[0.98] ${
                 plan.popular
-                  ? 'bg-cta text-white hover:bg-cta-hover'
+                  ? 'bg-cta text-foreground hover:bg-cta-hover'
                   : 'border border-border text-foreground hover:bg-card'
               }`}
             >

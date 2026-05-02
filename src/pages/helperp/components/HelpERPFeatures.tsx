@@ -29,7 +29,7 @@ const HelpERPFeatures = () => (
         {features.map((f) => (
           <div
             key={f.label}
-            className="bg-white rounded-xl p-4 flex flex-col items-center text-center border border-gray-100 hover:shadow-md transition-shadow duration-200"
+            className="bg-white rounded-xl p-4 flex flex-col items-center text-center border border-border hover:shadow-md transition-shadow duration-200"
           >
             <f.icon className="w-6 h-6 text-cta mb-2" />
             <span className="text-xs sm:text-sm font-semibold text-foreground">{f.label}</span>

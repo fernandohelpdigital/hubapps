@@ -43,7 +43,7 @@ const HelpERPFAQ = () => (
           <AccordionItem
             key={i}
             value={`faq-${i}`}
-            className="bg-card rounded-xl border border-gray-100 px-5 sm:px-6"
+            className="bg-card rounded-xl border border-border px-5 sm:px-6"
           >
             <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4">
               {faq.q}

@@ -7,15 +7,21 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: "1.5rem",
       screens: {
-        "2xl": "1400px",
+        "2xl": "900px",
       },
     },
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        logo: ['"Space Mono"', 'monospace'],
+        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+      },
+      fontSize: {
+        caption: ['13px', { lineHeight: '1.4' }],
+        body: ['16px', { lineHeight: '1.6' }],
+        subheading: ['18px', { lineHeight: '1.35' }],
+        heading: ['24px', { lineHeight: '1.25' }],
+        display: ['36px', { lineHeight: '1.2' }],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -28,6 +34,11 @@ export default {
           DEFAULT: "hsl(var(--primary))",
           dark: "hsl(var(--primary-dark))",
           foreground: "hsl(var(--primary-foreground))",
+        },
+        cta: {
+          DEFAULT: "hsl(var(--cta))",
+          foreground: "hsl(var(--cta-foreground))",
+          hover: "hsl(var(--cta-hover))",
         },
         dark: {
           DEFAULT: "hsl(var(--dark))",
@@ -78,15 +89,16 @@ export default {
         },
       },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "18px",   // cards
+        md: "6px",    // buttons / inputs
+        sm: "3px",    // icons
+        xl: "12.8px", // hero label
       },
       boxShadow: {
-        'soft': '0 2px 8px -2px hsl(0 0% 0% / 0.08)',
-        'medium': '0 4px 12px -2px hsl(0 0% 0% / 0.12)',
-        'large': '0 8px 24px -4px hsl(0 0% 0% / 0.15)',
-        'primary': '0 10px 30px -10px hsl(18 78% 54% / 0.4)',
+        things: '0 2px 8px 0 rgba(0, 0, 0, 0.10), 0 0 2px 0 rgba(0, 0, 0, 0.10)',
+        soft: '0 2px 8px 0 rgba(0, 0, 0, 0.08)',
+        medium: '0 2px 8px 0 rgba(0, 0, 0, 0.10)',
+        large: '0 2px 8px 0 rgba(0, 0, 0, 0.12)',
       },
       keyframes: {
         "accordion-down": {
@@ -98,35 +110,24 @@ export default {
           to: { height: "0" },
         },
         "fade-up": {
-          from: { opacity: "0", transform: "translateY(20px)" },
+          from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
         "fade-in": {
           from: { opacity: "0" },
           to: { opacity: "1" },
         },
-        "slide-in-right": {
-          from: { transform: "translateX(100%)" },
-          to: { transform: "translateX(0)" },
-        },
         "scale-in": {
-          from: { transform: "scale(0.95)", opacity: "0" },
+          from: { transform: "scale(0.98)", opacity: "0" },
           to: { transform: "scale(1)", opacity: "1" },
-        },
-        "counter-pulse": {
-          "0%": { transform: "scale(0.5)", opacity: "0" },
-          "70%": { transform: "scale(1.1)" },
-          "100%": { transform: "scale(1)", opacity: "1" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-up": "fade-up 0.6s ease-out forwards",
-        "fade-in": "fade-in 0.4s ease-out forwards",
-        "slide-in-right": "slide-in-right 0.3s ease-out",
+        "fade-up": "fade-up 0.5s ease-out forwards",
+        "fade-in": "fade-in 0.3s ease-out forwards",
         "scale-in": "scale-in 0.2s ease-out",
-        "counter-pulse": "counter-pulse 0.5s ease-out forwards",
       },
     },
   },

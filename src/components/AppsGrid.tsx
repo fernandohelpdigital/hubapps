@@ -44,7 +44,7 @@ const AppsGrid = () => {
   };
 
   return (
-    <section id="aplicativos" className="max-w-[900px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <section id="aplicativos" className="max-w-[900px] mx-auto px-4 sm:px-6 py-section sm:py-16">
       {/* Section header */}
       <div className="text-center mb-10 sm:mb-16">
         <motion.h2
@@ -81,7 +81,7 @@ const AppsGrid = () => {
       </motion.div>
 
       {/* Apps grid — equal-height cards, consistent gap */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-20px items-stretch">
         {filteredApps.map((app, index) => (
           <AppCard
             key={app.id}

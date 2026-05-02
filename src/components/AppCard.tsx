@@ -41,7 +41,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
         <h3 className="text-subheading font-bold text-foreground group-hover:text-navy transition-colors">
           {app.nome}
         </h3>
-        <span className={`${status.className} text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md whitespace-nowrap`}>
+        <span className={`${status.className} text-caption-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md whitespace-nowrap`}>
           {status.label}
         </span>
       </div>

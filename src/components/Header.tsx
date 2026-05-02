@@ -34,13 +34,11 @@ const Header = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-surface/95 backdrop-blur-md shadow-medium py-2' 
-            : 'bg-surface/95 backdrop-blur-md py-3'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-background border-b ${
+          isScrolled ? 'border-border py-2' : 'border-transparent py-3'
         }`}
       >
-        <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <nav className="max-w-[900px] mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo escura para fundo claro */}
           <a href="#" className="flex items-center group">
             <img 
@@ -50,16 +48,15 @@ const Header = () => {
             />
           </a>
 
-          {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8">
+          {/* Desktop Navigation — Things-style: Storm Gray inactive, Ocean Blue hover */}
+          <ul className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-foreground/70 hover:text-primary font-medium transition-colors relative group"
+                  className="text-[15px] font-semibold text-muted-foreground hover:text-primary transition-colors"
                 >
                   {link.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
                 </a>
               </li>
             ))}
@@ -76,9 +73,9 @@ const Header = () => {
                     </span>
                     <Link
                       to="/dashboard"
-                      className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary 
-                                 hover:text-primary-dark transition-colors border border-primary rounded-lg
-                                 hover:bg-primary/10"
+                      className="flex items-center gap-2 px-3 py-1.5 text-[15px] font-semibold text-primary 
+                                 hover:text-cta-hover transition-colors border border-border rounded-md
+                                 hover:border-primary"
                     >
                       <LayoutDashboard className="w-4 h-4" />
                       Dashboard
@@ -94,8 +91,8 @@ const Header = () => {
                 ) : (
                   <button
                     onClick={() => setIsAuthModalOpen(true)}
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground/70 
-                               hover:text-primary transition-colors border border-border rounded-lg
+                    className="flex items-center gap-2 px-3 py-1.5 text-[15px] font-semibold text-muted-foreground 
+                               hover:text-primary transition-colors border border-border rounded-md
                                hover:border-primary"
                   >
                     <User className="w-4 h-4" />
@@ -132,7 +129,7 @@ const Header = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-surface/95 backdrop-blur-md border-t border-border"
+              className="md:hidden bg-background border-t border-border"
             >
               <nav className="flex flex-col p-6 gap-4">
                 {navLinks.map((link) => (

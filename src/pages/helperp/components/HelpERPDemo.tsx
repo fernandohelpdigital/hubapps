@@ -15,38 +15,32 @@ const HelpERPDemo = () => {
   };
 
   return (
-    <section id="demo" className="py-16 sm:py-24 bg-[#0d2137] relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#f7941d]/10 rounded-full blur-[120px]" />
-      </div>
-
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-10 sm:mb-14">
-          <span className="inline-flex items-center gap-2 bg-[#f7941d]/15 text-[#f7941d] text-sm font-semibold px-4 py-1.5 rounded-full border border-[#f7941d]/30 mb-4">
+    <section id="demo" className="bg-background py-16 sm:py-20">
+      <div className="max-w-[900px] mx-auto px-4 sm:px-6">
+        <div className="text-center mb-10">
+          <span className="inline-flex items-center gap-2 bg-card text-primary text-caption font-semibold px-4 py-1.5 rounded-xl mb-4">
             🎯 Acesso Liberado
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight">
-            Teste o HelpERP <span className="text-[#f7941d]">agora mesmo</span>
+          <h2 className="text-3xl sm:text-display font-extrabold text-foreground leading-tight">
+            Teste o HelpERP <span className="text-primary">agora mesmo</span>
           </h2>
-          <p className="text-base sm:text-lg text-white/70 mt-4 max-w-2xl mx-auto">
-            Acesse a demonstração completa do sistema com as credenciais abaixo. Sem cadastro, sem fricção.
+          <p className="text-subheading text-muted-foreground mt-3 max-w-2xl mx-auto">
+            Acesse a demonstração completa com as credenciais abaixo. Sem cadastro, sem fricção.
           </p>
         </div>
 
-        <div className="bg-white/5 backdrop-blur border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl">
-          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+        <div className="bg-card rounded-lg p-6 sm:p-8">
+          <div className="grid sm:grid-cols-2 gap-3 mb-5">
             {/* Usuário */}
-            <div className="bg-[#0d2137]/60 border border-white/10 rounded-2xl p-5">
-              <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="bg-background border border-border rounded-md p-4">
+              <div className="flex items-center gap-2 text-muted-foreground text-caption font-bold uppercase tracking-wider mb-2">
                 <User className="w-4 h-4" /> Usuário
               </div>
               <div className="flex items-center justify-between gap-3">
-                <code className="text-white font-mono text-sm sm:text-base break-all">
-                  {DEMO_USER}
-                </code>
+                <code className="text-foreground text-caption sm:text-body break-all">{DEMO_USER}</code>
                 <button
                   onClick={() => copy(DEMO_USER, 'user')}
-                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#f7941d]/20 hover:bg-[#f7941d]/30 text-[#f7941d] text-xs font-semibold px-3 py-2 rounded-lg transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-cta/10 hover:bg-cta/20 text-primary text-caption font-semibold px-3 py-1.5 rounded-md transition-colors"
                   aria-label="Copiar usuário"
                 >
                   {copied === 'user' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -56,17 +50,15 @@ const HelpERPDemo = () => {
             </div>
 
             {/* Senha */}
-            <div className="bg-[#0d2137]/60 border border-white/10 rounded-2xl p-5">
-              <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="bg-background border border-border rounded-md p-4">
+              <div className="flex items-center gap-2 text-muted-foreground text-caption font-bold uppercase tracking-wider mb-2">
                 <Lock className="w-4 h-4" /> Senha
               </div>
               <div className="flex items-center justify-between gap-3">
-                <code className="text-white font-mono text-sm sm:text-base">
-                  {DEMO_PASS}
-                </code>
+                <code className="text-foreground text-caption sm:text-body">{DEMO_PASS}</code>
                 <button
                   onClick={() => copy(DEMO_PASS, 'pass')}
-                  className="shrink-0 inline-flex items-center gap-1.5 bg-[#f7941d]/20 hover:bg-[#f7941d]/30 text-[#f7941d] text-xs font-semibold px-3 py-2 rounded-lg transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-cta/10 hover:bg-cta/20 text-primary text-caption font-semibold px-3 py-1.5 rounded-md transition-colors"
                   aria-label="Copiar senha"
                 >
                   {copied === 'pass' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -80,14 +72,14 @@ const HelpERPDemo = () => {
             href={DEMO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 bg-[#f7941d] hover:bg-[#e8880f] text-white font-bold text-base sm:text-lg px-6 py-4 rounded-xl transition-colors active:scale-[0.98]"
+            className="w-full inline-flex items-center justify-center gap-2 bg-cta hover:bg-cta-hover text-cta-foreground font-semibold px-[17px] py-3 rounded-md transition-colors"
           >
             <PlayCircle className="w-5 h-5" />
             Acessar Demo do HelpERP
             <ExternalLink className="w-4 h-4" />
           </a>
 
-          <p className="text-center text-white/50 text-xs sm:text-sm mt-4">
+          <p className="text-center text-muted-foreground text-caption mt-3">
             Ambiente de demonstração — dados resetados periodicamente
           </p>
         </div>

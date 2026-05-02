@@ -2,122 +2,104 @@
 @tailwind components;
 @tailwind utilities;
 
-@import "@fontsource/plus-jakarta-sans/400.css";
-@import "@fontsource/plus-jakarta-sans/500.css";
-@import "@fontsource/plus-jakarta-sans/600.css";
-@import "@fontsource/plus-jakarta-sans/700.css";
-@import "@fontsource/plus-jakarta-sans/800.css";
-@import "@fontsource/space-mono/400.css";
-@import "@fontsource/space-mono/700.css";
-
-/* HelpDigital Design System */
+/* HelpDigital — Things-inspired Design System
+ * Clean, bright, system-font. Brand orange lives only inside logo images. */
 @layer base {
   :root {
-    /* Brand Colors */
-    --primary: 18 78% 54%;
-    --primary-dark: 16 76% 48%;
+    /* Brand — Ocean Blue (replaces former orange primary) */
+    --primary: 217 84% 53%;            /* #2576eb Ocean Blue */
+    --primary-dark: 217 84% 53%;       /* alias kept for compat */
     --primary-foreground: 0 0% 100%;
 
-    /* Dark Blue (Hero/CTA) */
-    --dark: 211 52% 25%;
-    --dark-foreground: 0 0% 100%;
+    /* CTA Button — slightly lighter, action-friendly blue */
+    --cta: 215 95% 65%;                /* #4f91fb */
+    --cta-foreground: 0 0% 100%;
+    --cta-hover: 215 87% 67%;          /* #5c9cf5 */
 
-    /* Status Colors */
+    /* "Dark" hero/CTA backgrounds repurposed to clean light surface */
+    --dark: 210 17% 96%;               /* Cloud Gray as soft hero bg */
+    --dark-foreground: 220 6% 21%;     /* Midnight Ink */
+
+    /* Status */
     --success: 160 84% 39%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 10%;
-    --muted-status: 215 16% 65%;
+    --warning-foreground: 220 6% 21%;
+    --muted-status: 215 13% 70%;
 
-    /* Base Colors */
-    --background: 0 0% 98%;
-    --foreground: 222 47% 17%;
+    /* Base */
+    --background: 0 0% 100%;           /* Off-White Canvas */
+    --foreground: 220 6% 21%;          /* Midnight Ink #303336 */
     --surface: 0 0% 100%;
 
     /* Text */
-    --text: 222 47% 17%;
-    --text-muted: 215 16% 47%;
-    --muted: 215 20% 95%;
-    --muted-foreground: 215 16% 47%;
+    --text: 220 6% 21%;
+    --text-muted: 219 6% 28%;          /* Charcoal Text #44474b */
+    --muted: 210 17% 96%;              /* Cloud Gray #f2f5f7 */
+    --muted-foreground: 217 9% 55%;    /* Subtle Ash */
 
-    /* UI Elements */
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 17%;
+    /* UI */
+    --card: 210 17% 96%;               /* Cloud Gray surface */
+    --card-foreground: 220 6% 21%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 17%;
-    --secondary: 215 20% 95%;
-    --secondary-foreground: 222 47% 17%;
-    --accent: 18 78% 54%;
+    --popover-foreground: 220 6% 21%;
+    --secondary: 210 17% 96%;
+    --secondary-foreground: 220 6% 21%;
+    --accent: 217 84% 53%;             /* Ocean Blue */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 18 78% 54%;
-    --radius: 1rem;
+    --border: 213 17% 89%;             /* Frost Border #dfe3e8 */
+    --input: 213 17% 89%;
+    --ring: 217 84% 53%;
+    --radius: 1.125rem;                /* 18px — cards */
 
     /* Sidebar */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 222 47% 17%;
-    --sidebar-primary: 18 78% 54%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 6% 21%;
+    --sidebar-primary: 217 84% 53%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 20% 95%;
-    --sidebar-accent-foreground: 222 47% 17%;
-    --sidebar-border: 214 32% 91%;
-    --sidebar-ring: 18 78% 54%;
+    --sidebar-accent: 210 17% 96%;
+    --sidebar-accent-foreground: 220 6% 21%;
+    --sidebar-border: 213 17% 89%;
+    --sidebar-ring: 217 84% 53%;
 
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(211 52% 20%) 0%, hsl(211 52% 30%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(18 78% 54%) 0%, hsl(16 76% 48%) 100%);
-    --gradient-radial: radial-gradient(ellipse at top right, hsl(18 78% 54% / 0.15) 0%, transparent 50%);
-
-    /* NinjaOne Brand Colors */
-    --ninjaone-primary: 217 100% 50%;
-    --ninjaone-secondary: 142 71% 45%;
-    --ninjaone-accent: 22 100% 50%;
-    --ninjaone-dark: 222 47% 11%;
-    --gradient-ninjaone: linear-gradient(135deg, hsl(217 100% 50%) 0%, hsl(217 100% 40%) 100%);
-
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1), 0 2px 4px -2px hsl(0 0% 0% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1), 0 4px 6px -4px hsl(0 0% 0% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1), 0 8px 10px -6px hsl(0 0% 0% / 0.1);
-    --shadow-primary: 0 10px 30px -10px hsl(18 78% 54% / 0.4);
+    /* Single elevation token — Things signature shadow */
+    --shadow-things: 0 2px 8px 0 hsl(0 0% 0% / 0.10), 0 0 2px 0 hsl(0 0% 0% / 0.10);
 
     /* Transitions */
-    --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 18 78% 54%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 18 78% 54%;
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 18 78% 54%;
-    --sidebar-background: 222 47% 8%;
-    --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 18 78% 54%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 33% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
-    --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 18 78% 54%;
+    --background: 220 10% 8%;
+    --foreground: 0 0% 98%;
+    --card: 220 10% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 220 10% 12%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 215 95% 65%;
+    --primary-foreground: 220 10% 8%;
+    --secondary: 220 8% 18%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 220 8% 18%;
+    --muted-foreground: 217 9% 65%;
+    --accent: 215 95% 65%;
+    --accent-foreground: 220 10% 8%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 8% 22%;
+    --input: 220 8% 22%;
+    --ring: 215 95% 65%;
+    --sidebar-background: 220 10% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 215 95% 65%;
+    --sidebar-primary-foreground: 220 10% 8%;
+    --sidebar-accent: 220 8% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 220 8% 22%;
+    --sidebar-ring: 215 95% 65%;
   }
 }
 
@@ -133,33 +115,28 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: none;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-family: inherit;
     @apply font-bold tracking-tight;
+    color: hsl(var(--foreground));
   }
 }
 
 @layer components {
-  /* Logo Font */
-  .font-logo {
-    font-family: "Space Mono", monospace;
-  }
-
-  /* Card Hover Effect */
+  /* Card hover — subtle elevation only */
   .card-hover {
-    @apply transition-all duration-300 ease-out;
+    transition: var(--transition-base);
   }
   .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-xl);
+    box-shadow: var(--shadow-things);
   }
 
-  /* Status Badges */
+  /* Status badges */
   .badge-disponivel {
     @apply bg-success text-success-foreground;
   }
@@ -170,85 +147,56 @@
     @apply bg-muted text-muted-foreground;
   }
 
-  /* Primary Gradient Button */
+  /* Primary action button — Things-style flat blue */
   .btn-primary-gradient {
-    background: var(--gradient-primary);
-    @apply text-primary-foreground font-semibold px-6 py-3 rounded-lg;
-    box-shadow: var(--shadow-primary);
+    background-color: hsl(var(--cta));
+    color: hsl(var(--cta-foreground));
+    @apply font-semibold rounded-md;
+    padding: 7px 17px;
     transition: var(--transition-base);
   }
   .btn-primary-gradient:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 35px -10px hsl(18 78% 54% / 0.5);
+    background-color: hsl(var(--cta-hover));
   }
 
-  /* Hero Gradient Background */
-  .hero-gradient {
-    background: var(--gradient-hero);
-  }
-
-  /* Glass Effect */
-  .glass {
-    @apply bg-surface/80 backdrop-blur-lg border border-border/50;
-  }
-
-  /* Section container */
+  /* Section container — generous breathing room, 900px max */
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20;
+    @apply max-w-[900px] mx-auto px-4 sm:px-6;
+    padding-top: 48px;
+    padding-bottom: 48px;
   }
 
-  /* WhatsApp button */
+  /* WhatsApp button — recolored to Ocean Blue (no green) */
   .btn-whatsapp {
-    @apply inline-flex items-center gap-2 bg-success text-success-foreground font-semibold px-6 py-3 rounded-lg;
+    @apply inline-flex items-center gap-2 font-semibold rounded-md;
+    background-color: hsl(var(--cta));
+    color: hsl(var(--cta-foreground));
+    padding: 7px 17px;
     transition: var(--transition-base);
   }
   .btn-whatsapp:hover {
-    @apply bg-success/90;
-    transform: translateY(-2px);
+    background-color: hsl(var(--cta-hover));
   }
 }
 
 @layer utilities {
-  /* Animate fade-in on scroll */
   .animate-fade-up {
-    animation: fadeUp 0.6s ease-out forwards;
+    animation: fadeUp 0.5s ease-out forwards;
     opacity: 0;
   }
 
   @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Counter animation */
-  .animate-counter {
-    animation: counterPulse 0.5s ease-out;
-  }
-
-  @keyframes counterPulse {
-    0% {
-      transform: scale(0.5);
-      opacity: 0;
-    }
-    70% {
-      transform: scale(1.1);
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-
-  /* Stagger delay utilities */
   .delay-100 { animation-delay: 100ms; }
   .delay-200 { animation-delay: 200ms; }
   .delay-300 { animation-delay: 300ms; }
   .delay-400 { animation-delay: 400ms; }
   .delay-500 { animation-delay: 500ms; }
+
+  .shadow-things {
+    box-shadow: var(--shadow-things);
+  }
 }

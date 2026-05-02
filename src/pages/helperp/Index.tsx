@@ -12,7 +12,7 @@ import HelpERPCTA from './components/HelpERPCTA';
 import HelpERPFooter from './components/HelpERPFooter';
 
 const HelpERPLandingPage = () => (
-  <div className="min-h-screen bg-[#f5f7f9] text-[#1a3150]">
+  <div className="min-h-screen bg-background text-foreground">
     <HelpERPHero />
     <HelpERPDemo />
     <HelpERPNumbers />

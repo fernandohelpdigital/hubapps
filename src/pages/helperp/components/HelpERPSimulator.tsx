@@ -12,20 +12,20 @@ const HelpERPSimulator = () => {
     v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 0 });
 
   return (
-    <section className="py-16 sm:py-24 bg-[#f5f7f9]">
+    <section className="py-16 sm:py-24 bg-card">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10 sm:mb-14">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0d2137] mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
             Simule o crescimento da sua receita recorrente
           </h2>
-          <p className="text-base sm:text-lg text-[#1a3150]/60">
+          <p className="text-base sm:text-lg text-muted-foreground">
             Arraste para ver como sua receita escala com mais clientes
           </p>
         </div>
 
-        <div className="bg-white rounded-xl p-6 sm:p-10 shadow-sm border border-gray-100">
-          <label className="block text-sm font-semibold text-[#0d2137] mb-4">
-            Número de clientes ativos: <span className="text-[#f7941d]">{clients}</span>
+        <div className="bg-background rounded-xl p-6 sm:p-10 shadow-sm border border-border">
+          <label className="block text-sm font-semibold text-foreground mb-4">
+            Número de clientes ativos: <span className="text-cta">{clients}</span>
           </label>
           <Slider
             value={[clients]}
@@ -37,27 +37,27 @@ const HelpERPSimulator = () => {
           />
 
           <div className="grid grid-cols-2 gap-4 sm:gap-6">
-            <div className="bg-[#0d2137] rounded-xl p-5 sm:p-6 text-center">
-              <span className="block text-xs sm:text-sm text-white/60 mb-1">Receita Mensal</span>
-              <span className="block text-2xl sm:text-3xl font-extrabold text-[#f7941d]">
+            <div className="bg-card rounded-xl p-5 sm:p-6 text-center">
+              <span className="block text-xs sm:text-sm text-muted-foreground mb-1">Receita Mensal</span>
+              <span className="block text-2xl sm:text-3xl font-extrabold text-cta">
                 {fmt(monthlyRevenue)}
               </span>
             </div>
-            <div className="bg-[#0d2137] rounded-xl p-5 sm:p-6 text-center">
-              <span className="block text-xs sm:text-sm text-white/60 mb-1">Receita Anual</span>
-              <span className="block text-2xl sm:text-3xl font-extrabold text-[#28a745]">
+            <div className="bg-card rounded-xl p-5 sm:p-6 text-center">
+              <span className="block text-xs sm:text-sm text-muted-foreground mb-1">Receita Anual</span>
+              <span className="block text-2xl sm:text-3xl font-extrabold text-primary">
                 {fmt(annualRevenue)}
               </span>
             </div>
           </div>
-          <p className="text-center text-xs sm:text-sm text-[#1a3150]/50 mt-4">
+          <p className="text-center text-xs sm:text-sm text-muted-foreground mt-4">
             Com margem de 150% em todos
           </p>
         </div>
 
-        <p className="text-center text-sm sm:text-base text-[#1a3150]/60 mt-8 leading-relaxed">
+        <p className="text-center text-sm sm:text-base text-muted-foreground mt-8 leading-relaxed">
           Quanto mais clientes você ativa, mais previsível fica seu faturamento. 
-          <span className="font-semibold text-[#0d2137]"> Sem surpresas, só crescimento.</span>
+          <span className="font-semibold text-foreground"> Sem surpresas, só crescimento.</span>
         </p>
       </div>
     </section>

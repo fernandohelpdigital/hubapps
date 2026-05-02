@@ -44,13 +44,13 @@ const plans = [
 ];
 
 const HelpERPPlans = () => (
-  <section className="py-16 sm:py-24 bg-white">
+  <section className="py-16 sm:py-24 bg-background">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-12 sm:mb-16">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0d2137] mb-3">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-3">
           Planos Flexíveis para Seus Clientes
         </h2>
-        <p className="text-base sm:text-lg text-[#1a3150]/60">
+        <p className="text-base sm:text-lg text-muted-foreground">
           Todos com margem de 150% para você
         </p>
       </div>
@@ -59,33 +59,33 @@ const HelpERPPlans = () => (
         {plans.map((plan) => (
           <div
             key={plan.name}
-            className={`relative bg-white rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border ${
+            className={`relative bg-background rounded-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border ${
               plan.popular
-                ? 'border-[#f7941d] shadow-lg shadow-[#f7941d]/10 ring-1 ring-[#f7941d]/20'
-                : 'border-gray-200'
+                ? 'border-cta shadow-lg shadow-cta/10 ring-1 ring-cta/20'
+                : 'border-border'
             }`}
           >
             {plan.popular && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#f7941d] text-white text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-cta text-foreground text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
                 ⭐ MAIS VENDIDO
               </span>
             )}
-            <h3 className="text-lg sm:text-xl font-bold text-[#0d2137]">{plan.name}</h3>
-            <p className="text-sm text-[#1a3150]/50 mb-1">{plan.subtitle}</p>
-            <p className="text-xs text-[#1a3150]/40 mb-3">{plan.users}</p>
+            <h3 className="text-lg sm:text-xl font-bold text-foreground">{plan.name}</h3>
+            <p className="text-sm text-muted-foreground mb-1">{plan.subtitle}</p>
+            <p className="text-xs text-muted-foreground mb-3">{plan.users}</p>
             <div className="mb-3">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#0d2137]">{plan.price}</span>
+              <span className="text-2xl sm:text-3xl font-extrabold text-foreground">{plan.price}</span>
               {plan.name !== 'Enterprise' && (
-                <span className="text-sm text-[#1a3150]/50">/mês</span>
+                <span className="text-sm text-muted-foreground">/mês</span>
               )}
             </div>
-            <span className="inline-block text-xs font-semibold text-[#28a745] bg-[#28a745]/10 px-3 py-1 rounded-full mb-4">
+            <span className="inline-block text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full mb-4">
               {plan.marginBadge}
             </span>
             <ul className="space-y-2.5 mb-6">
               {plan.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-[#1a3150]/80">
-                  <CheckCircle2 className="w-4 h-4 text-[#28a745] mt-0.5 shrink-0" />
+                <li key={f} className="flex items-start gap-2 text-sm text-muted-foreground">
+                  <CheckCircle2 className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -96,8 +96,8 @@ const HelpERPPlans = () => (
               rel="noopener noreferrer"
               className={`block w-full text-center py-3 rounded-lg font-semibold text-sm transition-colors active:scale-[0.98] ${
                 plan.popular
-                  ? 'bg-[#f7941d] text-white hover:bg-[#e8880f]'
-                  : 'border border-[#0d2137]/20 text-[#0d2137] hover:bg-[#f5f7f9]'
+                  ? 'bg-cta text-foreground hover:bg-cta-hover'
+                  : 'border border-border text-foreground hover:bg-card'
               }`}
             >
               {plan.button}

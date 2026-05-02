@@ -11,30 +11,17 @@ interface BenefitCardProps {
 
 const BenefitCard = ({ icon: Icon, title, description, index }: BenefitCardProps) => (
   <motion.div
-    initial={{ opacity: 0, y: 20 }}
+    initial={{ opacity: 0, y: 12 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
-    transition={{ delay: index * 0.1 }}
-    className="bg-card rounded-2xl p-5 sm:p-8 border border-border
-               hover:border-primary/30 transition-all duration-300
-               active:scale-[0.98] sm:hover:-translate-y-1 hover:shadow-large group"
+    transition={{ delay: index * 0.05 }}
+    className="bg-card rounded-lg p-[18px] transition-shadow duration-200 hover:shadow-things"
   >
-    {/* Ícone */}
-    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-primary/10 
-                    flex items-center justify-center mb-4 sm:mb-6
-                    group-hover:bg-primary/20 transition-colors">
-      <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary" />
+    <div className="w-11 h-11 rounded-sm bg-primary flex items-center justify-center mb-4">
+      <Icon className="w-5 h-5 text-primary-foreground" />
     </div>
-    
-    {/* Título */}
-    <h3 className="text-lg sm:text-xl font-bold text-card-foreground mb-2 sm:mb-3">
-      {title}
-    </h3>
-    
-    {/* Descrição */}
-    <p className="text-muted-foreground leading-relaxed">
-      {description}
-    </p>
+    <h3 className="text-subheading font-bold text-foreground mb-1.5">{title}</h3>
+    <p className="text-body text-muted-foreground">{description}</p>
   </motion.div>
 );
 

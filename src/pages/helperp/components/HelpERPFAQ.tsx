@@ -33,9 +33,9 @@ const faqs = [
 ];
 
 const HelpERPFAQ = () => (
-  <section className="py-16 sm:py-24 bg-white">
+  <section className="py-16 sm:py-24 bg-background">
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#0d2137] text-center mb-10 sm:mb-14">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground text-center mb-10 sm:mb-14">
         Dúvidas Frequentes
       </h2>
       <Accordion type="single" collapsible className="space-y-3">
@@ -43,12 +43,12 @@ const HelpERPFAQ = () => (
           <AccordionItem
             key={i}
             value={`faq-${i}`}
-            className="bg-[#f5f7f9] rounded-xl border border-gray-100 px-5 sm:px-6"
+            className="bg-card rounded-xl border border-border px-5 sm:px-6"
           >
-            <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-[#0d2137] hover:no-underline py-4">
+            <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-foreground hover:no-underline py-4">
               {faq.q}
             </AccordionTrigger>
-            <AccordionContent className="text-sm sm:text-base text-[#1a3150]/70 pb-4 leading-relaxed">
+            <AccordionContent className="text-sm sm:text-base text-muted-foreground pb-4 leading-relaxed">
               {faq.a}
             </AccordionContent>
           </AccordionItem>

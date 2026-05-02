@@ -103,11 +103,12 @@
     --card-padding: 20px;
     --element-gap: 10px;
 
-    /* Editorial type scale (compact, line-height 1.78) — for captions, meta, dense lists */
-    --text-caption-xs: 11px;
-    --text-body-sm: 12px;
-    --text-body-xs: 13px;
-    --leading-editorial: 1.78;
+    /* Editorial type scale (compact — for captions, meta, dense lists).
+     * Bumped +1px and tightened line-height for mobile legibility (WCAG ≥12px). */
+    --text-caption-xs: 12px;
+    --text-body-sm: 13px;
+    --text-body-xs: 14px;
+    --leading-editorial: 1.5;
   }
 
   .dark {

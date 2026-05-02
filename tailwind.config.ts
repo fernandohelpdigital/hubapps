@@ -22,10 +22,12 @@ export default {
         subheading: ['18px', { lineHeight: '1.35' }],
         heading: ['24px', { lineHeight: '1.25' }],
         display: ['36px', { lineHeight: '1.2' }],
-        // Editorial scale (compact, dense — for legends/meta)
-        'caption-xs': ['11px', { lineHeight: '1.78' }],
-        'body-sm':    ['12px', { lineHeight: '1.78' }],
-        'body-xs':    ['13px', { lineHeight: '1.78' }],
+        // Editorial scale (compact, dense — for legends/meta).
+        // Mobile-friendly: bumped 1px so even smallest text stays ≥12px on phones.
+        // Line-height 1.5 → legível sem ocupar espaço excessivo.
+        'caption-xs': ['12px', { lineHeight: '1.5', letterSpacing: '0.02em' }],
+        'body-sm':    ['13px', { lineHeight: '1.55' }],
+        'body-xs':    ['14px', { lineHeight: '1.55' }],
       },
       spacing: {
         // Numeric spacing tokens for precision layouts

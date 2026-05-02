@@ -217,7 +217,7 @@ const IASobDemanda = () => {
                       className="bg-card rounded-lg p-5 sm:p-6 transition-shadow duration-200 hover:shadow-things h-full flex flex-col"
                     >
                       <div className="w-9 h-9 rounded-sm bg-background border border-border flex items-center justify-center mb-3">
-                        <item.icon className="w-4.5 h-4.5 text-navy" />
+                        <item.icon className="w-4 h-4 text-navy" />
                       </div>
                       <h4 className="text-subheading font-bold text-foreground mb-1.5">{item.title}</h4>
                       <p className="text-body text-muted-foreground mb-3 flex-1">{item.description}</p>

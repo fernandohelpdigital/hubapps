@@ -116,15 +116,15 @@ export const apps: App[] = [
     id: 6,
     nome: "BuscaLeads",
     descricao: "Pacotes de leads segmentados por nicho, porte e cidade",
-    descricaoCompleta: "Em parceria com Big Data, oferece pacotes de assinatura que entregam leads qualificados por segmento, porte de empresa, cidade, faturamento estimado e outros filtros estratégicos. Acelere a prospecção da sua equipe comercial com listas atualizadas e prontas para abordagem.",
+    descricaoCompleta: "BuscaLeads é o motor de prospecção da HelpDigital em parceria estratégica com a Big Data Corp — referência nacional em inteligência de dados de empresas brasileiras. Você assina pacotes mensais que entregam leads B2B já filtrados por segmento (CNAE), porte, faturamento estimado, cidade, estado, regime tributário, presença digital e muito mais. Sua equipe comercial recebe listas atualizadas, com dados de contato e enriquecimento, prontas para abordagem ativa.\n\n📦 Como funcionam os pacotes:\n• Starter — leads/mês para um único segmento e cidade\n• Pro — múltiplos segmentos + filtros por porte e faturamento\n• Enterprise — volume sob medida, multi-região, com enriquecimento avançado e API\n\n🤝 Parceria Big Data Corp: acesso a base com mais de 60 milhões de empresas brasileiras, atualização contínua e profundidade de informação que prospecção fria nunca alcança.",
     categoria: "Vendas",
     status: "disponivel",
     icone: "Target",
     whatsapp: "5562985139000",
     ctaLabel: "Falar com consultor",
-    paraQuemE: "Times comerciais B2B, agências, consultorias, franqueados e empresas que dependem de prospecção ativa para crescer e querem listas de leads ricas em informação.",
-    oqueFaz: "Entrega leads filtrados por segmento, porte, faturamento, localização e outros critérios via assinatura mensal. Integração com Big Data garante volume, atualização e profundidade de dados para abordagens mais certeiras.",
-    comoConseguirClientes: "Mostre o custo de prospecção fria sem dados (tempo perdido, baixa taxa de conversão). Ofereça uma amostra gratuita do segmento do cliente e proponha um pacote sob medida com leads do nicho dele."
+    paraQuemE: "Times comerciais B2B, agências, consultorias, franqueados HelpDigital, SDRs e empresas que dependem de prospecção ativa contínua e querem leads ricos em informação — não apenas nome e telefone.",
+    oqueFaz: "Filtra a base Big Data por segmento (CNAE), porte, faturamento estimado, cidade/estado, regime tributário e presença digital. Entrega listas mensais via planilha, painel ou API, com dados cadastrais, sócios, contatos e sinais de oportunidade para abordagens mais certeiras.",
+    comoConseguirClientes: "Mostre o custo real da prospecção fria sem dados (horas perdidas, baixa conversão, equipe desmotivada). Ofereça uma amostra gratuita de 20-30 leads do nicho/cidade do prospect para ele sentir a qualidade. Em seguida, proponha o pacote mensal mais aderente ao volume e segmentação dele."
   },
   {
     id: 7,

@@ -49,10 +49,10 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       initial={{ opacity: 0, y: 12 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay }}
-      className="bg-white/10 border border-white/15 rounded-lg p-3 sm:p-6 text-center backdrop-blur-sm"
+      className="bg-white/15 border border-white/25 rounded-lg p-4 sm:p-6 text-center backdrop-blur-sm shadow-things"
     >
-      <span className="text-display font-extrabold text-brand-orange block mb-1">{count}</span>
-      <span className="text-caption-xs sm:text-body-xs font-semibold text-white/85 block leading-snug break-words">{label}</span>
+      <span className="text-4xl sm:text-display font-extrabold text-brand-orange block mb-1.5 leading-none">{count}</span>
+      <span className="text-body-xs sm:text-body font-semibold text-white block leading-snug break-words">{label}</span>
     </motion.div>
   );
 };

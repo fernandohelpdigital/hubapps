@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { App, FilterStatus } from '@/types/app';
 import { apps } from '@/data/apps';
 import AppCard from './AppCard';
@@ -15,6 +16,7 @@ const AppsGrid = () => {
   const [isLeadCaptureOpen, setIsLeadCaptureOpen] = useState(false);
   const [appForLeadCapture, setAppForLeadCapture] = useState<App | null>(null);
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const filteredApps = useMemo(() => {
     if (activeFilter === 'todos') return apps;
@@ -32,9 +34,13 @@ const AppsGrid = () => {
   };
 
   const handleAccessApp = (app: App) => {
-    // Skip lead capture for apps that handle their own (e.g., Calculadora da Improdutividade)
+    // Skip lead capture for apps that handle their own
     if (app.skipLeadCapture && app.url) {
-      window.open(app.url, '_blank');
+      if (app.url.startsWith('/')) {
+        navigate(app.url);
+      } else {
+        window.open(app.url, '_blank', 'noopener,noreferrer');
+      }
       handleCloseModal();
       return;
     }

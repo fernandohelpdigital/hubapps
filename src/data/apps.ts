@@ -128,19 +128,6 @@ export const apps: App[] = [
     oqueFaz: "Filtra a base Big Data por segmento (CNAE), porte, faturamento estimado, cidade/estado, regime tributário e presença digital. Entrega listas mensais via planilha, painel ou API, com dados cadastrais, sócios, contatos e sinais de oportunidade para abordagens mais certeiras.",
     comoConseguirClientes: "Mostre o custo real da prospecção fria sem dados (horas perdidas, baixa conversão, equipe desmotivada). Ofereça uma amostra gratuita de 20-30 leads do nicho/cidade do prospect para ele sentir a qualidade. Em seguida, proponha o pacote mensal mais aderente ao volume e segmentação dele."
   },
-  {
-    id: 7,
-    nome: "EstoquePlus",
-    descricao: "Gestão de estoque com alertas inteligentes",
-    descricaoCompleta: "Sistema completo de controle de estoque com alertas de ruptura, curva ABC, rastreamento de movimentações, controle de validade e relatórios de giro. Evite perdas e otimize capital parado.",
-    categoria: "Operações",
-    status: "desenvolvimento",
-    icone: "Package",
-    whatsapp: "5562985139000",
-    paraQuemE: "Comércios, distribuidoras, farmácias, mercados, lojas de autopeças, restaurantes e qualquer negócio que trabalhe com produtos físicos em estoque.",
-    oqueFaz: "Controla entradas e saídas, alerta quando produtos estão acabando, identifica itens parados, rastreia validade de perecíveis, gera curva ABC para decisões de compra e oferece relatórios de lucratividade por produto.",
-    comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q2 2026. Cadastre-se na lista de espera para ser o primeiro a testar."
-  },
   // ===== APPS EM BREVE =====
   {
     id: 11,

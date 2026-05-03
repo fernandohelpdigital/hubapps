@@ -25,7 +25,7 @@ const AboutSection = () => {
             viewport={{ once: true }}
             className="text-3xl sm:text-display font-extrabold text-foreground mb-3"
           >
-            Por que a <span className="text-primary">HelpDigital</span>?
+            Por que a <span className="text-gradient-brand">HelpDigital</span>?
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 12 }}

@@ -40,7 +40,7 @@ const Header = () => {
       >
         <nav className="max-w-[900px] mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo escura para fundo claro */}
-          <a href="#" className="flex items-center group">
+          <a href="#" className="flex items-center group rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label="HelpDigital — ir para o início">
             <img 
               src={logoEscura} 
               alt="HelpDigital" 

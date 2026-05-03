@@ -71,27 +71,30 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
           onClick={handleBackdropClick}
-          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
+          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            initial={{ opacity: 0, scale: 0.96, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            transition={{ duration: 0.2 }}
-            className="bg-card rounded-t-2xl sm:rounded-2xl shadow-large max-w-2xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-hidden"
+            exit={{ opacity: 0, scale: 0.96, y: 24 }}
+            transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
+            className="relative bg-card rounded-t-2xl sm:rounded-2xl shadow-large max-w-2xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-hidden flex flex-col"
           >
-            {/* Header */}
+            {/* Decorative gradient accent strip */}
+            <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-1 bg-gradient-brand" />
+
             {/* Drag handle for mobile */}
             <div className="sm:hidden w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 mb-1" />
             
             <div className="p-card sm:p-24px border-b border-border flex items-start justify-between gap-15px">
               <div className="flex items-center gap-15px">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                  <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-sm bg-gradient-brand flex items-center justify-center flex-shrink-0 shadow-glow-orange">
+                  <IconComponent className="w-6 h-6 sm:w-8 sm:h-8 text-brand-orange-foreground" />
                 </div>
                 <div>
                   <h2 id="modal-title" className="text-xl sm:text-2xl font-bold text-card-foreground">
@@ -117,8 +120,8 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
               </button>
             </div>
 
-            {/* Content */}
-            <div className="p-card sm:p-24px overflow-y-auto max-h-[calc(85vh-220px)] sm:max-h-[calc(90vh-200px)] overscroll-contain">
+            {/* Content — flex-1 garante scroll interno consistente */}
+            <div className="p-card sm:p-24px overflow-y-auto flex-1 overscroll-contain">
               <p className="text-muted-foreground leading-relaxed mb-30px">
                 {app.descricaoCompleta}
               </p>
@@ -196,14 +199,14 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
               </div>
             </div>
 
-            {/* Footer */}
+            {/* Footer — sticky no fim do flex container */}
             <div className="p-card sm:p-24px border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-15px safe-area-bottom">
               {app.status === 'disponivel' && (
                 <button
                   onClick={handleAccessClick}
-                  className="btn-primary-gradient flex items-center justify-center gap-2 flex-1"
+                  className="btn-primary-gradient group justify-center gap-2 flex-1 hover:shadow-glow-orange-lg"
                 >
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   Acessar Aplicativo
                 </button>
               )}
@@ -212,16 +215,16 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                   href={formatWhatsAppLink(app.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-whatsapp flex items-center justify-center gap-2 flex-1"
+                  className="btn-whatsapp group justify-center flex-1 hover:shadow-glow-orange-lg"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
                   Falar no WhatsApp
                 </a>
               )}
               {app.status !== 'disponivel' && !app.whatsapp && (
                 <button
                   disabled
-                  className="flex-1 px-6 py-3 bg-muted text-muted-foreground font-semibold rounded-lg cursor-not-allowed"
+                  className="flex-1 px-6 py-3 bg-muted text-muted-foreground font-semibold rounded-md cursor-not-allowed"
                 >
                   Em breve disponível
                 </button>

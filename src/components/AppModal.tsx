@@ -1,4 +1,4 @@
-import { ComponentType, useState } from 'react';
+import { ComponentType, useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { icons, LucideProps, Box, X, ExternalLink, MessageCircle, Users, Wrench, Target, Monitor, Copy, Check } from 'lucide-react';
 import { App, statusConfig } from '@/types/app';
@@ -12,6 +12,30 @@ interface AppModalProps {
 
 const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const previouslyFocused = useRef<HTMLElement | null>(null);
+
+  // Trap focus + Escape to close + restore focus on close
+  useEffect(() => {
+    if (!isOpen) return;
+    previouslyFocused.current = document.activeElement as HTMLElement;
+    closeBtnRef.current?.focus();
+
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    document.addEventListener('keydown', handleKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = prevOverflow;
+      previouslyFocused.current?.focus?.();
+    };
+  }, [isOpen, onClose]);
 
   if (!app) return null;
 
@@ -84,8 +108,9 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                 </div>
               </div>
               <button
+                ref={closeBtnRef}
                 onClick={onClose}
-                className="p-2 hover:bg-secondary rounded-lg transition-colors"
+                className="p-2 hover:bg-secondary rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 aria-label="Fechar modal"
               >
                 <X className="w-5 h-5 text-muted-foreground" />

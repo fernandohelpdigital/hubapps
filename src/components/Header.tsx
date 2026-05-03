@@ -40,7 +40,7 @@ const Header = () => {
       >
         <nav className="max-w-[900px] mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo escura para fundo claro */}
-          <a href="#" className="flex items-center group">
+          <a href="#" className="flex items-center group rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring" aria-label="HelpDigital — ir para o início">
             <img 
               src={logoEscura} 
               alt="HelpDigital" 
@@ -115,8 +115,10 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-foreground"
+            className="md:hidden p-2 text-foreground rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             aria-label={isMobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -126,6 +128,7 @@ const Header = () => {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
+              id="mobile-menu"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}

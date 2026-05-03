@@ -65,7 +65,7 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative bg-background pt-32 pb-16 sm:pt-40 sm:pb-24">
+    <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-gradient-to-b from-[hsl(220,45%,18%)] via-[hsl(217,55%,28%)] to-[hsl(210,40%,55%)] text-white">
       <div className="max-w-[900px] mx-auto px-4 sm:px-6 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 12 }}

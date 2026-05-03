@@ -35,6 +35,9 @@ import HelpERPIndex from "./pages/helperp/Index";
 // Service pages
 import IASobDemanda from "./pages/IASobDemanda";
 
+// BuscaLeads
+import BuscaLeadsIndex from "./pages/buscaleads/Index";
+
 const queryClient = new QueryClient();
 
 // Main App component with all providers
@@ -58,6 +61,7 @@ const App = () => (
 
             {/* Service Routes */}
             <Route path="/ia-sob-demanda" element={<IASobDemanda />} />
+            <Route path="/buscaleads" element={<BuscaLeadsIndex />} />
 
             {/* Dashboard Routes */}
             <Route path="/dashboard" element={

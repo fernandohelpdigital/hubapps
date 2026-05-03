@@ -199,14 +199,14 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
               </div>
             </div>
 
-            {/* Footer */}
+            {/* Footer — sticky no fim do flex container */}
             <div className="p-card sm:p-24px border-t border-border bg-secondary/30 flex flex-col sm:flex-row gap-15px safe-area-bottom">
               {app.status === 'disponivel' && (
                 <button
                   onClick={handleAccessClick}
-                  className="btn-primary-gradient flex items-center justify-center gap-2 flex-1"
+                  className="btn-primary-gradient group justify-center gap-2 flex-1 hover:shadow-glow-orange-lg"
                 >
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   Acessar Aplicativo
                 </button>
               )}
@@ -215,16 +215,16 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                   href={formatWhatsAppLink(app.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-whatsapp flex items-center justify-center gap-2 flex-1"
+                  className="btn-whatsapp group justify-center flex-1 hover:shadow-glow-orange-lg"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
                   Falar no WhatsApp
                 </a>
               )}
               {app.status !== 'disponivel' && !app.whatsapp && (
                 <button
                   disabled
-                  className="flex-1 px-6 py-3 bg-muted text-muted-foreground font-semibold rounded-lg cursor-not-allowed"
+                  className="flex-1 px-6 py-3 bg-muted text-muted-foreground font-semibold rounded-md cursor-not-allowed"
                 >
                   Em breve disponível
                 </button>

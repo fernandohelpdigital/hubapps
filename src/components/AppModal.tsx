@@ -120,8 +120,8 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
               </button>
             </div>
 
-            {/* Content */}
-            <div className="p-card sm:p-24px overflow-y-auto max-h-[calc(85vh-220px)] sm:max-h-[calc(90vh-200px)] overscroll-contain">
+            {/* Content — flex-1 garante scroll interno consistente */}
+            <div className="p-card sm:p-24px overflow-y-auto flex-1 overscroll-contain">
               <p className="text-muted-foreground leading-relaxed mb-30px">
                 {app.descricaoCompleta}
               </p>

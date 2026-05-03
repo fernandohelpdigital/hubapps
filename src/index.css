@@ -164,6 +164,35 @@
     @apply font-bold tracking-tight;
     color: hsl(var(--foreground));
   }
+
+  /* Accessibility — visible keyboard focus across the app.
+   * Mouse clicks won't show the ring (focus-visible), keyboard nav will. */
+  :focus {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  /* On dark surfaces (hero, ninjaone header), use a light ring for contrast */
+  .focus-ring-light:focus-visible {
+    outline-color: hsl(0 0% 100%);
+  }
+}
+
+@layer utilities {
+  /* Skip link — visually hidden until keyboard-focused */
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    @apply not-sr-only fixed top-2 left-2 z-[100] px-4 py-2 rounded-md font-semibold;
+    background-color: hsl(var(--cta));
+    color: hsl(var(--cta-foreground));
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
 }
 
 @layer components {

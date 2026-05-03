@@ -38,6 +38,15 @@ const AppsGrid = () => {
       handleCloseModal();
       return;
     }
+    // BuscaLeads → fala direto com consultor via WhatsApp
+    if (app.id === 6 && app.whatsapp) {
+      const msg = encodeURIComponent(
+        `Olá! Tenho interesse no BuscaLeads (parceria com Big Data Corp). Gostaria de conhecer os pacotes de leads por segmento, porte e cidade.`
+      );
+      window.open(`https://wa.me/${app.whatsapp}?text=${msg}`, '_blank');
+      handleCloseModal();
+      return;
+    }
     setAppForLeadCapture(app);
     setIsLeadCaptureOpen(true);
     handleCloseModal();

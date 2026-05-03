@@ -108,8 +108,9 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                 </div>
               </div>
               <button
+                ref={closeBtnRef}
                 onClick={onClose}
-                className="p-2 hover:bg-secondary rounded-lg transition-colors"
+                className="p-2 hover:bg-secondary rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 aria-label="Fechar modal"
               >
                 <X className="w-5 h-5 text-muted-foreground" />

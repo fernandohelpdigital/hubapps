@@ -71,7 +71,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="text-4xl sm:text-5xl md:text-display font-extrabold text-foreground leading-[1.1] tracking-tight mb-5"
+          className="text-4xl sm:text-5xl md:text-display font-extrabold text-white leading-[1.1] tracking-tight mb-5"
         >
           Seu Hub de Aplicativos para{' '}
           <span className="text-brand-orange">Conquistar Clientes</span>

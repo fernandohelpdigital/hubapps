@@ -101,13 +101,13 @@ const Hero = () => {
           </a>
           <Link
             to="/ia-sob-demanda"
-            className="inline-flex items-center gap-2 bg-background border border-border hover:border-brand-orange hover:text-brand-orange text-navy font-semibold rounded-md px-[17px] py-[7px] transition-colors"
+            className="inline-flex items-center gap-2 bg-white/10 border border-white/30 hover:bg-white/20 text-white font-semibold rounded-md px-[17px] py-[7px] transition-colors backdrop-blur-sm"
           >
             <Sparkles className="w-4 h-4" /> IA sob demanda
           </Link>
           <a
             href="#sobre"
-            className="text-[18px] font-semibold text-navy hover:text-brand-orange transition-colors"
+            className="text-[18px] font-semibold text-white/90 hover:text-brand-orange transition-colors"
           >
             Saber mais
           </a>

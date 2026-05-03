@@ -15,6 +15,7 @@ export interface App {
   demoUser?: string;
   demoPassword?: string;
   skipLeadCapture?: boolean;
+  ctaLabel?: string;
 }
 
 export type FilterStatus = 'todos' | 'disponivel' | 'desenvolvimento' | 'embreve';

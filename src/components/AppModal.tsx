@@ -207,7 +207,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                   className="btn-primary-gradient group justify-center gap-2 flex-1 hover:shadow-glow-orange-lg"
                 >
                   <ExternalLink className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  Acessar Aplicativo
+                  {app.ctaLabel ?? 'Acessar Aplicativo'}
                 </button>
               )}
               {app.whatsapp && (

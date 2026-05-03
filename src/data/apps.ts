@@ -100,16 +100,17 @@ export const apps: App[] = [
   },
   {
     id: 5,
-    nome: "AgendaPro",
-    descricao: "Sistema de agendamento online para prestadores de serviço",
-    descricaoCompleta: "Plataforma completa de agendamento online com confirmação automática, lembretes por WhatsApp, gestão de horários e integração com Google Calendar. Elimine conflitos de agenda e reduza faltas.",
-    categoria: "Produtividade",
+    nome: "Dashboard PLUS",
+    descricao: "Dashboards estratégicos para PMEs apoiarem decisões diárias",
+    descricaoCompleta: "Dashboards estratégicos sob medida para PMEs, ajudando empresários e decisores nas tomadas de decisão diárias. Indicadores financeiros, comerciais e operacionais consolidados em uma única visão clara, atualizada e acionável.",
+    categoria: "Gestão",
     status: "disponivel",
-    icone: "Calendar",
+    icone: "BarChart3",
     whatsapp: "5562985139000",
-    paraQuemE: "Clínicas médicas e odontológicas, salões de beleza, barbearias, personal trainers, psicólogos, nutricionistas e qualquer prestador de serviço que trabalhe com agendamentos.",
-    oqueFaz: "Permite agendamento online 24/7, envia lembretes automáticos, gerencia múltiplos profissionais e salas, controla histórico de clientes, reduz no-shows e libera horários cancelados automaticamente.",
-    comoConseguirClientes: "Mostre quanto o cliente perde com horários vazios e cancelamentos de última hora. Calcule o prejuízo de 'furos' na agenda. Ofereça período de teste mostrando a redução imediata de faltas com os lembretes automáticos."
+    ctaLabel: "Sob demanda",
+    paraQuemE: "Pequenos e médios empresários, gestores, diretores e decisores que precisam acompanhar indicadores em tempo real para tomar decisões mais rápidas e embasadas.",
+    oqueFaz: "Consolida dados de vendas, finanças, operação e marketing em dashboards visuais sob medida. Conecta planilhas, ERPs e sistemas legados, automatiza KPIs e entrega visões executivas atualizadas.",
+    comoConseguirClientes: "Mostre ao cliente quanto tempo a equipe gasta montando relatórios manuais e o custo de decidir 'no achismo'. Ofereça um diagnóstico gratuito dos indicadores atuais e proponha um piloto sob demanda."
   },
   {
     id: 6,

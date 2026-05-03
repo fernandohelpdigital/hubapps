@@ -114,16 +114,17 @@ export const apps: App[] = [
   },
   {
     id: 6,
-    nome: "LeadCapture",
-    descricao: "Captação e gestão de leads via WhatsApp",
-    descricaoCompleta: "Sistema inteligente de captura de leads que integra formulários, landing pages e WhatsApp. Qualifica leads automaticamente, distribui para vendedores e acompanha toda a jornada até o fechamento.",
+    nome: "BuscaLeads",
+    descricao: "Pacotes de leads segmentados por nicho, porte e cidade",
+    descricaoCompleta: "Em parceria com Big Data, oferece pacotes de assinatura que entregam leads qualificados por segmento, porte de empresa, cidade, faturamento estimado e outros filtros estratégicos. Acelere a prospecção da sua equipe comercial com listas atualizadas e prontas para abordagem.",
     categoria: "Vendas",
-    status: "desenvolvimento",
+    status: "disponivel",
     icone: "Target",
     whatsapp: "5562985139000",
-    paraQuemE: "Empresas que investem em marketing digital, corretores de imóveis, escolas, academias, clínicas e qualquer negócio que gera leads online e precisa convertê-los em vendas.",
-    oqueFaz: "Captura leads de múltiplas fontes, qualifica automaticamente com pontuação, distribui inteligentemente para a equipe, integra com WhatsApp para contato imediato e rastreia toda a jornada até a conversão.",
-    comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q2 2026. Cadastre-se na lista de espera para ser o primeiro a testar."
+    ctaLabel: "Falar com consultor",
+    paraQuemE: "Times comerciais B2B, agências, consultorias, franqueados e empresas que dependem de prospecção ativa para crescer e querem listas de leads ricas em informação.",
+    oqueFaz: "Entrega leads filtrados por segmento, porte, faturamento, localização e outros critérios via assinatura mensal. Integração com Big Data garante volume, atualização e profundidade de dados para abordagens mais certeiras.",
+    comoConseguirClientes: "Mostre o custo de prospecção fria sem dados (tempo perdido, baixa taxa de conversão). Ofereça uma amostra gratuita do segmento do cliente e proponha um pacote sob medida com leads do nicho dele."
   },
   {
     id: 7,
@@ -137,32 +138,6 @@ export const apps: App[] = [
     paraQuemE: "Comércios, distribuidoras, farmácias, mercados, lojas de autopeças, restaurantes e qualquer negócio que trabalhe com produtos físicos em estoque.",
     oqueFaz: "Controla entradas e saídas, alerta quando produtos estão acabando, identifica itens parados, rastreia validade de perecíveis, gera curva ABC para decisões de compra e oferece relatórios de lucratividade por produto.",
     comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q2 2026. Cadastre-se na lista de espera para ser o primeiro a testar."
-  },
-  {
-    id: 9,
-    nome: "SuporteTech",
-    descricao: "Central de tickets e suporte ao cliente",
-    descricaoCompleta: "Sistema completo de help desk para gerenciar solicitações de suporte. Priorização automática, SLA configurável, base de conhecimento integrada e métricas de satisfação do cliente.",
-    categoria: "Atendimento",
-    status: "desenvolvimento",
-    icone: "Headphones",
-    whatsapp: "5562985139000",
-    paraQuemE: "Empresas de TI, software houses, e-commerces e qualquer negócio que precisa gerenciar volume de solicitações de suporte de forma profissional.",
-    oqueFaz: "Centraliza todos os chamados em um único lugar, prioriza automaticamente por urgência, define SLAs, permite colaboração da equipe e mede satisfação dos clientes após resolução.",
-    comoConseguirClientes: "Em desenvolvimento - Lançamento previsto para Q3 2026. Entre em contato para conhecer os planos de early access."
-  },
-  {
-    id: 10,
-    nome: "CRMaster",
-    descricao: "Gestão completa do relacionamento com clientes",
-    descricaoCompleta: "CRM robusto e completo que unifica toda a jornada do cliente: desde o primeiro contato até pós-venda. Pipeline visual, automações de follow-up, integração com email e WhatsApp.",
-    categoria: "Vendas",
-    status: "desenvolvimento",
-    icone: "Users",
-    whatsapp: "5562985139000",
-    paraQuemE: "Empresas B2B, consultorias, agências e negócios com ciclo de vendas complexo que precisam gerenciar relacionamentos de longo prazo com clientes.",
-    oqueFaz: "Gerencia todo o funil de vendas, automatiza follow-ups, registra histórico completo de interações, prevê vendas futuras e identifica oportunidades de upsell e cross-sell.",
-    comoConseguirClientes: "Em desenvolvimento - Beta fechado em Q2 2026. Vagas limitadas para empresas parceiras testarem antes do lançamento oficial."
   },
   // ===== APPS EM BREVE =====
   {

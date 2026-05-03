@@ -81,7 +81,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="text-subheading text-white/85 max-w-[640px] mx-auto mb-8"
+          className="text-base sm:text-subheading text-white/95 max-w-[640px] mx-auto mb-8 leading-relaxed"
         >
           Ferramentas digitais exclusivas para franqueados HelpDigital
           transformarem atendimentos em contratos.

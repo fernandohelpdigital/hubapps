@@ -27,12 +27,14 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       tabIndex={0}
       role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
-      className="bg-card rounded-lg p-card cursor-pointer transition-shadow duration-200
-                 hover:shadow-things group relative h-full flex flex-col"
+      className="card-lift bg-card rounded-lg p-card cursor-pointer
+                 shadow-things hover:shadow-lift group relative h-full flex flex-col
+                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
-      {/* Icon — Brand Orange square, 3px radius */}
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-brand-orange
-                      flex items-center justify-center text-brand-orange-foreground mb-15px">
+      {/* Icon — Brand Orange square, 3px radius, leve scale on group hover */}
+      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-sm bg-gradient-brand
+                      flex items-center justify-center text-brand-orange-foreground mb-15px
+                      shadow-glow-orange group-icon">
         <IconComponent className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
 

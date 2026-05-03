@@ -215,16 +215,22 @@
     @apply bg-muted text-muted-foreground;
   }
 
-  /* Primary action button — Things-style flat blue */
+  /* Primary action button — gradient laranja + glow no hover */
   .btn-primary-gradient {
-    background-color: hsl(var(--cta));
+    background-image: linear-gradient(135deg, hsl(var(--cta)) 0%, hsl(var(--cta-hover)) 100%);
     color: hsl(var(--cta-foreground));
-    @apply font-semibold rounded-md;
+    @apply font-semibold rounded-md inline-flex items-center;
     padding: 7px 17px;
     transition: var(--transition-base);
+    box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.08);
   }
   .btn-primary-gradient:hover {
-    background-color: hsl(var(--cta-hover));
+    background-image: linear-gradient(135deg, hsl(var(--cta-hover)) 0%, hsl(var(--cta)) 100%);
+    box-shadow: 0 8px 24px -6px hsl(var(--cta) / 0.45), 0 0 0 1px hsl(var(--cta) / 0.15);
+    transform: translateY(-1px);
+  }
+  .btn-primary-gradient:active {
+    transform: translateY(0);
   }
 
   /* Section container — generous breathing room, 900px max */
@@ -234,16 +240,46 @@
     padding-bottom: 48px;
   }
 
-  /* WhatsApp button — recolored to Ocean Blue (no green) */
+  /* WhatsApp button — laranja com gradient sutil */
   .btn-whatsapp {
     @apply inline-flex items-center gap-2 font-semibold rounded-md;
-    background-color: hsl(var(--cta));
+    background-image: linear-gradient(135deg, hsl(var(--cta)) 0%, hsl(var(--cta-hover)) 100%);
     color: hsl(var(--cta-foreground));
     padding: 7px 17px;
     transition: var(--transition-base);
   }
   .btn-whatsapp:hover {
-    background-color: hsl(var(--cta-hover));
+    box-shadow: 0 8px 24px -6px hsl(var(--cta) / 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* Card hover lift — sombra mais forte + leve translate */
+  .card-lift {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px hsl(220 35% 18% / 0.22), 0 4px 10px -4px hsl(220 35% 18% / 0.12);
+  }
+
+  /* Texto com gradient da marca */
+  .text-gradient-brand {
+    background-image: linear-gradient(135deg, hsl(21 78% 53%) 0%, hsl(21 78% 38%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Underline animado para links inline (Things-style refinado) */
+  .story-link {
+    @apply relative inline-block;
+  }
+  .story-link::after {
+    content: '';
+    @apply absolute left-0 -bottom-0.5 h-0.5 w-full bg-current origin-bottom-right scale-x-0 transition-transform duration-300;
+  }
+  .story-link:hover::after {
+    @apply scale-x-100 origin-bottom-left;
   }
 }
 
@@ -266,5 +302,52 @@
 
   .shadow-things {
     box-shadow: var(--shadow-things);
+  }
+}
+
+@layer utilities {
+  /* Decorative blobs / mesh gradient background for hero & feature sections */
+  .bg-mesh-hero {
+    background-image:
+      radial-gradient(circle at 18% 20%, hsl(21 78% 53% / 0.35) 0%, transparent 42%),
+      radial-gradient(circle at 82% 30%, hsl(217 84% 60% / 0.32) 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, hsl(210 70% 70% / 0.28) 0%, transparent 50%);
+  }
+
+  .blob {
+    @apply absolute rounded-full pointer-events-none blur-3xl;
+  }
+
+  /* Hover-scale icon helper used inside groups */
+  .group-icon {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .group:hover .group-icon {
+    transform: scale(1.08) rotate(-2deg);
+  }
+
+  /* Shimmer for skeleton/loading or stat highlights */
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--foreground)) 0%,
+      hsl(var(--brand-orange)) 45%,
+      hsl(var(--foreground)) 90%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 3.5s linear infinite;
+  }
+}
+
+/* Respect reduced motion preference — kill decorative animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

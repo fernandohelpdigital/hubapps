@@ -147,7 +147,7 @@ const BuscaLeadsPage = () => {
               <span className="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 backdrop-blur-sm rounded-md px-2.5 py-1 text-caption-xs font-bold uppercase tracking-wider mb-4">
                 <Database className="w-3.5 h-3.5" /> Parceria Big Data Corp
               </span>
-              <h1 className="text-3xl sm:text-4xl md:text-display font-extrabold leading-[1.1] tracking-tight mb-4">
+              <h1 className="text-3xl sm:text-4xl md:text-display font-extrabold text-white leading-[1.1] tracking-tight mb-4">
                 Leads B2B segmentados,{' '}
                 <span className="text-gradient-brand">prontos para abordagem</span>
               </h1>

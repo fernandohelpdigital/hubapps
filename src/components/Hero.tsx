@@ -49,10 +49,10 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       initial={{ opacity: 0, y: 12 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay }}
-      className="bg-card rounded-lg p-3 sm:p-6 text-center"
+      className="bg-white/10 border border-white/15 rounded-lg p-3 sm:p-6 text-center backdrop-blur-sm"
     >
       <span className="text-display font-extrabold text-brand-orange block mb-1">{count}</span>
-      <span className="text-caption-xs sm:text-body-xs font-semibold text-muted-foreground block leading-snug break-words">{label}</span>
+      <span className="text-caption-xs sm:text-body-xs font-semibold text-white/85 block leading-snug break-words">{label}</span>
     </motion.div>
   );
 };
@@ -65,13 +65,13 @@ const Hero = () => {
   ];
 
   return (
-    <section className="relative bg-background pt-32 pb-16 sm:pt-40 sm:pb-24">
+    <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-gradient-to-b from-[hsl(220,45%,18%)] via-[hsl(217,55%,28%)] to-[hsl(210,40%,55%)] text-white">
       <div className="max-w-[900px] mx-auto px-4 sm:px-6 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="text-4xl sm:text-5xl md:text-display font-extrabold text-foreground leading-[1.1] tracking-tight mb-5"
+          className="text-4xl sm:text-5xl md:text-display font-extrabold text-white leading-[1.1] tracking-tight mb-5"
         >
           Seu Hub de Aplicativos para{' '}
           <span className="text-brand-orange">Conquistar Clientes</span>
@@ -81,7 +81,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="text-subheading text-[hsl(var(--text-muted))] max-w-[640px] mx-auto mb-8"
+          className="text-subheading text-white/85 max-w-[640px] mx-auto mb-8"
         >
           Ferramentas digitais exclusivas para franqueados HelpDigital
           transformarem atendimentos em contratos.
@@ -101,13 +101,13 @@ const Hero = () => {
           </a>
           <Link
             to="/ia-sob-demanda"
-            className="inline-flex items-center gap-2 bg-background border border-border hover:border-brand-orange hover:text-brand-orange text-navy font-semibold rounded-md px-[17px] py-[7px] transition-colors"
+            className="inline-flex items-center gap-2 bg-white/10 border border-white/30 hover:bg-white/20 text-white font-semibold rounded-md px-[17px] py-[7px] transition-colors backdrop-blur-sm"
           >
             <Sparkles className="w-4 h-4" /> IA sob demanda
           </Link>
           <a
             href="#sobre"
-            className="text-[18px] font-semibold text-navy hover:text-brand-orange transition-colors"
+            className="text-[18px] font-semibold text-white/90 hover:text-brand-orange transition-colors"
           >
             Saber mais
           </a>

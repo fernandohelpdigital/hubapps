@@ -73,7 +73,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
           onClick={handleBackdropClick}
-          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4"
+          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 [will-change:opacity]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"

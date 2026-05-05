@@ -67,8 +67,8 @@ const Header = () => {
             {!loading && (
               <>
                 {user ? (
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground">
+                  <div className="flex items-center gap-2">
+                    <span className="hidden lg:inline text-sm text-muted-foreground">
                       Olá, {profile?.full_name?.split(' ')[0] || 'Usuário'}
                     </span>
                     <Link

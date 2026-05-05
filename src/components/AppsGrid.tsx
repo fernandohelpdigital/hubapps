@@ -109,25 +109,27 @@ const AppsGrid = () => {
         </div>
       )}
 
-      {/* App Detail Modal */}
-      <AppModal
-        app={selectedApp}
-        isOpen={isModalOpen}
-        onClose={handleCloseModal}
-        onAccessApp={handleAccessApp}
-      />
-
-      {/* Lead Capture Modal */}
-      {appForLeadCapture && (
-        <LeadCaptureModal
-          isOpen={isLeadCaptureOpen}
-          onClose={() => {
-            setIsLeadCaptureOpen(false);
-            setAppForLeadCapture(null);
-          }}
-          app={appForLeadCapture}
-        />
-      )}
+      {/* Modais lazy — só montam quando abertos pela primeira vez */}
+      <Suspense fallback={null}>
+        {(isModalOpen || selectedApp) && (
+          <AppModal
+            app={selectedApp}
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            onAccessApp={handleAccessApp}
+          />
+        )}
+        {appForLeadCapture && (
+          <LeadCaptureModal
+            isOpen={isLeadCaptureOpen}
+            onClose={() => {
+              setIsLeadCaptureOpen(false);
+              setAppForLeadCapture(null);
+            }}
+            app={appForLeadCapture}
+          />
+        )}
+      </Suspense>
     </section>
   );
 };

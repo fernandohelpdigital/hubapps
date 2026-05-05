@@ -91,7 +91,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,5 +1,4 @@
 import { ComponentType } from 'react';
-import { motion } from 'framer-motion';
 import { icons, LucideProps, Box, ArrowRight, PlayCircle } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { App, statusConfig } from '@/types/app';
@@ -16,12 +15,12 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
   const navigate = useNavigate();
   const hasInternalPage = app.url?.startsWith('/');
 
+  // CSS-only staggered fade-in — evita IntersectionObserver por card e reflow do framer-motion
+  const animationDelay = `${Math.min(index, 8) * 40}ms`;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.3, delay: index * 0.05 }}
+    <div
+      style={{ animationDelay }}
       onClick={onClick}
       onKeyDown={(e) => e.key === 'Enter' && onClick()}
       tabIndex={0}
@@ -29,6 +28,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       aria-label={`Ver detalhes de ${app.nome}`}
       className="card-lift bg-card rounded-lg p-card cursor-pointer
                  shadow-things hover:shadow-lift group relative h-full flex flex-col
+                 animate-fade-in opacity-0 [animation-fill-mode:forwards] [will-change:opacity,transform]
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       {/* Icon — Brand Orange square, 3px radius, leve scale on group hover */}
@@ -91,7 +91,7 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

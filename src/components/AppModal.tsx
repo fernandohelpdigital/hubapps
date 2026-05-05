@@ -73,7 +73,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
           onClick={handleBackdropClick}
-          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-md flex items-end sm:items-center justify-center sm:p-4"
+          className="fixed inset-0 z-50 bg-foreground/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 [will-change:opacity]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -83,7 +83,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 24 }}
             transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
-            className="relative bg-card rounded-t-2xl sm:rounded-2xl shadow-large max-w-2xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-hidden flex flex-col"
+            className="relative bg-card rounded-t-2xl sm:rounded-2xl shadow-large max-w-2xl w-full max-h-[85vh] sm:max-h-[90vh] overflow-hidden flex flex-col [will-change:transform,opacity] [contain:layout_paint]"
           >
             {/* Decorative gradient accent strip */}
             <div aria-hidden="true" className="absolute top-0 left-0 right-0 h-1 bg-gradient-brand" />

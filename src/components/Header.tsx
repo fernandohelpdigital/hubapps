@@ -63,7 +63,7 @@ const Header = () => {
           </ul>
 
           {/* Auth & CTA Buttons - Desktop */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-3 ml-6">
             {!loading && (
               <>
                 {user ? (

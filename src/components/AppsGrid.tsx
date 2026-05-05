@@ -1,13 +1,15 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { App, FilterStatus } from '@/types/app';
 import { apps } from '@/data/apps';
 import AppCard from './AppCard';
-import AppModal from './AppModal';
 import FilterButtons from './FilterButtons';
-import LeadCaptureModal from './auth/LeadCaptureModal';
 import { useAuth } from '@/hooks/useAuth';
+
+// Modais carregados sob demanda — reduzem JS inicial e custo de mount
+const AppModal = lazy(() => import('./AppModal'));
+const LeadCaptureModal = lazy(() => import('./auth/LeadCaptureModal'));
 
 const AppsGrid = () => {
   const [activeFilter, setActiveFilter] = useState<FilterStatus>('todos');

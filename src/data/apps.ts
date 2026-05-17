@@ -128,6 +128,21 @@ export const apps: App[] = [
     oqueFaz: "Filtra a base Big Data por segmento (CNAE), porte, faturamento estimado, cidade/estado, regime tributário e presença digital. Entrega listas mensais via planilha, painel ou API, com dados cadastrais, sócios, contatos e sinais de oportunidade para abordagens mais certeiras.",
     comoConseguirClientes: "Mostre o custo real da prospecção fria sem dados (horas perdidas, baixa conversão, equipe desmotivada). Ofereça uma amostra gratuita de 20-30 leads do nicho/cidade do prospect para ele sentir a qualidade. Em seguida, proponha o pacote mensal mais aderente ao volume e segmentação dele."
   },
+  {
+    id: 14,
+    nome: "SaudeMed (MedFlow)",
+    descricao: "Plataforma completa de gestão para clínicas: agenda, prontuário, financeiro e TISS",
+    descricaoCompleta: "SaudeMed/MedFlow é a plataforma 100% na nuvem que unifica a operação de clínicas — agenda inteligente multi-profissional, prontuário eletrônico com prescrição digital e visualização DICOM, financeiro completo com repasse médico e NFS-e, faturamento TISS 4.01.00, multi-clínica com RLS e MFA obrigatório, além do MedCognito IA para transcrição clínica por voz e sugestões de conduta. Desenvolvido por um franqueado HelpDigital, é uma solução pronta para revender a clínicas, consultórios e centros médicos.",
+    categoria: "Gestão",
+    status: "disponivel",
+    icone: "Stethoscope",
+    url: "https://www.saudemed.digital",
+    whatsapp: "5562985139000",
+    ctaLabel: "Solicitar demonstração",
+    paraQuemE: "Clínicas, consultórios, centros médicos e franqueados HelpDigital que querem revender uma solução completa de gestão clínica em nuvem, com conformidade LGPD/CFM e IA clínica integrada.",
+    oqueFaz: "Centraliza agenda, prontuário eletrônico, financeiro, faturamento TISS e gestão multi-clínica em um único sistema na nuvem. Inclui lembretes automáticos por WhatsApp/e-mail, prescrição digital, repasse médico, NFS-e, guias SP-SADT, XML ANS e o assistente MedCognito IA para transcrição por voz e sugestões clínicas.",
+    comoConseguirClientes: "Mostre ao gestor da clínica o custo de operar com planilhas e sistemas desconectados: agenda furada, glosas de convênio, repasse médico errado e perda de receita. Ofereça uma demonstração guiada do MedFlow destacando TISS, financeiro e IA clínica — diferenciais que justificam a troca do sistema atual."
+  },
   // ===== APPS EM BREVE =====
   {
     id: 11,

@@ -1,55 +1,62 @@
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
+import { ArrowRight, Compass } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import { DashboardLayout } from '@/components/dashboard/DashboardLayout';
 
 export default function DashboardIndex() {
-  const { loading, isAdmin, isFranqueado, hasRole } = useAuth();
+  const { loading, profile, isAdmin, isFranqueado, hasRole } = useAuth();
 
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-orange" />
       </div>
     );
   }
 
-  // Redirect based on role
-  if (isAdmin) {
-    return <Navigate to="/dashboard/admin" replace />;
-  }
+  if (isAdmin) return <Navigate to="/dashboard/admin" replace />;
+  if (isFranqueado) return <Navigate to="/dashboard/franqueado" replace />;
+  if (hasRole('profissional_ti')) return <Navigate to="/dashboard/comercial" replace />;
 
-  if (isFranqueado) {
-    return <Navigate to="/dashboard/franqueado" replace />;
-  }
+  // Default lead view — no specific role, prospect that signed up
+  const firstName = profile?.full_name?.split(' ')[0] ?? null;
 
-  if (hasRole('profissional_ti')) {
-    return <Navigate to="/dashboard/comercial" replace />;
-  }
-
-  // Default lead view
   return (
     <DashboardLayout>
-      <div className="space-y-6">
+      <div className="max-w-3xl space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Bem-vindo ao HelpDigital</h1>
-          <p className="text-muted-foreground">
-            Explore nossos aplicativos e ferramentas disponíveis.
+          <h1 className="text-3xl font-extrabold text-foreground tracking-tight">
+            {firstName ? `Olá, ${firstName}` : 'Bem-vindo'}
+          </h1>
+          <p className="text-muted-foreground mt-1">
+            Você está no HelpDigital App Hub. Explore as ferramentas disponíveis na rede.
           </p>
         </div>
 
-        <div className="bg-card rounded-xl border border-border p-8 text-center">
-          <h2 className="text-lg font-semibold text-foreground mb-2">
-            Área do Usuário
-          </h2>
-          <p className="text-muted-foreground mb-4">
-            Aqui você pode visualizar os aplicativos que demonstrou interesse e acompanhar seu histórico.
-          </p>
-          <a 
-            href="/"
-            className="inline-block btn-primary-gradient"
-          >
-            Ver Aplicativos
-          </a>
+        <div className="rounded-md border border-border bg-background shadow-soft p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+            <div className="w-12 h-12 rounded-md bg-brand-orange/10 text-brand-orange grid place-items-center shrink-0">
+              <Compass className="w-6 h-6" aria-hidden="true" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-lg font-bold text-foreground">
+                Comece pelo catálogo de aplicativos
+              </h2>
+              <p className="text-body-xs text-muted-foreground mt-1 leading-relaxed">
+                Encontre a ferramenta certa para sua operação. Use a busca, filtre por
+                categoria ou converse com nosso time pelo WhatsApp.
+              </p>
+            </div>
+            <Link
+              to="/"
+              className="inline-flex items-center justify-center gap-2 shrink-0
+                         bg-foreground text-background hover:bg-brand-orange hover:text-brand-orange-foreground
+                         font-semibold text-sm rounded-md px-5 py-2.5 transition-colors"
+            >
+              Ver aplicativos
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </DashboardLayout>

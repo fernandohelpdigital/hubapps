@@ -1,16 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Search } from 'lucide-react';
 import { apps } from '@/data/apps';
 
 interface StatCardProps {
   number: number;
   label: string;
   delay: number;
+  prefix?: string;
 }
 
-const StatCard = ({ number, label, delay }: StatCardProps) => {
+const StatCard = ({ number, label, delay, prefix = '' }: StatCardProps) => {
   const [count, setCount] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -49,19 +50,46 @@ const StatCard = ({ number, label, delay }: StatCardProps) => {
       initial={{ opacity: 0, y: 12 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay }}
-      className="bg-white/15 border border-white/25 rounded-lg p-4 sm:p-6 text-center backdrop-blur-sm shadow-things"
+      className="border border-white/15 rounded-md p-4 sm:p-5 text-center bg-white/[0.04]"
     >
-      <span className="text-4xl sm:text-display font-extrabold text-brand-orange block mb-1.5 leading-none">{count}</span>
-      <span className="text-body-xs sm:text-body font-semibold text-white block leading-snug break-words">{label}</span>
+      <span className="text-3xl sm:text-4xl font-extrabold text-white block mb-1 leading-none tabular-nums tracking-tight">
+        {prefix}{count}
+      </span>
+      <span className="text-[12px] sm:text-body-xs font-semibold uppercase tracking-wider text-white/60 block leading-snug">
+        {label}
+      </span>
     </motion.div>
   );
 };
 
+const SUGGESTED_QUERIES = ['ERP', 'Backup', 'CRM', 'Leads', 'NinjaOne'];
+
 const Hero = () => {
+  const navigate = useNavigate();
+  const [query, setQuery] = useState('');
+
+  const submitSearch = (q?: string) => {
+    const value = (q ?? query).trim();
+    if (value) {
+      navigate(`/?q=${encodeURIComponent(value)}#aplicativos`);
+    } else {
+      const el = document.getElementById('aplicativos');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitSearch();
+  };
+
+  // Trust signals derived from the catalogue itself — never fabricated.
+  const categoriesCount = new Set(apps.map((a) => a.categoria)).size;
+  const availableCount = apps.filter((a) => a.status === 'disponivel').length;
   const stats = [
-    { number: apps.filter(a => a.status === 'disponivel').length, label: 'Apps Disponíveis', delay: 0.05 },
-    { number: apps.filter(a => a.status === 'desenvolvimento').length, label: 'Em Desenvolvimento', delay: 0.10 },
-    { number: apps.filter(a => a.status === 'embreve').length, label: 'Em Breve', delay: 0.15 },
+    { number: availableCount, label: 'Apps prontos para revender', delay: 0.05 },
+    { number: categoriesCount, label: 'Categorias de negócio', delay: 0.10 },
+    { number: 0,               label: 'Custo para começar', delay: 0.15, prefix: 'R$ ' },
   ];
 
   return (
@@ -118,24 +146,76 @@ const Hero = () => {
           transformarem atendimentos em contratos.
         </motion.p>
 
+        {/* Primary CTA: search bar — discovery is the marketplace's actual job */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.25 }}
-          className="flex items-center justify-center mb-12 sm:mb-16"
+          className="max-w-[560px] mx-auto mb-4"
         >
-          <a
-            href="#aplicativos"
-            className="group inline-flex items-center gap-2 bg-gradient-brand text-cta-foreground font-semibold rounded-md px-6 py-3 text-base transition-all duration-300 shadow-glow-orange hover:shadow-glow-orange-lg hover:-translate-y-0.5"
-          >
-            Ver Aplicativos
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
+          <form onSubmit={handleSubmit} role="search" aria-label="Buscar ferramenta">
+            <label htmlFor="hero-search" className="sr-only">Buscar ferramenta</label>
+            <div className="relative">
+              <Search
+                className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                id="hero-search"
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="O que sua operação precisa hoje?"
+                className="w-full min-h-[56px] pl-14 pr-32 sm:pr-36 rounded-md bg-background text-foreground
+                           text-base font-medium placeholder:text-muted-foreground placeholder:font-normal
+                           border border-white/10 shadow-lift
+                           focus:outline-none focus:border-brand-orange/40 focus:ring-2 focus:ring-brand-orange/30
+                           transition-shadow"
+                autoComplete="off"
+              />
+              <button
+                type="submit"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5
+                           bg-foreground text-background hover:bg-brand-orange hover:text-brand-orange-foreground
+                           font-semibold text-sm rounded-md px-4 py-2.5 transition-colors duration-200"
+              >
+                Buscar
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </form>
+        </motion.div>
+
+        {/* Suggested queries — light social-proof / discovery affordance */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="flex flex-wrap items-center justify-center gap-2 mb-12 sm:mb-16 text-[12px] text-white/60"
+        >
+          <span className="font-semibold uppercase tracking-wider">Em alta</span>
+          {SUGGESTED_QUERIES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => submitSearch(s)}
+              className="px-2.5 py-1 rounded-sm border border-white/15 text-white/80
+                         hover:text-white hover:border-white/40 transition-colors"
+            >
+              {s}
+            </button>
+          ))}
         </motion.div>
 
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {stats.map((stat, index) => (
-            <StatCard key={index} number={stat.number} label={stat.label} delay={stat.delay} />
+            <StatCard
+              key={index}
+              number={stat.number}
+              label={stat.label}
+              delay={stat.delay}
+              prefix={stat.prefix}
+            />
           ))}
         </div>
       </div>

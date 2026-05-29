@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import AppsGrid from '@/components/AppsGrid';
 import AboutSection from '@/components/AboutSection';
+import FranchiseCTA from '@/components/FranchiseCTA';
 import Footer from '@/components/Footer';
 
 const Index = () => {
@@ -13,6 +14,7 @@ const Index = () => {
         <Hero />
         <AppsGrid />
         <AboutSection />
+        <FranchiseCTA />
       </main>
       <Footer />
     </div>

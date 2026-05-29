@@ -1,29 +1,23 @@
-import { ArrowRight, PlayCircle } from 'lucide-react';
+import { ArrowRight, PlayCircle, TrendingUp } from 'lucide-react';
 import helperpLogo from '@/assets/logo-helperp.png';
-import { useNavigate } from 'react-router-dom';
+import BackToHub from '@/components/BackToHub';
 
 const HelpERPHero = () => {
-  const navigate = useNavigate();
-
   return (
     <section className="relative bg-background border-b border-border">
       {/* Nav */}
       <div className="relative max-w-[900px] mx-auto px-4 sm:px-6 py-5">
         <div className="flex items-center justify-between">
           <img src={helperpLogo} alt="HelpERP" className="h-10 sm:h-12 w-auto" />
-          <button
-            onClick={() => navigate('/')}
-            className="text-[15px] font-semibold text-muted-foreground hover:text-primary transition-colors"
-          >
-            ← Voltar ao Hub
-          </button>
+          <BackToHub />
         </div>
       </div>
 
       {/* Content */}
       <div className="relative max-w-[900px] mx-auto px-4 sm:px-6 pt-8 pb-20 md:pt-16 md:pb-24 text-center">
-        <span className="inline-flex items-center gap-2 bg-card text-primary text-caption font-semibold px-4 py-1.5 rounded-xl mb-6">
-          💰 Margem de 150% garantida
+        <span className="inline-flex items-center gap-2 bg-secondary text-foreground text-caption font-semibold px-3 py-1.5 rounded-sm mb-6">
+          <TrendingUp className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
+          Margem de 150% garantida
         </span>
 
         <h1 className="text-4xl sm:text-5xl md:text-display font-extrabold text-foreground leading-[1.1] tracking-tight max-w-3xl mx-auto mb-5">

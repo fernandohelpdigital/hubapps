@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import NinjaOneHeader from '@/components/ninjaone/NinjaOneHeader';
 import NinjaOneFooter from '@/components/ninjaone/NinjaOneFooter';
+import BackToHub from '@/components/BackToHub';
 import { motion } from 'framer-motion';
 
 const stats = [
@@ -57,13 +58,24 @@ const NinjaOneIndex = () => {
   return (
     <div className="min-h-screen bg-background">
       <NinjaOneHeader />
-      
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[hsl(var(--dark))] text-white pt-24 pb-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.2)_0%,transparent_50%)]" />
+
+      {/* Hero Section — navy background to match HelpDigital subpages */}
+      <section className="relative overflow-hidden bg-gradient-hero text-white pt-28 pb-20">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(hsl(0 0% 100%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100%) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+          }}
+        />
         <div className="section-container relative">
+          <BackToHub tone="dark" className="mb-6" />
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
@@ -71,7 +83,7 @@ const NinjaOneIndex = () => {
             >
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
                 Simplifique a Gestão de TI com{' '}
-                <span className="text-primary">NinjaOne</span>
+                <span className="text-brand-orange">NinjaOne</span>
               </h1>
               <p className="text-lg md:text-xl text-gray-300 max-w-xl">
                 Plataforma Unificada de Operações de TI para Monitoramento, Segurança e Controle de Endpoints
@@ -104,7 +116,7 @@ const NinjaOneIndex = () => {
               className="relative"
             >
               <div className="bg-gradient-to-br from-primary/20 to-transparent rounded-2xl p-1">
-                <div className="bg-[hsl(var(--dark))] rounded-xl p-6 border border-primary/30">
+                <div className="bg-navy/60 backdrop-blur-sm rounded-md p-6 border border-white/15">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="w-3 h-3 rounded-full bg-red-500" />
                     <div className="w-3 h-3 rounded-full bg-yellow-500" />
@@ -166,7 +178,7 @@ const NinjaOneIndex = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-[hsl(var(--dark))] text-white py-section sm:py-20">
+      <section className="bg-navy text-white py-section sm:py-20">
         <div className="section-container py-0">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (

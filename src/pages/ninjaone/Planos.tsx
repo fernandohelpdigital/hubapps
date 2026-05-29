@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import NinjaOneHeader from '@/components/ninjaone/NinjaOneHeader';
 import NinjaOneFooter from '@/components/ninjaone/NinjaOneFooter';
 import NinjaOneLeadModal from '@/components/ninjaone/NinjaOneLeadModal';
+import BackToHub from '@/components/BackToHub';
 import { motion } from 'framer-motion';
 
 interface Plan {
@@ -136,9 +137,10 @@ const NinjaOnePlanos = () => {
       <NinjaOneHeader />
       
       {/* Hero */}
-      <section className="bg-[hsl(var(--dark))] text-white pt-24 pb-16">
+      <section className="bg-gradient-hero text-white pt-28 pb-16">
         <div className="section-container py-0">
-          <motion.div 
+          <BackToHub tone="dark" className="mb-6" />
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}

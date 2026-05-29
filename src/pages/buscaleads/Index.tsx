@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Building2, MapPin, Layers, Check, MessageCircle, Sparkles, Database } from 'lucide-react';
+import { Building2, MapPin, Layers, Check, MessageCircle, Sparkles, Database } from 'lucide-react';
+import BackToHub from '@/components/BackToHub';
 import { z } from 'zod';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -140,9 +141,7 @@ const BuscaLeadsPage = () => {
           />
 
           <div className="relative max-w-[900px] mx-auto px-4 sm:px-6">
-            <Link to="/" className="inline-flex items-center gap-1.5 text-white/80 hover:text-white text-body-xs font-semibold mb-4 transition-colors">
-              <ArrowLeft className="w-4 h-4" /> Voltar para o Hub
-            </Link>
+            <BackToHub tone="dark" className="mb-4" />
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}

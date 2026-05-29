@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   Sparkles, Megaphone, MessageSquareHeart, TrendingUp, Cog,
   Bot, ScanText, BarChart3, ShoppingBag, Target, Brain,
   Wallet, FileSpreadsheet, ArrowRight, Download, CheckCircle2,
-  ArrowLeft, Lightbulb, Rocket, Focus,
+  Lightbulb, Rocket, Focus,
 } from 'lucide-react';
 import Header from '@/components/Header';
+import BackToHub from '@/components/BackToHub';
 import Footer from '@/components/Footer';
 
 interface Pillar {
@@ -90,12 +90,7 @@ const IASobDemanda = () => {
       <main className="pt-24 sm:pt-28">
         {/* Breadcrumb */}
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 pt-4">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1 text-body-xs font-semibold text-muted-foreground hover:text-navy transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> Voltar ao Hub
-          </Link>
+          <BackToHub />
         </div>
 
         {/* Hero */}

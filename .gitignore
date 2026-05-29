@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.gstack/
+
+# Local QA / dogfood artifacts (screenshots + reports)
+_dogfood/
+
+# Claude Code local settings
+.claude/

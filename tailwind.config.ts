@@ -14,7 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
       fontSize: {
         caption: ['13px', { lineHeight: '1.4' }],
@@ -134,13 +135,13 @@ export default {
         medium: '0 2px 8px 0 rgba(0, 0, 0, 0.10)',
         large: '0 10px 30px -10px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.10)',
         lift: '0 12px 28px -12px rgba(31, 42, 68, 0.22), 0 4px 10px -4px rgba(31, 42, 68, 0.12)',
-        'glow-orange': '0 8px 24px -6px hsl(21 78% 53% / 0.45), 0 0 0 1px hsl(21 78% 53% / 0.15)',
-        'glow-orange-lg': '0 16px 40px -10px hsl(21 78% 53% / 0.55), 0 0 0 1px hsl(21 78% 53% / 0.20)',
+        'glow-orange': '0 8px 24px -6px hsl(var(--brand-orange) / 0.45), 0 0 0 1px hsl(var(--brand-orange) / 0.15)',
+        'glow-orange-lg': '0 16px 40px -10px hsl(var(--brand-orange) / 0.55), 0 0 0 1px hsl(var(--brand-orange) / 0.20)',
       },
       backgroundImage: {
         'gradient-brand': 'linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--cta-hover)) 100%)',
         'gradient-hero': 'linear-gradient(160deg, hsl(220 45% 18%) 0%, hsl(217 55% 28%) 55%, hsl(210 40% 55%) 100%)',
-        'gradient-text-brand': 'linear-gradient(135deg, hsl(21 78% 53%) 0%, hsl(21 78% 38%) 100%)',
+        'gradient-text-brand': 'linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--cta-hover)) 100%)',
       },
       keyframes: {
         "accordion-down": { from: { height: "0" }, to: { height: "var(--radix-accordion-content-height)" } },
@@ -157,8 +158,8 @@ export default {
           "50%":      { transform: "translate(-25px, 20px) scale(1.08)" },
         },
         "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 8px 24px -6px hsl(21 78% 53% / 0.45)" },
-          "50%":      { boxShadow: "0 14px 32px -4px hsl(21 78% 53% / 0.7)" },
+          "0%, 100%": { boxShadow: "0 8px 24px -6px hsl(var(--brand-orange) / 0.45)" },
+          "50%":      { boxShadow: "0 14px 32px -4px hsl(var(--brand-orange) / 0.7)" },
         },
         shimmer: {
           "0%":   { backgroundPosition: "-200% 0" },

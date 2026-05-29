@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, MessageCircle, User, LogOut, LayoutDashboard } from 'lucide-react';
+import { toast } from 'sonner';
 import logoEscura from '@/assets/logo-escura.png';
 import { useAuth } from '@/hooks/useAuth';
 import AuthModal from '@/components/auth/AuthModal';
@@ -11,6 +12,35 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const { user, profile, signOut, loading } = useAuth();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+
+  // Auto-open AuthModal when a protected route redirected here with ?auth=login
+  useEffect(() => {
+    if (loading) return;
+    if (searchParams.get('auth') === 'login' && !user) {
+      setIsAuthModalOpen(true);
+      toast.info('Faça login para continuar.');
+    }
+  }, [searchParams, user, loading]);
+
+  const handleAuthSuccess = () => {
+    const from = searchParams.get('from');
+    setSearchParams({}, { replace: true });
+    if (from && from.startsWith('/')) {
+      navigate(from, { replace: true });
+    }
+  };
+
+  const handleAuthClose = () => {
+    setIsAuthModalOpen(false);
+    if (searchParams.get('auth') === 'login') {
+      const next = new URLSearchParams(searchParams);
+      next.delete('auth');
+      next.delete('from');
+      setSearchParams(next, { replace: true });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -203,7 +233,8 @@ const Header = () => {
       {/* Auth Modal */}
       <AuthModal
         isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
+        onClose={handleAuthClose}
+        onSuccess={handleAuthSuccess}
       />
     </>
   );

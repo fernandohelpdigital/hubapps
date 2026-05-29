@@ -27,9 +27,11 @@ export const ProtectedRoute = ({ children, requiredRole, allowedRoles }: Protect
     );
   }
 
-  // Not logged in
+  // Not logged in → bounce to home with a flag so the AuthModal opens
+  // automatically and the user knows the action was login-gated.
   if (!user) {
-    return <Navigate to="/" state={{ from: location }} replace />;
+    const search = `?auth=login&from=${encodeURIComponent(location.pathname + location.search)}`;
+    return <Navigate to={`/${search}`} state={{ from: location }} replace />;
   }
 
   // Admin has access to everything

@@ -75,10 +75,27 @@ const Hero = () => {
       </div>
 
       <div className="relative max-w-[900px] mx-auto px-4 sm:px-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="mb-5 flex justify-center"
+        >
+          <Link
+            to="/ia-sob-demanda"
+            className="group inline-flex items-center gap-2 bg-white/10 border border-white/25 hover:bg-white/20 hover:border-white/50 text-white text-body-xs font-semibold rounded-full pl-2 pr-3 py-1 backdrop-blur-sm transition-all"
+          >
+            <span className="bg-brand-orange text-brand-orange-foreground rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">Novo</span>
+            <Sparkles className="w-3.5 h-3.5 text-brand-orange transition-transform duration-300 group-hover:rotate-12" />
+            IA sob demanda
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+        </motion.div>
+
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.5, delay: 0.05 }}
           className="text-4xl sm:text-5xl md:text-display font-extrabold text-white leading-[1.1] tracking-tight mb-5"
         >
           Seu Hub de Aplicativos para{' '}
@@ -88,7 +105,7 @@ const Hero = () => {
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
           className="text-base sm:text-subheading text-white/95 max-w-[640px] mx-auto mb-8 leading-relaxed"
         >
           Ferramentas digitais exclusivas para franqueados HelpDigital
@@ -98,28 +115,15 @@ const Hero = () => {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex flex-wrap items-center justify-center gap-3 mb-12 sm:mb-16"
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="flex items-center justify-center mb-12 sm:mb-16"
         >
           <a
             href="#aplicativos"
-            className="group inline-flex items-center gap-2 bg-gradient-brand text-cta-foreground font-semibold rounded-md px-5 py-2.5 transition-all duration-300 shadow-glow-orange hover:shadow-glow-orange-lg hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-2 bg-gradient-brand text-cta-foreground font-semibold rounded-md px-6 py-3 text-base transition-all duration-300 shadow-glow-orange hover:shadow-glow-orange-lg hover:-translate-y-0.5"
           >
             Ver Aplicativos
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </a>
-          <Link
-            to="/ia-sob-demanda"
-            className="group inline-flex items-center gap-2 bg-white/10 border border-white/30 hover:bg-white/20 hover:border-white/50 text-white font-semibold rounded-md px-5 py-2.5 transition-all duration-300 backdrop-blur-sm hover:-translate-y-0.5"
-          >
-            <Sparkles className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
-            IA sob demanda
-          </Link>
-          <a
-            href="#sobre"
-            className="story-link text-[18px] font-semibold text-white/90 hover:text-brand-orange transition-colors"
-          >
-            Saber mais
           </a>
         </motion.div>
 

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Menu, X, ChevronLeft } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ninjaOneLogo from '@/assets/ninjaone-logo.png';
+import helpDigitalLogo from '@/assets/logo-escura.png';
 
 const navLinks = [
   { label: 'Início', href: '/ninjaone' },
@@ -25,23 +26,28 @@ const NinjaOneHeader = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[hsl(var(--dark))]/95 backdrop-blur-md border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Back to Hub + Logo */}
-          <div className="flex items-center gap-4">
-            <Link 
+          {/* Co-branded logo: HelpDigital × NinjaOne */}
+          <div className="flex items-center gap-3">
+            <Link
               to="/"
-              className="flex items-center gap-1 text-white/70 hover:text-white text-sm transition-colors"
+              className="flex items-center group"
+              aria-label="Voltar ao HelpDigital App Hub"
             >
-              <ChevronLeft className="h-4 w-4" />
-              <span className="hidden sm:inline">Hub</span>
+              <img
+                src={helpDigitalLogo}
+                alt="HelpDigital"
+                className="h-7 w-auto transition-opacity group-hover:opacity-80"
+              />
             </Link>
+            <span className="text-muted-foreground/40 text-lg leading-none select-none" aria-hidden="true">×</span>
             <Link to="/ninjaone" className="flex items-center">
-              <img 
-                src={ninjaOneLogo} 
-                alt="NinjaOne" 
-                className="h-8 w-auto"
+              <img
+                src={ninjaOneLogo}
+                alt="NinjaOne"
+                className="h-7 w-auto"
               />
             </Link>
           </div>
@@ -52,10 +58,10 @@ const NinjaOneHeader = () => {
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`text-sm font-semibold transition-colors ${
                   isActive(link.href)
                     ? 'text-primary'
-                    : 'text-white/70 hover:text-white'
+                    : 'text-muted-foreground hover:text-navy'
                 }`}
               >
                 {link.label}
@@ -76,7 +82,7 @@ const NinjaOneHeader = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-white"
+            className="md:hidden p-2 text-foreground"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -90,7 +96,7 @@ const NinjaOneHeader = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[hsl(var(--dark))] border-t border-white/10"
+            className="md:hidden bg-background border-t border-border"
           >
             <nav className="px-4 py-4 space-y-2">
               {navLinks.map((link) => (
@@ -98,10 +104,10 @@ const NinjaOneHeader = () => {
                   key={link.href}
                   to={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`block px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive(link.href)
-                      ? 'bg-primary/20 text-primary'
-                      : 'text-white/70 hover:bg-white/10 hover:text-white'
+                      ? 'bg-primary/10 text-primary'
+                      : 'text-muted-foreground hover:bg-secondary hover:text-navy'
                   }`}
                 >
                   {link.label}

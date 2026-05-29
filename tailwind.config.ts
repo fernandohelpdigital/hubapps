@@ -124,23 +124,32 @@ export default {
         },
       },
       borderRadius: {
-        lg: "18px",   // cards
-        md: "6px",    // buttons / inputs
-        sm: "3px",    // icons
-        xl: "12.8px", // hero label
+        // Premium tech radius scale — tighter than Lovable defaults.
+        // Linear/Stripe/Vercel sit around 8-12px; HUBAPPS was at 18px (app-feel)
+        // and is now tightened to feel like serious software, not a toy.
+        lg: "12px",   // cards
+        md: "8px",    // buttons / inputs
+        sm: "4px",    // icons
+        xl: "6px",    // chips / labels
       },
       boxShadow: {
-        things: '0 2px 8px 0 rgba(0, 0, 0, 0.10), 0 0 2px 0 rgba(0, 0, 0, 0.10)',
-        soft: '0 2px 8px 0 rgba(0, 0, 0, 0.08)',
-        medium: '0 2px 8px 0 rgba(0, 0, 0, 0.10)',
-        large: '0 10px 30px -10px rgba(0, 0, 0, 0.18), 0 4px 12px -4px rgba(0, 0, 0, 0.10)',
-        lift: '0 12px 28px -12px rgba(31, 42, 68, 0.22), 0 4px 10px -4px rgba(31, 42, 68, 0.12)',
-        'glow-orange': '0 8px 24px -6px hsl(var(--brand-orange) / 0.45), 0 0 0 1px hsl(var(--brand-orange) / 0.15)',
-        'glow-orange-lg': '0 16px 40px -10px hsl(var(--brand-orange) / 0.55), 0 0 0 1px hsl(var(--brand-orange) / 0.20)',
+        // Premium tech shadow scale — long & soft, never puffy or playful.
+        // Resting card → barely-there 1px border-ish; hover → lifted with
+        // a longer ambient cast. Inspired by Linear/Vercel/Stripe.
+        soft:   '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 1px 0 rgba(15, 23, 42, 0.02)',
+        lift:   '0 10px 24px -12px rgba(15, 23, 42, 0.18), 0 4px 8px -4px rgba(15, 23, 42, 0.08)',
+        large:  '0 20px 40px -16px rgba(15, 23, 42, 0.22), 0 8px 16px -8px rgba(15, 23, 42, 0.10)',
+        // Kept for compatibility while we migrate; map to refined values.
+        things: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 1px 0 rgba(15, 23, 42, 0.02)',
+        medium: '0 10px 24px -12px rgba(15, 23, 42, 0.18), 0 4px 8px -4px rgba(15, 23, 42, 0.08)',
+        'glow-orange':    '0 8px 24px -10px hsl(var(--brand-orange) / 0.45)',
+        'glow-orange-lg': '0 14px 32px -10px hsl(var(--brand-orange) / 0.55)',
       },
       backgroundImage: {
         'gradient-brand': 'linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--cta-hover)) 100%)',
-        'gradient-hero': 'linear-gradient(160deg, hsl(220 45% 18%) 0%, hsl(217 55% 28%) 55%, hsl(210 40% 55%) 100%)',
+        // Subtle navy gradient — depth without the Lovable rainbow.
+        // Top: deep navy. Bottom: same navy slightly lifted for a single soft horizon.
+        'gradient-hero': 'linear-gradient(180deg, hsl(220 40% 14%) 0%, hsl(220 35% 18%) 100%)',
         'gradient-text-brand': 'linear-gradient(135deg, hsl(var(--brand-orange)) 0%, hsl(var(--cta-hover)) 100%)',
       },
       keyframes: {
@@ -149,22 +158,6 @@ export default {
         "fade-up":        { from: { opacity: "0", transform: "translateY(12px)" }, to: { opacity: "1", transform: "translateY(0)" } },
         "fade-in":        { from: { opacity: "0" }, to: { opacity: "1" } },
         "scale-in":       { from: { transform: "scale(0.98)", opacity: "0" }, to: { transform: "scale(1)", opacity: "1" } },
-        float: {
-          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
-          "50%":      { transform: "translate(20px, -30px) scale(1.05)" },
-        },
-        "float-slow": {
-          "0%, 100%": { transform: "translate(0, 0) scale(1)" },
-          "50%":      { transform: "translate(-25px, 20px) scale(1.08)" },
-        },
-        "glow-pulse": {
-          "0%, 100%": { boxShadow: "0 8px 24px -6px hsl(var(--brand-orange) / 0.45)" },
-          "50%":      { boxShadow: "0 14px 32px -4px hsl(var(--brand-orange) / 0.7)" },
-        },
-        shimmer: {
-          "0%":   { backgroundPosition: "-200% 0" },
-          "100%": { backgroundPosition: "200% 0" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -172,10 +165,6 @@ export default {
         "fade-up":        "fade-up 0.5s ease-out forwards",
         "fade-in":        "fade-in 0.3s ease-out forwards",
         "scale-in":       "scale-in 0.2s ease-out",
-        float:            "float 9s ease-in-out infinite",
-        "float-slow":     "float-slow 13s ease-in-out infinite",
-        "glow-pulse":     "glow-pulse 2.4s ease-in-out infinite",
-        shimmer:          "shimmer 2.4s linear infinite",
       },
     },
   },

@@ -66,13 +66,19 @@ const Hero = () => {
 
   return (
     <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-gradient-hero text-white overflow-hidden">
-      {/* Decorative animated blobs */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-        <div className="blob bg-brand-orange/30 w-[420px] h-[420px] -top-20 -left-20 animate-float" />
-        <div className="blob bg-primary/40 w-[360px] h-[360px] top-10 right-[-80px] animate-float-slow" />
-        <div className="blob bg-white/10 w-[300px] h-[300px] bottom-[-60px] left-1/3 animate-float" style={{ animationDelay: '1.5s' }} />
-        <div className="absolute inset-0 bg-mesh-hero opacity-60" />
-      </div>
+      {/* Single accent: a low-intensity grid pattern — premium tech feel
+       * (Linear/Vercel/Stripe), no floating blobs or rainbow mesh. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "linear-gradient(hsl(0 0% 100%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100%) 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+          maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+        }}
+      />
 
       <div className="relative max-w-[900px] mx-auto px-4 sm:px-6 text-center">
         <motion.div

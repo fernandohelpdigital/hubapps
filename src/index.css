@@ -60,7 +60,7 @@
     --border: 213 17% 89%;             /* Frost Border #dfe3e8 */
     --input: 213 17% 89%;
     --ring: 217 84% 53%;
-    --radius: 1.125rem;                /* 18px — cards */
+    --radius: 0.75rem;                 /* 12px — cards (premium tech) */
 
     /* Sidebar */
     --sidebar-background: 0 0% 100%;
@@ -305,39 +305,12 @@
 }
 
 @layer utilities {
-  /* Decorative blobs / mesh gradient background for hero & feature sections */
-  .bg-mesh-hero {
-    background-image:
-      radial-gradient(circle at 18% 20%, hsl(var(--brand-orange) / 0.35) 0%, transparent 42%),
-      radial-gradient(circle at 82% 30%, hsl(217 84% 60% / 0.32) 0%, transparent 45%),
-      radial-gradient(circle at 50% 90%, hsl(210 70% 70% / 0.28) 0%, transparent 50%);
-  }
-
-  .blob {
-    @apply absolute rounded-full pointer-events-none blur-3xl;
-  }
-
-  /* Hover-scale icon helper used inside groups */
+  /* Hover-scale icon helper used inside groups — restrained, no rotation */
   .group-icon {
-    @apply transition-transform duration-300 ease-out;
+    @apply transition-transform duration-200 ease-out;
   }
   .group:hover .group-icon {
-    transform: scale(1.08) rotate(-2deg);
-  }
-
-  /* Shimmer for skeleton/loading or stat highlights */
-  .text-shimmer {
-    background: linear-gradient(
-      90deg,
-      hsl(var(--foreground)) 0%,
-      hsl(var(--brand-orange)) 45%,
-      hsl(var(--foreground)) 90%
-    );
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shimmer 3.5s linear infinite;
+    transform: scale(1.04);
   }
 }
 

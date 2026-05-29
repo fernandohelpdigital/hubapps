@@ -127,11 +127,17 @@ const BuscaLeadsPage = () => {
       <main>
         {/* Hero */}
         <section className="relative pt-32 pb-12 sm:pt-36 sm:pb-16 bg-gradient-hero text-white overflow-hidden">
-          <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-            <div className="blob bg-brand-orange/30 w-[360px] h-[360px] -top-20 -left-20 animate-float" />
-            <div className="blob bg-primary/40 w-[320px] h-[320px] top-10 right-[-60px] animate-float-slow" />
-            <div className="absolute inset-0 bg-mesh-hero opacity-60" />
-          </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none opacity-[0.07]"
+            style={{
+              backgroundImage:
+                "linear-gradient(hsl(0 0% 100%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100%) 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+              maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+              WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
+            }}
+          />
 
           <div className="relative max-w-[900px] mx-auto px-4 sm:px-6">
             <Link to="/" className="inline-flex items-center gap-1.5 text-white/80 hover:text-white text-body-xs font-semibold mb-4 transition-colors">

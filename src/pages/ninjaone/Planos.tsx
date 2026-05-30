@@ -8,6 +8,7 @@ import NinjaOneFooter from '@/components/ninjaone/NinjaOneFooter';
 import NinjaOneLeadModal from '@/components/ninjaone/NinjaOneLeadModal';
 import BackToHub from '@/components/BackToHub';
 import { motion } from 'framer-motion';
+import RouteSEO from '@/components/seo/RouteSEO';
 
 interface Plan {
   id: string;

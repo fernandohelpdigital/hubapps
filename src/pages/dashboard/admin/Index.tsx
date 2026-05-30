@@ -134,7 +134,7 @@ export default function AdminDashboard() {
         return (
           <div className="flex items-center gap-3">
             <Avatar className="h-8 w-8">
-              <AvatarFallback className="bg-primary/10 text-primary text-xs">
+              <AvatarFallback className="bg-secondary text-foreground text-xs font-semibold">
                 {nome.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -239,18 +239,18 @@ export default function AdminDashboard() {
         {/* Tables Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Recent Leads */}
-          <div className="bg-card rounded-xl border border-border p-6">
+          <div className="bg-card rounded-md border border-border shadow-soft p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-foreground">Leads Recentes</h2>
+              <h2 className="text-lg font-bold text-foreground">Leads Recentes</h2>
               <Link to="/dashboard/admin/leads">
-                <Button variant="ghost" size="sm" className="gap-1">
+                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-brand-orange">
                   Ver todos <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
             </div>
             {loading ? (
               <div className="flex items-center justify-center h-32">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
               </div>
             ) : (
               <DataTable
@@ -263,18 +263,18 @@ export default function AdminDashboard() {
           </div>
 
           {/* Recent Franqueados */}
-          <div className="bg-card rounded-xl border border-border p-6">
+          <div className="bg-card rounded-md border border-border shadow-soft p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-semibold text-foreground">Franqueados</h2>
+              <h2 className="text-lg font-bold text-foreground">Franqueados</h2>
               <Link to="/dashboard/admin/franqueados">
-                <Button variant="ghost" size="sm" className="gap-1">
+                <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground hover:text-brand-orange">
                   Ver todos <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
             </div>
             {loading ? (
               <div className="flex items-center justify-center h-32">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
               </div>
             ) : (
               <DataTable

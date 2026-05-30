@@ -173,7 +173,7 @@ export default function AdminLeads() {
         return (
           <div className="flex items-center gap-3">
             <Avatar className="h-9 w-9">
-              <AvatarFallback className="bg-primary/10 text-primary">
+              <AvatarFallback className="bg-secondary text-foreground font-semibold">
                 {nome.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -340,10 +340,10 @@ export default function AdminLeads() {
         </div>
 
         {/* Table */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           {loading ? (
             <div className="flex items-center justify-center h-32">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
             </div>
           ) : (
             <DataTable

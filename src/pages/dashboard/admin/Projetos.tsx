@@ -276,11 +276,11 @@ export default function AdminProjetos() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Projects Table */}
-          <div className="bg-card rounded-xl border border-border p-6">
-            <h2 className="text-lg font-semibold text-foreground mb-4">Lista de Projetos</h2>
+          <div className="bg-card rounded-md border border-border shadow-soft p-6">
+            <h2 className="text-lg font-bold text-foreground mb-4">Lista de Projetos</h2>
             {loading ? (
               <div className="flex items-center justify-center h-32">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
               </div>
             ) : (
               <DataTable
@@ -293,19 +293,19 @@ export default function AdminProjetos() {
           </div>
 
           {/* Project Leads */}
-          <div className="bg-card rounded-xl border border-border p-6">
-            <h2 className="text-lg font-semibold text-foreground mb-4">
+          <div className="bg-card rounded-md border border-border shadow-soft p-6">
+            <h2 className="text-lg font-bold text-foreground mb-4">
               {selectedProject ? `Leads - ${selectedProject.name}` : 'Selecione um projeto'}
             </h2>
             
             {!selectedProject ? (
-              <div className="flex flex-col items-center justify-center h-32 text-muted-foreground">
-                <Users className="w-8 h-8 mb-2 opacity-50" />
+              <div className="flex flex-col items-center justify-center h-32 text-muted-foreground text-sm">
+                <Users className="w-7 h-7 mb-2 opacity-40" />
                 <p>Clique no ícone de usuários para ver os leads interessados</p>
               </div>
             ) : loadingLeads ? (
               <div className="flex items-center justify-center h-32">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
               </div>
             ) : projectLeads.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-32 text-muted-foreground">
@@ -317,11 +317,11 @@ export default function AdminProjetos() {
                 {projectLeads.map((lead) => {
                   const status = leadStatusLabels[lead.status || 'new'] || leadStatusLabels.new;
                   return (
-                    <div key={lead.id} className="p-4 border border-border rounded-lg space-y-3">
+                    <div key={lead.id} className="p-4 border border-border rounded-md bg-card hover:border-foreground/20 transition-colors space-y-3">
                       <div className="flex items-start justify-between">
                         <div className="flex items-center gap-3">
                           <Avatar className="h-9 w-9">
-                            <AvatarFallback className="bg-primary/10 text-primary">
+                            <AvatarFallback className="bg-secondary text-foreground font-semibold">
                               {lead.lead_name.charAt(0).toUpperCase()}
                             </AvatarFallback>
                           </Avatar>

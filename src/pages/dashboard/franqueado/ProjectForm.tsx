@@ -162,7 +162,7 @@ export default function ProjectForm() {
     return (
       <DashboardLayout requiredRole="franqueado">
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
         </div>
       </DashboardLayout>
     );
@@ -205,10 +205,10 @@ export default function ProjectForm() {
         </div>
 
         {/* Card: Informações Básicas */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           <div className="flex items-center gap-2 mb-6">
-            <ImageIcon className="w-5 h-5 text-primary" />
-            <h2 className="text-lg font-semibold text-foreground">Informações Básicas</h2>
+            <ImageIcon className="w-5 h-5 text-muted-foreground" />
+            <h2 className="text-lg font-bold text-foreground">Informações Básicas</h2>
           </div>
 
           <div className="space-y-4">
@@ -298,8 +298,8 @@ export default function ProjectForm() {
         </div>
 
         {/* Card: Descrições Detalhadas */}
-        <div className="bg-card rounded-xl border border-border p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-6">Descrições Detalhadas</h2>
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
+          <h2 className="text-lg font-bold text-foreground mb-6">Descrições Detalhadas</h2>
 
           <div className="space-y-4">
             <div className="space-y-2">
@@ -353,10 +353,10 @@ export default function ProjectForm() {
         </div>
 
         {/* Card: Links e Contato */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           <div className="flex items-center gap-2 mb-6">
-            <LinkIcon className="w-5 h-5 text-primary" />
-            <h2 className="text-lg font-semibold text-foreground">Links e Contato</h2>
+            <LinkIcon className="w-5 h-5 text-muted-foreground" />
+            <h2 className="text-lg font-bold text-foreground">Links e Contato</h2>
           </div>
 
           <div className="space-y-4">
@@ -411,10 +411,10 @@ export default function ProjectForm() {
         </div>
 
         {/* Card: Configurações */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           <div className="flex items-center gap-2 mb-6">
-            <Settings className="w-5 h-5 text-primary" />
-            <h2 className="text-lg font-semibold text-foreground">Configurações de Visibilidade</h2>
+            <Settings className="w-5 h-5 text-muted-foreground" />
+            <h2 className="text-lg font-bold text-foreground">Configurações de Visibilidade</h2>
           </div>
 
           <div className="space-y-4">

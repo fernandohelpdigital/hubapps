@@ -232,10 +232,11 @@ serve(async (req) => {
     if (insertError) {
       console.error('Insert error:', insertError);
       return new Response(
-        JSON.stringify({ error: insertError.message }),
+        JSON.stringify({ error: "Não foi possível registrar o interesse. Tente novamente." }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
 
     // Send email notification
     await sendNotificationEmail({ nome, email: emailLower, telefone, empresa, app_name, isUpdate: false });

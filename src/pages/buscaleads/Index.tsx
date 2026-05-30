@@ -7,6 +7,7 @@ import { z } from 'zod';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { toast } from '@/hooks/use-toast';
+import RouteSEO from '@/components/seo/RouteSEO';
 
 type PackageId = 'segmento' | 'cidade' | 'porte';
 

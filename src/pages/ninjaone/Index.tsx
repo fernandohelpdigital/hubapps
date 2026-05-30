@@ -69,7 +69,7 @@ const NinjaOneIndex = () => {
 
 
       {/* Hero Section — light theme, consistent with HelpDigital hub */}
-      <section className="relative overflow-hidden bg-background border-b border-border pt-28 pb-20">
+      <section className="relative overflow-hidden bg-background border-b border-border pt-24 pb-12 sm:pt-28 sm:pb-20">
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none opacity-[0.05]"

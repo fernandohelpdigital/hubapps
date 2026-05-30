@@ -291,10 +291,10 @@ const NinjaOneIndex = () => {
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
           Conheça nossos planos e descubra como a NinjaOne pode transformar a gestão de endpoints da sua empresa.
         </p>
-        <Button 
+        <Button
           asChild
           size="lg"
-          className="bg-primary hover:bg-primary-dark text-white font-semibold px-10"
+          className="bg-cta hover:bg-cta-hover text-cta-foreground font-semibold px-10"
         >
           <Link to="/ninjaone/planos">
             Ver Planos e Preços

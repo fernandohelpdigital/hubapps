@@ -69,7 +69,7 @@ const NinjaOneIndex = () => {
 
 
       {/* Hero Section — light theme, consistent with HelpDigital hub */}
-      <section className="relative overflow-hidden bg-background border-b border-border pt-28 pb-20">
+      <section className="relative overflow-hidden bg-background border-b border-border pt-24 pb-12 sm:pt-28 sm:pb-20">
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none opacity-[0.05]"
@@ -90,18 +90,18 @@ const NinjaOneIndex = () => {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-foreground">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.15] text-foreground">
                 Simplifique a Gestão de TI com{' '}
                 <span className="text-brand-orange">NinjaOne</span>
               </h1>
-              <p className="text-lg md:text-xl text-muted-foreground max-w-xl">
+              <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl">
                 Plataforma Unificada de Operações de TI para Monitoramento, Segurança e Controle de Endpoints
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                 <Button
                   asChild
                   size="lg"
-                  className="bg-cta hover:bg-cta-hover text-cta-foreground font-semibold px-8"
+                  className="w-full sm:w-auto bg-cta hover:bg-cta-hover text-cta-foreground font-semibold px-8"
                 >
                   <Link to="/ninjaone/planos">
                     Conheça Nossos Planos
@@ -112,7 +112,7 @@ const NinjaOneIndex = () => {
                   asChild
                   variant="outline"
                   size="lg"
-                  className="border-border bg-transparent text-foreground hover:bg-secondary hover:text-foreground"
+                  className="w-full sm:w-auto border-border bg-transparent text-foreground hover:bg-secondary hover:text-foreground"
                 >
                   <a
                     href="https://wa.me/5562985139000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demo%20do%20NinjaOne."

@@ -222,11 +222,11 @@ export default function FranqueadoDashboard() {
         </div>
 
         {/* Projects Table */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-foreground">Meus Projetos</h2>
+            <h2 className="text-lg font-bold text-foreground">Meus Projetos</h2>
             <Link to="/dashboard/franqueado/projetos">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-brand-orange">
                 Ver todos
               </Button>
             </Link>
@@ -234,7 +234,7 @@ export default function FranqueadoDashboard() {
           
           {loading ? (
             <div className="flex items-center justify-center h-32">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
             </div>
           ) : (
             <DataTable
@@ -246,39 +246,39 @@ export default function FranqueadoDashboard() {
         </div>
 
         {/* Recent Leads */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-foreground">Leads Recentes</h2>
+            <h2 className="text-lg font-bold text-foreground">Leads Recentes</h2>
             <Link to="/dashboard/franqueado/leads">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-brand-orange">
                 Ver todos
               </Button>
             </Link>
           </div>
-          
+
           {loading ? (
             <div className="flex items-center justify-center h-32">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
             </div>
           ) : leads.length > 0 ? (
-            <div className="space-y-3">
+            <div className="divide-y divide-border">
               {leads.slice(0, 5).map((lead) => (
-                <div 
+                <div
                   key={lead.id}
-                  className="flex items-center justify-between p-3 rounded-lg bg-muted/50"
+                  className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
                 >
                   <div>
-                    <p className="font-medium text-foreground">{lead.app_name}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="font-medium text-foreground text-sm">{lead.app_name}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">
                       {new Date(lead.created_at).toLocaleDateString('pt-BR')}
                     </p>
                   </div>
-                  <Badge variant="outline">{lead.interest_type}</Badge>
+                  <Badge variant="outline" className="font-normal">{lead.interest_type}</Badge>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-center text-muted-foreground py-8">
+            <p className="text-center text-muted-foreground text-sm py-8">
               Nenhum lead registrado ainda.
             </p>
           )}

@@ -32,11 +32,11 @@ const statusLabels: Record<string, string> = {
 };
 
 const statusColors: Record<string, string> = {
-  new: 'bg-primary text-primary-foreground',
-  contacted: 'bg-blue-500 text-white',
-  qualified: 'bg-success text-success-foreground',
-  converted: 'bg-green-700 text-white',
-  lost: 'bg-muted text-muted-foreground'
+  new: 'bg-brand-orange/15 text-brand-orange border border-brand-orange/30',
+  contacted: 'bg-secondary text-foreground border border-border',
+  qualified: 'bg-warning/15 text-warning border border-warning/30',
+  converted: 'bg-success/15 text-success border border-success/30',
+  lost: 'bg-muted text-muted-foreground border border-border'
 };
 
 export default function ComercialDashboard() {
@@ -120,7 +120,7 @@ export default function ComercialDashboard() {
       render: (lead: Lead) => (
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10">
-            <AvatarFallback className="bg-primary/10 text-primary">
+            <AvatarFallback className="bg-secondary text-foreground font-semibold">
               {(lead.profile?.full_name || 'U').charAt(0).toUpperCase()}
             </AvatarFallback>
           </Avatar>
@@ -170,7 +170,7 @@ export default function ComercialDashboard() {
               variant="ghost"
               size="icon"
               onClick={() => window.open(`https://wa.me/${lead.profile?.phone}`, '_blank')}
-              className="text-success hover:text-success"
+              className="hover:text-brand-orange"
             >
               <MessageCircle className="w-4 h-4" />
             </Button>
@@ -189,7 +189,7 @@ export default function ComercialDashboard() {
               variant="ghost"
               size="sm"
               onClick={() => updateLeadStatus(lead.id, 'contacted')}
-              className="text-xs"
+              className="text-xs text-brand-orange hover:text-brand-orange hover:bg-brand-orange/10"
             >
               Marcar Contatado
             </Button>
@@ -236,12 +236,12 @@ export default function ComercialDashboard() {
         </div>
 
         {/* Leads Table */}
-        <div className="bg-card rounded-xl border border-border p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-4">Leads Recentes</h2>
-          
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
+          <h2 className="text-lg font-bold text-foreground mb-4">Leads Recentes</h2>
+
           {loading ? (
             <div className="flex items-center justify-center h-32">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
             </div>
           ) : (
             <DataTable

@@ -214,22 +214,16 @@
     @apply bg-muted text-muted-foreground;
   }
 
-  /* Primary action button — gradient laranja + glow no hover */
+  /* Primary action button — solid laranja, hover escurece */
   .btn-primary-gradient {
-    background-image: linear-gradient(135deg, hsl(var(--cta)) 0%, hsl(var(--cta-hover)) 100%);
+    background-color: hsl(var(--cta));
     color: hsl(var(--cta-foreground));
     @apply font-semibold rounded-md inline-flex items-center;
     padding: 7px 17px;
-    transition: var(--transition-base);
-    box-shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.08);
+    transition: background-color 150ms ease;
   }
   .btn-primary-gradient:hover {
-    background-image: linear-gradient(135deg, hsl(var(--cta-hover)) 0%, hsl(var(--cta)) 100%);
-    box-shadow: 0 8px 24px -6px hsl(var(--cta) / 0.45), 0 0 0 1px hsl(var(--cta) / 0.15);
-    transform: translateY(-1px);
-  }
-  .btn-primary-gradient:active {
-    transform: translateY(0);
+    background-color: hsl(var(--cta-hover));
   }
 
   /* Section container — generous breathing room, 900px max */

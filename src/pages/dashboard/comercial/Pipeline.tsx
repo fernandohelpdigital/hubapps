@@ -22,12 +22,12 @@ interface PipelineLead {
 }
 
 const stages = [
-  { id: 'new_lead', label: 'Novos', color: 'bg-muted' },
-  { id: 'contacted', label: 'Contatados', color: 'bg-blue-500' },
+  { id: 'new_lead', label: 'Novos', color: 'bg-muted-foreground/40' },
+  { id: 'contacted', label: 'Contatados', color: 'bg-foreground/50' },
   { id: 'qualified', label: 'Qualificados', color: 'bg-warning' },
-  { id: 'demo_scheduled', label: 'Demo Agendada', color: 'bg-purple-500' },
+  { id: 'demo_scheduled', label: 'Demo Agendada', color: 'bg-foreground/70' },
   { id: 'proposal_sent', label: 'Proposta Enviada', color: 'bg-primary' },
-  { id: 'negotiation', label: 'Negociação', color: 'bg-orange-500' },
+  { id: 'negotiation', label: 'Negociação', color: 'bg-brand-orange', hot: true },
   { id: 'won', label: 'Ganhos', color: 'bg-success' },
   { id: 'lost', label: 'Perdidos', color: 'bg-destructive' }
 ];
@@ -108,7 +108,7 @@ export default function Pipeline() {
     return (
       <DashboardLayout requiredRole="profissional_ti">
         <div className="flex items-center justify-center h-64">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
         </div>
       </DashboardLayout>
     );
@@ -129,32 +129,36 @@ export default function Pipeline() {
         <div className="overflow-x-auto pb-4">
           <div className="flex gap-4 min-w-max">
             {stages.map(stage => (
-              <div 
+              <div
                 key={stage.id}
-                className="w-72 bg-muted/50 rounded-xl p-4 flex-shrink-0"
+                className={`w-72 rounded-md p-4 flex-shrink-0 border ${
+                  stage.hot
+                    ? 'bg-brand-orange/5 border-brand-orange/20'
+                    : 'bg-secondary/60 border-border'
+                }`}
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <div className={`w-3 h-3 rounded-full ${stage.color}`} />
-                    <h3 className="font-semibold text-foreground">{stage.label}</h3>
+                    <div className={`w-2 h-2 rounded-full ${stage.color}`} />
+                    <h3 className="font-semibold text-foreground text-sm">{stage.label}</h3>
                   </div>
-                  <Badge variant="secondary">
+                  <Badge variant="outline" className="text-xs">
                     {pipelineData[stage.id]?.length || 0}
                   </Badge>
                 </div>
 
-                <div className="space-y-3 min-h-[200px]">
+                <div className="space-y-2 min-h-[200px]">
                   {(pipelineData[stage.id] || []).map(lead => (
                     <div
                       key={lead.id}
-                      className="bg-card rounded-lg border border-border p-3 cursor-move hover:shadow-md transition-shadow"
+                      className="bg-card rounded-md border border-border p-3 cursor-move hover:border-foreground/20 hover:shadow-soft transition-all"
                     >
                       <div className="flex items-start gap-2">
-                        <GripVertical className="w-4 h-4 text-muted-foreground flex-shrink-0 mt-1" />
+                        <GripVertical className="w-4 h-4 text-muted-foreground/60 flex-shrink-0 mt-1" />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <Avatar className="h-8 w-8 flex-shrink-0">
-                              <AvatarFallback className="bg-primary/10 text-primary text-xs">
+                            <Avatar className="h-7 w-7 flex-shrink-0">
+                              <AvatarFallback className="bg-secondary text-foreground text-xs font-semibold">
                                 {(lead.profile?.full_name || 'U').charAt(0).toUpperCase()}
                               </AvatarFallback>
                             </Avatar>
@@ -171,7 +175,7 @@ export default function Pipeline() {
                           </div>
 
                           {lead.deal_value && (
-                            <p className="text-sm font-semibold text-success mt-2">
+                            <p className="text-sm font-semibold text-foreground mt-2 font-mono">
                               R$ {lead.deal_value.toLocaleString('pt-BR')}
                             </p>
                           )}
@@ -181,7 +185,7 @@ export default function Pipeline() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7"
+                                className="h-7 w-7 hover:text-brand-orange"
                                 onClick={() => window.open(`https://wa.me/${lead.profile?.phone}`, '_blank')}
                               >
                                 <Phone className="w-3 h-3" />
@@ -191,7 +195,7 @@ export default function Pipeline() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                className="h-7 w-7"
+                                className="h-7 w-7 hover:text-brand-orange"
                                 onClick={() => window.open(`mailto:${lead.profile?.email}`, '_blank')}
                               >
                                 <Mail className="w-3 h-3" />
@@ -204,8 +208,8 @@ export default function Pipeline() {
                   ))}
 
                   {(pipelineData[stage.id] || []).length === 0 && (
-                    <div className="text-center text-muted-foreground text-sm py-8">
-                      Nenhum lead neste estágio
+                    <div className="text-center text-muted-foreground/60 text-xs py-8">
+                      Vazio
                     </div>
                   )}
                 </div>

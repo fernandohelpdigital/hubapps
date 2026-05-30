@@ -203,10 +203,10 @@ export default function ProjectsList() {
         </div>
 
         {/* Projects Table */}
-        <div className="bg-card rounded-xl border border-border p-6">
+        <div className="bg-card rounded-md border border-border shadow-soft p-6">
           {loading ? (
             <div className="flex items-center justify-center h-32">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-orange"></div>
             </div>
           ) : (
             <DataTable

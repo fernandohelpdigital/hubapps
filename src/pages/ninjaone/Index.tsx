@@ -19,6 +19,7 @@ import NinjaOneHeader from '@/components/ninjaone/NinjaOneHeader';
 import NinjaOneFooter from '@/components/ninjaone/NinjaOneFooter';
 import BackToHub from '@/components/BackToHub';
 import { motion } from 'framer-motion';
+import RouteSEO from '@/components/seo/RouteSEO';
 
 const stats = [
   { value: '35.000+', label: 'Clientes Globalmente', icon: Users },

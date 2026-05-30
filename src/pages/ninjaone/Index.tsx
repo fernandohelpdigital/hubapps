@@ -59,21 +59,21 @@ const NinjaOneIndex = () => {
     <div className="min-h-screen bg-background">
       <NinjaOneHeader />
 
-      {/* Hero Section — navy background to match HelpDigital subpages */}
-      <section className="relative overflow-hidden bg-gradient-hero text-white pt-28 pb-20">
+      {/* Hero Section — light theme, consistent with HelpDigital hub */}
+      <section className="relative overflow-hidden bg-background border-b border-border pt-28 pb-20">
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none opacity-[0.07]"
+          className="absolute inset-0 pointer-events-none opacity-[0.05]"
           style={{
             backgroundImage:
-              "linear-gradient(hsl(0 0% 100%) 1px, transparent 1px), linear-gradient(90deg, hsl(0 0% 100%) 1px, transparent 1px)",
+              "linear-gradient(hsl(var(--navy)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--navy)) 1px, transparent 1px)",
             backgroundSize: "48px 48px",
             maskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
             WebkitMaskImage: "radial-gradient(ellipse at center, black 30%, transparent 75%)",
           }}
         />
         <div className="section-container relative">
-          <BackToHub tone="dark" className="mb-6" />
+          <BackToHub className="mb-6" />
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -81,62 +81,62 @@ const NinjaOneIndex = () => {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-navy">
                 Simplifique a Gestão de TI com{' '}
                 <span className="text-brand-orange">NinjaOne</span>
               </h1>
-              <p className="text-lg md:text-xl text-gray-300 max-w-xl">
+              <p className="text-lg md:text-xl text-graphite max-w-xl">
                 Plataforma Unificada de Operações de TI para Monitoramento, Segurança e Controle de Endpoints
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
+                <Button
                   asChild
                   size="lg"
-                  className="bg-primary hover:bg-primary-dark text-white font-semibold px-8"
+                  className="bg-cta hover:bg-cta-hover text-cta-foreground font-semibold px-8"
                 >
                   <Link to="/ninjaone/planos">
                     Conheça Nossos Planos
                     <ChevronRight className="ml-2 h-5 w-5" />
                   </Link>
                 </Button>
-                <Button 
+                <Button
                   variant="outline"
                   size="lg"
-                  className="border-white/30 text-white hover:bg-white/10"
+                  className="border-border text-navy hover:bg-secondary"
                 >
                   Agendar Demo
                 </Button>
               </div>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="bg-gradient-to-br from-primary/20 to-transparent rounded-2xl p-1">
-                <div className="bg-navy/60 backdrop-blur-sm rounded-md p-6 border border-white/15">
+              <div className="bg-gradient-to-br from-brand-orange/15 to-transparent rounded-2xl p-1">
+                <div className="bg-card backdrop-blur-sm rounded-md p-6 border border-border shadow-lift">
                   <div className="flex items-center gap-2 mb-4">
                     <div className="w-3 h-3 rounded-full bg-red-500" />
                     <div className="w-3 h-3 rounded-full bg-yellow-500" />
                     <div className="w-3 h-3 rounded-full bg-green-500" />
                   </div>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5">
-                      <Monitor className="h-5 w-5 text-primary" />
-                      <span className="text-sm">120 Endpoints Monitorados</span>
-                      <span className="ml-auto text-xs text-green-400">● Online</span>
+                    <div className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border">
+                      <Monitor className="h-5 w-5 text-brand-orange" />
+                      <span className="text-sm text-navy">120 Endpoints Monitorados</span>
+                      <span className="ml-auto text-xs text-success font-medium">● Online</span>
                     </div>
-                    <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5">
+                    <div className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border">
                       <Shield className="h-5 w-5 text-success" />
-                      <span className="text-sm">15 Patches Pendentes</span>
-                      <span className="ml-auto text-xs text-yellow-400">● Atenção</span>
+                      <span className="text-sm text-navy">15 Patches Pendentes</span>
+                      <span className="ml-auto text-xs text-warning font-medium">● Atenção</span>
                     </div>
-                    <div className="flex items-center gap-3 p-3 rounded-lg bg-white/5">
+                    <div className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border">
                       <Zap className="h-5 w-5 text-warning" />
-                      <span className="text-sm">CPU Média: 45%</span>
-                      <span className="ml-auto text-xs text-green-400">● Normal</span>
+                      <span className="text-sm text-navy">CPU Média: 45%</span>
+                      <span className="ml-auto text-xs text-success font-medium">● Normal</span>
                     </div>
                   </div>
                 </div>

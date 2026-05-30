@@ -60,8 +60,8 @@ const NinjaOneHeader = () => {
                 to={link.href}
                 className={`text-sm font-semibold transition-colors ${
                   isActive(link.href)
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-navy'
+                    ? 'text-brand-orange'
+                    : 'text-navy hover:text-brand-orange'
                 }`}
               >
                 {link.label}
@@ -73,7 +73,7 @@ const NinjaOneHeader = () => {
           <div className="hidden md:block">
             <Button 
               asChild
-              className="bg-primary hover:bg-primary-dark text-white"
+              className="bg-cta hover:bg-cta-hover text-cta-foreground"
             >
               <Link to="/ninjaone/planos">Ver Planos</Link>
             </Button>
@@ -108,17 +108,17 @@ const NinjaOneHeader = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`block px-4 py-2 rounded-lg text-sm font-semibold transition-colors ${
                     isActive(link.href)
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-secondary hover:text-navy'
+                      ? 'bg-brand-orange/10 text-brand-orange'
+                      : 'text-navy hover:bg-secondary hover:text-brand-orange'
                   }`}
                 >
                   {link.label}
                 </Link>
               ))}
               <div className="pt-2">
-                <Button 
+                <Button
                   asChild
-                  className="w-full bg-primary hover:bg-primary-dark text-white"
+                  className="w-full bg-cta hover:bg-cta-hover text-cta-foreground"
                 >
                   <Link to="/ninjaone/planos" onClick={() => setIsMobileMenuOpen(false)}>
                     Ver Planos

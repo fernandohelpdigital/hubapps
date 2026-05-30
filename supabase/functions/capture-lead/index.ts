@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { Resend } from "npm:resend@2.0.0";
+import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -8,16 +9,66 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-interface LeadCaptureRequest {
-  nome: string;
-  email: string;
-  telefone: string;
-  empresa?: string;
-  app_id: number;
-  app_name: string;
-  existing_lead_id?: string;
-  metadata?: Record<string, unknown>;
-}
+// Strip HTML-ish chars to neutralise stored-XSS payloads while keeping
+// normal punctuation usable for names / company names.
+const sanitizeText = (s: string) => s.replace(/[<>]/g, "").trim();
+
+// Strict validation schema — runs server-side on every request.
+// Blocks oversized payloads, malformed phones/emails, and metadata bombs.
+const leadSchema = z.object({
+  nome: z
+    .string()
+    .trim()
+    .min(2, "Nome muito curto")
+    .max(100, "Nome muito longo")
+    .transform(sanitizeText),
+  email: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .email("E-mail inválido")
+    .max(255, "E-mail muito longo"),
+  telefone: z
+    .string()
+    .trim()
+    .min(8, "Telefone muito curto")
+    .max(20, "Telefone muito longo")
+    // Accepts +, digits, spaces, parentheses and hyphens (BR + international forms)
+    .regex(/^[+\d][\d\s()-]{6,19}$/, "Telefone inválido"),
+  empresa: z
+    .string()
+    .trim()
+    .max(255, "Empresa muito longa")
+    .transform(sanitizeText)
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
+  app_id: z.number().int().nonnegative(),
+  app_name: z
+    .string()
+    .trim()
+    .min(1, "App obrigatório")
+    .max(255, "Nome do app muito longo")
+    .transform(sanitizeText),
+  existing_lead_id: z.string().uuid().optional(),
+  metadata: z
+    .record(z.unknown())
+    .optional()
+    .refine(
+      (data) => !data || JSON.stringify(data).length < 10_000,
+      "Metadata muito grande",
+    ),
+});
+
+type LeadCaptureRequest = z.infer<typeof leadSchema>;
+
+
+// HTML-escape user-controlled strings before they reach the notification email body
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 async function sendNotificationEmail(data: {
   nome: string; email: string; telefone: string; empresa?: string | null;
@@ -28,19 +79,25 @@ async function sendNotificationEmail(data: {
     if (!resendKey) { console.warn("RESEND_API_KEY not configured, skipping email"); return; }
     const resend = new Resend(resendKey);
     const { nome, email, telefone, empresa, app_name, isUpdate, allApps } = data;
+    const n = escapeHtml(nome);
+    const e = escapeHtml(email);
+    const t = escapeHtml(telefone);
+    const c = empresa ? escapeHtml(empresa) : null;
+    const a = escapeHtml(app_name);
+    const apps = allApps ? escapeHtml(allApps.join(', ')) : null;
     const result = await resend.emails.send({
       from: "HubApps <onboarding@resend.dev>",
       to: ["fernando.aurelio@gmail.com"],
-      subject: `🔔 ${isUpdate ? 'Novo interesse' : 'Novo lead'}: ${nome} → ${app_name}`,
+      subject: `🔔 ${isUpdate ? 'Novo interesse' : 'Novo lead'}: ${n} → ${a}`,
       html: `
         <h2>${isUpdate ? '📌 Lead existente demonstrou novo interesse' : '🆕 Novo lead capturado!'}</h2>
         <table style="border-collapse:collapse;width:100%">
-          <tr><td style="padding:8px;font-weight:bold">Nome</td><td style="padding:8px">${nome}</td></tr>
-          <tr><td style="padding:8px;font-weight:bold">Email</td><td style="padding:8px">${email}</td></tr>
-          <tr><td style="padding:8px;font-weight:bold">WhatsApp</td><td style="padding:8px">${telefone}</td></tr>
-          ${empresa ? `<tr><td style="padding:8px;font-weight:bold">Empresa</td><td style="padding:8px">${empresa}</td></tr>` : ''}
-          <tr><td style="padding:8px;font-weight:bold">App</td><td style="padding:8px">${app_name}</td></tr>
-          ${allApps ? `<tr><td style="padding:8px;font-weight:bold">Todos interesses</td><td style="padding:8px">${allApps.join(', ')}</td></tr>` : ''}
+          <tr><td style="padding:8px;font-weight:bold">Nome</td><td style="padding:8px">${n}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold">Email</td><td style="padding:8px">${e}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold">WhatsApp</td><td style="padding:8px">${t}</td></tr>
+          ${c ? `<tr><td style="padding:8px;font-weight:bold">Empresa</td><td style="padding:8px">${c}</td></tr>` : ''}
+          <tr><td style="padding:8px;font-weight:bold">App</td><td style="padding:8px">${a}</td></tr>
+          ${apps ? `<tr><td style="padding:8px;font-weight:bold">Todos interesses</td><td style="padding:8px">${apps}</td></tr>` : ''}
         </table>
         <p style="color:#888;margin-top:16px">Enviado automaticamente pelo HubApps</p>
       `,
@@ -61,27 +118,30 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const body: LeadCaptureRequest = await req.json();
-    const { nome, email, telefone, empresa, app_id, app_name, existing_lead_id, metadata } = body;
-
-    // Validate required fields (app_id can be 0, so check for undefined/null)
-    if (!nome || !email || !telefone || app_id === undefined || app_id === null || !app_name) {
+    const rawBody = await req.json().catch(() => null);
+    if (!rawBody || typeof rawBody !== "object") {
       return new Response(
-        JSON.stringify({ error: "Missing required fields" }),
+        JSON.stringify({ error: "Corpo da requisição inválido" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // Validate email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    const parsed = leadSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      // Log full details server-side, but return a safe summary to the client
+      console.warn("Lead validation failed:", parsed.error.flatten());
       return new Response(
-        JSON.stringify({ error: "Invalid email format" }),
+        JSON.stringify({
+          error: "Dados inválidos",
+          details: parsed.error.flatten().fieldErrors,
+        }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    const emailLower = email.toLowerCase().trim();
+    const { nome, email, telefone, empresa, app_id, app_name, existing_lead_id, metadata }: LeadCaptureRequest = parsed.data;
+    const emailLower = email; // already lowercased by schema
+
 
     // Try to find existing lead by ID first, then by email
     let existingLead = null;
@@ -172,10 +232,11 @@ serve(async (req) => {
     if (insertError) {
       console.error('Insert error:', insertError);
       return new Response(
-        JSON.stringify({ error: insertError.message }),
+        JSON.stringify({ error: "Não foi possível registrar o interesse. Tente novamente." }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
 
     // Send email notification
     await sendNotificationEmail({ nome, email: emailLower, telefone, empresa, app_name, isUpdate: false });
@@ -191,10 +252,10 @@ serve(async (req) => {
     );
 
   } catch (error: unknown) {
+    // Keep verbose error in server logs; return a generic message to clients to avoid info leakage.
     console.error('Error:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
-      JSON.stringify({ error: errorMessage }),
+      JSON.stringify({ error: "Erro interno ao processar o lead." }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }

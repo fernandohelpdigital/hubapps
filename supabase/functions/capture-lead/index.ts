@@ -252,10 +252,10 @@ serve(async (req) => {
     );
 
   } catch (error: unknown) {
+    // Keep verbose error in server logs; return a generic message to clients to avoid info leakage.
     console.error('Error:', error);
-    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     return new Response(
-      JSON.stringify({ error: errorMessage }),
+      JSON.stringify({ error: "Erro interno ao processar o lead." }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   }

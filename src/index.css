@@ -150,6 +150,8 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Anchor offset for fixed headers (≈64px) so scroll-to-id não fica escondido */
+    scroll-padding-top: 80px;
   }
 
   body {
@@ -158,10 +160,26 @@
     overscroll-behavior-y: none;
   }
 
+  /* Garante que anchors (#solucoes, #recursos) considerem o header fixo no mobile */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: inherit;
     @apply font-bold tracking-tight;
     color: hsl(var(--foreground));
+  }
+
+  /* Mobile tap targets — botões e links em barras de nav devem ter ≥44px de área */
+  @media (max-width: 767px) {
+    button, a[role="button"], [type="button"], [type="submit"] {
+      min-height: 44px;
+    }
+    /* Inputs maiores no mobile evitam zoom-on-focus do iOS (font-size <16px dispara zoom) */
+    input, textarea, select {
+      font-size: 16px;
+    }
   }
 
   /* Accessibility — visible keyboard focus across the app.

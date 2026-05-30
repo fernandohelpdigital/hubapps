@@ -62,6 +62,14 @@ const leadSchema = z.object({
 type LeadCaptureRequest = z.infer<typeof leadSchema>;
 
 
+// HTML-escape user-controlled strings before they reach the notification email body
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 async function sendNotificationEmail(data: {
   nome: string; email: string; telefone: string; empresa?: string | null;
   app_name: string; isUpdate: boolean; allApps?: string[];
@@ -71,19 +79,25 @@ async function sendNotificationEmail(data: {
     if (!resendKey) { console.warn("RESEND_API_KEY not configured, skipping email"); return; }
     const resend = new Resend(resendKey);
     const { nome, email, telefone, empresa, app_name, isUpdate, allApps } = data;
+    const n = escapeHtml(nome);
+    const e = escapeHtml(email);
+    const t = escapeHtml(telefone);
+    const c = empresa ? escapeHtml(empresa) : null;
+    const a = escapeHtml(app_name);
+    const apps = allApps ? escapeHtml(allApps.join(', ')) : null;
     const result = await resend.emails.send({
       from: "HubApps <onboarding@resend.dev>",
       to: ["fernando.aurelio@gmail.com"],
-      subject: `🔔 ${isUpdate ? 'Novo interesse' : 'Novo lead'}: ${nome} → ${app_name}`,
+      subject: `🔔 ${isUpdate ? 'Novo interesse' : 'Novo lead'}: ${n} → ${a}`,
       html: `
         <h2>${isUpdate ? '📌 Lead existente demonstrou novo interesse' : '🆕 Novo lead capturado!'}</h2>
         <table style="border-collapse:collapse;width:100%">
-          <tr><td style="padding:8px;font-weight:bold">Nome</td><td style="padding:8px">${nome}</td></tr>
-          <tr><td style="padding:8px;font-weight:bold">Email</td><td style="padding:8px">${email}</td></tr>
-          <tr><td style="padding:8px;font-weight:bold">WhatsApp</td><td style="padding:8px">${telefone}</td></tr>
-          ${empresa ? `<tr><td style="padding:8px;font-weight:bold">Empresa</td><td style="padding:8px">${empresa}</td></tr>` : ''}
-          <tr><td style="padding:8px;font-weight:bold">App</td><td style="padding:8px">${app_name}</td></tr>
-          ${allApps ? `<tr><td style="padding:8px;font-weight:bold">Todos interesses</td><td style="padding:8px">${allApps.join(', ')}</td></tr>` : ''}
+          <tr><td style="padding:8px;font-weight:bold">Nome</td><td style="padding:8px">${n}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold">Email</td><td style="padding:8px">${e}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold">WhatsApp</td><td style="padding:8px">${t}</td></tr>
+          ${c ? `<tr><td style="padding:8px;font-weight:bold">Empresa</td><td style="padding:8px">${c}</td></tr>` : ''}
+          <tr><td style="padding:8px;font-weight:bold">App</td><td style="padding:8px">${a}</td></tr>
+          ${apps ? `<tr><td style="padding:8px;font-weight:bold">Todos interesses</td><td style="padding:8px">${apps}</td></tr>` : ''}
         </table>
         <p style="color:#888;margin-top:16px">Enviado automaticamente pelo HubApps</p>
       `,

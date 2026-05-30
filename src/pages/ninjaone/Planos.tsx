@@ -135,7 +135,15 @@ const NinjaOnePlanos = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <RouteSEO
+        title="Planos NinjaOne | Monitoramento de Endpoints — HelpDigital"
+        description="Compare planos NinjaOne com suporte HelpDigital: do MEI à enterprise. Visitas técnicas presenciais inclusas, atendimento em português e preço transparente."
+        path="/ninjaone/planos"
+        ogImage="/og-ninjaone.png"
+        ogImageAlt="Planos NinjaOne com suporte HelpDigital"
+      />
       <NinjaOneHeader />
+      
       
       {/* Hero */}
       <section className="bg-gradient-hero text-white pt-28 pb-16">

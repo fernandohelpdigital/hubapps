@@ -8,6 +8,7 @@ import {
 import Header from '@/components/Header';
 import BackToHub from '@/components/BackToHub';
 import Footer from '@/components/Footer';
+import RouteSEO from '@/components/seo/RouteSEO';
 
 interface Pillar {
   id: string;

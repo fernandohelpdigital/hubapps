@@ -104,27 +104,30 @@ serve(async (req) => {
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const body: LeadCaptureRequest = await req.json();
-    const { nome, email, telefone, empresa, app_id, app_name, existing_lead_id, metadata } = body;
-
-    // Validate required fields (app_id can be 0, so check for undefined/null)
-    if (!nome || !email || !telefone || app_id === undefined || app_id === null || !app_name) {
+    const rawBody = await req.json().catch(() => null);
+    if (!rawBody || typeof rawBody !== "object") {
       return new Response(
-        JSON.stringify({ error: "Missing required fields" }),
+        JSON.stringify({ error: "Corpo da requisição inválido" }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    // Validate email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    const parsed = leadSchema.safeParse(rawBody);
+    if (!parsed.success) {
+      // Log full details server-side, but return a safe summary to the client
+      console.warn("Lead validation failed:", parsed.error.flatten());
       return new Response(
-        JSON.stringify({ error: "Invalid email format" }),
+        JSON.stringify({
+          error: "Dados inválidos",
+          details: parsed.error.flatten().fieldErrors,
+        }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    const emailLower = email.toLowerCase().trim();
+    const { nome, email, telefone, empresa, app_id, app_name, existing_lead_id, metadata }: LeadCaptureRequest = parsed.data;
+    const emailLower = email; // already lowercased by schema
+
 
     // Try to find existing lead by ID first, then by email
     let existingLead = null;

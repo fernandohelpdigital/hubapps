@@ -244,11 +244,23 @@
     background-color: hsl(var(--cta-hover));
   }
 
-  /* Section container — generous breathing room, 900px max */
+  /* Section container — mobile-first: ritmo compacto no celular, generoso no desktop */
   .section-container {
     @apply max-w-[900px] mx-auto px-4 sm:px-6;
-    padding-top: 48px;
-    padding-bottom: 48px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  @media (min-width: 640px) {
+    .section-container {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .section-container {
+      padding-top: 64px;
+      padding-bottom: 64px;
+    }
   }
 
   /* WhatsApp button — laranja com gradient sutil */

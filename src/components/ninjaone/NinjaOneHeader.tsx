@@ -60,8 +60,8 @@ const NinjaOneHeader = () => {
                 to={link.href}
                 className={`text-sm font-semibold transition-colors ${
                   isActive(link.href)
-                    ? 'text-primary'
-                    : 'text-muted-foreground hover:text-navy'
+                    ? 'text-brand-orange'
+                    : 'text-navy hover:text-brand-orange'
                 }`}
               >
                 {link.label}

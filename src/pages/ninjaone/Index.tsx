@@ -58,7 +58,15 @@ const features = [
 const NinjaOneIndex = () => {
   return (
     <div className="min-h-screen bg-background">
+      <RouteSEO
+        title="NinjaOne | Gestão de TI Unificada — HelpDigital"
+        description="Plataforma de monitoramento, segurança e controle de endpoints. NinjaOne com suporte HelpDigital: visitas técnicas presenciais e atendimento em português."
+        path="/ninjaone"
+        ogImage="/og-ninjaone.png"
+        ogImageAlt="NinjaOne — Monitoramento, Segurança e Controle de Endpoints"
+      />
       <NinjaOneHeader />
+
 
       {/* Hero Section — light theme, consistent with HelpDigital hub */}
       <section className="relative overflow-hidden bg-background border-b border-border pt-28 pb-20">

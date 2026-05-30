@@ -180,7 +180,7 @@ const SimpleLeadModal = ({
                     </div>
                     <button
                       onClick={handleClose}
-                      className="p-2 hover:bg-secondary rounded-lg transition-colors"
+                      className="p-3 -m-1 hover:bg-secondary rounded-md transition-colors"
                       aria-label="Fechar"
                     >
                       <X className="w-5 h-5 text-muted-foreground" />

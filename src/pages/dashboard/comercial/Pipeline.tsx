@@ -120,18 +120,19 @@ export default function Pipeline() {
         {/* Header */}
         <div>
           <h1 className="text-2xl font-bold text-foreground">Pipeline de Vendas</h1>
-          <p className="text-muted-foreground">
-            Arraste e solte os leads para mover entre os estágios.
+          <p className="text-muted-foreground text-sm sm:text-base">
+            <span className="hidden lg:inline">Arraste e solte os leads para mover entre os estágios.</span>
+            <span className="lg:hidden">Toque em um lead para alterar seu estágio.</span>
           </p>
         </div>
 
-        {/* Kanban Board */}
-        <div className="overflow-x-auto pb-4">
-          <div className="flex gap-4 min-w-max">
+        {/* Kanban Board — vertical stacked em mobile, horizontal kanban em lg+ */}
+        <div className="lg:overflow-x-auto lg:pb-4">
+          <div className="flex flex-col lg:flex-row gap-4 lg:min-w-max">
             {stages.map(stage => (
               <div
                 key={stage.id}
-                className={`w-72 rounded-md p-4 flex-shrink-0 border ${
+                className={`w-full lg:w-72 rounded-md p-4 lg:flex-shrink-0 border ${
                   stage.hot
                     ? 'bg-brand-orange/5 border-brand-orange/20'
                     : 'bg-secondary/60 border-border'
@@ -147,7 +148,7 @@ export default function Pipeline() {
                   </Badge>
                 </div>
 
-                <div className="space-y-2 min-h-[200px]">
+                <div className="space-y-2 lg:min-h-[200px]">
                   {(pipelineData[stage.id] || []).map(lead => (
                     <div
                       key={lead.id}

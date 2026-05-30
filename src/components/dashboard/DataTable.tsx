@@ -75,13 +75,13 @@ export function DataTable<T extends { id?: string | number }>({
         </div>
       )}
 
-      {/* Table */}
-      <div className="rounded-lg border border-border overflow-hidden">
-        <Table>
+      {/* Table — scroll horizontal no mobile, scroll hint visual */}
+      <div className="rounded-md border border-border overflow-x-auto -mx-2 sm:mx-0">
+        <Table className="min-w-[640px]">
           <TableHeader>
             <TableRow className="bg-muted/50">
               {columns.map((column) => (
-                <TableHead key={String(column.key)} className="font-semibold">
+                <TableHead key={String(column.key)} className="font-semibold whitespace-nowrap">
                   {column.label}
                 </TableHead>
               ))}
@@ -97,8 +97,8 @@ export function DataTable<T extends { id?: string | number }>({
                 >
                   {columns.map((column) => (
                     <TableCell key={String(column.key)}>
-                      {column.render 
-                        ? column.render(item) 
+                      {column.render
+                        ? column.render(item)
                         : String(item[column.key as keyof T] || '-')}
                     </TableCell>
                   ))}
@@ -114,11 +114,14 @@ export function DataTable<T extends { id?: string | number }>({
           </TableBody>
         </Table>
       </div>
+      <p className="sm:hidden text-[11px] text-muted-foreground -mt-2 px-1">
+        Deslize para o lado para ver mais colunas →
+      </p>
 
       {/* Pagination */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p className="text-xs sm:text-sm text-muted-foreground">
             Mostrando {startIndex + 1} a {Math.min(startIndex + pageSize, filteredData.length)} de {filteredData.length} resultados
           </p>
           <div className="flex items-center gap-2">

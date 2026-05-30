@@ -55,7 +55,7 @@ const StatCard = ({ number, label, delay, prefix = '' }: StatCardProps) => {
       <span className="text-3xl sm:text-4xl font-extrabold text-white block mb-1 leading-none tabular-nums tracking-tight">
         {prefix}{count}
       </span>
-      <span className="text-[12px] sm:text-body-xs font-semibold uppercase tracking-wider text-white/60 block leading-snug">
+      <span className="text-[13px] sm:text-body-xs font-semibold uppercase tracking-wider text-white/75 block leading-snug">
         {label}
       </span>
     </motion.div>

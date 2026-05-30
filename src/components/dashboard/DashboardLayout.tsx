@@ -223,7 +223,7 @@ export const DashboardLayout = ({ children, requiredRole }: DashboardLayoutProps
                   <p className="font-semibold text-foreground truncate text-sm leading-tight">
                     {profile.full_name}
                   </p>
-                  <p className="text-[12px] text-muted-foreground truncate leading-tight mt-0.5">
+                  <p className="text-[13px] text-muted-foreground truncate leading-tight mt-0.5">
                     {profile.email}
                   </p>
                 </div>
@@ -262,7 +262,7 @@ export const DashboardLayout = ({ children, requiredRole }: DashboardLayoutProps
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Fechar menu"
-                className="p-2 rounded-sm text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                className="p-3 -m-1 rounded-md text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>

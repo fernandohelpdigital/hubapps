@@ -145,7 +145,7 @@ const AppsGrid = () => {
               type="button"
               onClick={clearSearch}
               aria-label="Limpar busca"
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-sm
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 rounded-md
                          text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
             >
               <X className="w-4 h-4" />

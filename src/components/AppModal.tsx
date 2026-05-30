@@ -113,7 +113,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
               <button
                 ref={closeBtnRef}
                 onClick={onClose}
-                className="p-2 hover:bg-secondary rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="p-3 -m-1 hover:bg-secondary rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 aria-label="Fechar modal"
               >
                 <X className="w-5 h-5 text-muted-foreground" />
@@ -171,7 +171,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                           <span className="text-body-sm text-muted-foreground">Usuário</span>
                           <p className="text-sm font-medium text-card-foreground">{app.demoUser}</p>
                         </div>
-                        <button onClick={() => copyToClipboard(app.demoUser!, 'user')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">
+                        <button onClick={() => copyToClipboard(app.demoUser!, 'user')} className="p-2.5 hover:bg-secondary rounded-md transition-colors">
                           {copiedField === 'user' ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4 text-muted-foreground" />}
                         </button>
                       </div>
@@ -180,7 +180,7 @@ const AppModal = ({ app, isOpen, onClose, onAccessApp }: AppModalProps) => {
                           <span className="text-body-sm text-muted-foreground">Senha</span>
                           <p className="text-sm font-medium text-card-foreground">{app.demoPassword}</p>
                         </div>
-                        <button onClick={() => copyToClipboard(app.demoPassword!, 'pass')} className="p-1.5 hover:bg-secondary rounded-md transition-colors">
+                        <button onClick={() => copyToClipboard(app.demoPassword!, 'pass')} className="p-2.5 hover:bg-secondary rounded-md transition-colors">
                           {copiedField === 'pass' ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4 text-muted-foreground" />}
                         </button>
                       </div>

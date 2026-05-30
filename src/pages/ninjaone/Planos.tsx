@@ -219,11 +219,15 @@ const NinjaOnePlanos = () => {
 
       {/* Comparison Table */}
       <section className="section-container">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">
+        <h2 className="text-2xl md:text-3xl font-bold text-center mb-2">
           Comparativo de Recursos
         </h2>
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
+        <p className="md:hidden text-center text-xs text-muted-foreground mb-6">
+          Deslize para o lado para comparar →
+        </p>
+        <div className="hidden md:block mb-8" />
+        <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+          <table className="w-full min-w-[640px] border-collapse">
             <thead>
               <tr className="border-b">
                 <th className="text-left py-4 px-4 font-semibold">Recurso</th>

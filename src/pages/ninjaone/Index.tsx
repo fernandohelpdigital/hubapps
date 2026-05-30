@@ -90,11 +90,11 @@ const NinjaOneIndex = () => {
               transition={{ duration: 0.6 }}
               className="space-y-6"
             >
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-navy">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-foreground">
                 Simplifique a Gestão de TI com{' '}
                 <span className="text-brand-orange">NinjaOne</span>
               </h1>
-              <p className="text-lg md:text-xl text-graphite max-w-xl">
+              <p className="text-lg md:text-xl text-muted-foreground max-w-xl">
                 Plataforma Unificada de Operações de TI para Monitoramento, Segurança e Controle de Endpoints
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
@@ -109,11 +109,18 @@ const NinjaOneIndex = () => {
                   </Link>
                 </Button>
                 <Button
+                  asChild
                   variant="outline"
                   size="lg"
-                  className="border-border text-navy hover:bg-secondary"
+                  className="border-border bg-transparent text-foreground hover:bg-secondary hover:text-foreground"
                 >
-                  Agendar Demo
+                  <a
+                    href="https://wa.me/5562985139000?text=Ol%C3%A1!%20Quero%20agendar%20uma%20demo%20do%20NinjaOne."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Agendar Demo
+                  </a>
                 </Button>
               </div>
             </motion.div>
@@ -134,17 +141,17 @@ const NinjaOneIndex = () => {
                   <div className="space-y-3">
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border">
                       <Monitor className="h-5 w-5 text-brand-orange" />
-                      <span className="text-sm text-navy">120 Endpoints Monitorados</span>
+                      <span className="text-sm text-foreground">120 Endpoints Monitorados</span>
                       <span className="ml-auto text-xs text-success font-medium">● Online</span>
                     </div>
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border">
                       <Shield className="h-5 w-5 text-success" />
-                      <span className="text-sm text-navy">15 Patches Pendentes</span>
+                      <span className="text-sm text-foreground">15 Patches Pendentes</span>
                       <span className="ml-auto text-xs text-warning font-medium">● Atenção</span>
                     </div>
                     <div className="flex items-center gap-3 p-3 rounded-lg bg-background border border-border">
                       <Zap className="h-5 w-5 text-warning" />
-                      <span className="text-sm text-navy">CPU Média: 45%</span>
+                      <span className="text-sm text-foreground">CPU Média: 45%</span>
                       <span className="ml-auto text-xs text-success font-medium">● Normal</span>
                     </div>
                   </div>
@@ -284,10 +291,10 @@ const NinjaOneIndex = () => {
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-8">
           Conheça nossos planos e descubra como a NinjaOne pode transformar a gestão de endpoints da sua empresa.
         </p>
-        <Button 
+        <Button
           asChild
           size="lg"
-          className="bg-primary hover:bg-primary-dark text-white font-semibold px-10"
+          className="bg-cta hover:bg-cta-hover text-cta-foreground font-semibold px-10"
         >
           <Link to="/ninjaone/planos">
             Ver Planos e Preços

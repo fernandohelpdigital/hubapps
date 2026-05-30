@@ -86,7 +86,15 @@ const IASobDemanda = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <RouteSEO
+        title="IA Sob Demanda para PMEs | HelpDigital"
+        description="Aplicação prática de IA em Marketing, Atendimento, Vendas e Operações. Diagnóstico, implantação e acompanhamento por especialistas HelpDigital."
+        path="/ia-sob-demanda"
+        ogImage="/og-ia-sob-demanda.png"
+        ogImageAlt="IA Sob Demanda — Marketing, Atendimento, Vendas e Operações"
+      />
       <Header />
+
 
       <main className="pt-24 sm:pt-28">
         {/* Breadcrumb */}

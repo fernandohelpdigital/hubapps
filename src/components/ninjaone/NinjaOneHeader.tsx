@@ -73,7 +73,7 @@ const NinjaOneHeader = () => {
           <div className="hidden md:block">
             <Button 
               asChild
-              className="bg-primary hover:bg-primary-dark text-white"
+              className="bg-cta hover:bg-cta-hover text-cta-foreground"
             >
               <Link to="/ninjaone/planos">Ver Planos</Link>
             </Button>

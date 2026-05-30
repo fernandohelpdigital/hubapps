@@ -123,8 +123,16 @@ const BuscaLeadsPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <RouteSEO
+        title="BuscaLeads | Prospecção B2B Inteligente — HelpDigital"
+        description="Listas qualificadas de leads B2B por segmento, cidade ou porte. Encontre clientes ideais em segundos e acelere sua prospecção com a HelpDigital."
+        path="/buscaleads"
+        ogImage="/og-buscaleads.png"
+        ogImageAlt="BuscaLeads — Prospecção B2B Inteligente"
+      />
       <a href="#planos" className="skip-link">Pular para os pacotes</a>
       <Header />
+
 
       <main>
         {/* Hero */}

@@ -11,9 +11,9 @@ export const apps: App[] = [
     status: "disponivel",
     icone: "Building2",
     url: "/helperp",
+    // Credencial de demo NUNCA entra no bundle deste site público.
+    // Incidente 2026-06-12: senha real do ERP exposta — rotacionada.
     demoUrl: "https://erp.helpdigitalti.com.br",
-    demoUser: "financeiro@helpdigitalti.com.br",
-    demoPassword: "@Mudar123",
     paraQuemE: "Franqueados HelpDigital e profissionais de TI que querem aumentar seu faturamento revendendo um ERP completo para empresas de todos os portes.",
     oqueFaz: "Sistema completo de gestão empresarial com módulos de financeiro, fiscal, estoque, vendas, compras, controle de caixa, emissão de notas fiscais e relatórios gerenciais. Tudo o que o cliente precisa para gerenciar o negócio em um só lugar.",
     comoConseguirClientes: "Mostre ao empresário quanto tempo e dinheiro ele perde sem um sistema de gestão. Ofereça uma demonstração gratuita do HelpERP e destaque os benefícios: controle financeiro, redução de erros e visão completa do negócio. Use a Central de Vendas (ajuda.vendaerp.com.br) para se capacitar."

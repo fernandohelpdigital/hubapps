@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { Resend } from "npm:resend@2.0.0";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+import { makeLeadSchema } from "./schema.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -9,55 +10,9 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-// Strip HTML-ish chars to neutralise stored-XSS payloads while keeping
-// normal punctuation usable for names / company names.
-const sanitizeText = (s: string) => s.replace(/[<>]/g, "").trim();
-
 // Strict validation schema — runs server-side on every request.
-// Blocks oversized payloads, malformed phones/emails, and metadata bombs.
-const leadSchema = z.object({
-  nome: z
-    .string()
-    .trim()
-    .min(2, "Nome muito curto")
-    .max(100, "Nome muito longo")
-    .transform(sanitizeText),
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .email("E-mail inválido")
-    .max(255, "E-mail muito longo"),
-  telefone: z
-    .string()
-    .trim()
-    .min(8, "Telefone muito curto")
-    .max(20, "Telefone muito longo")
-    // Accepts +, digits, spaces, parentheses and hyphens (BR + international forms)
-    .regex(/^[+\d][\d\s()-]{6,19}$/, "Telefone inválido"),
-  empresa: z
-    .string()
-    .trim()
-    .max(255, "Empresa muito longa")
-    .transform(sanitizeText)
-    .optional()
-    .or(z.literal("").transform(() => undefined)),
-  app_id: z.number().int().nonnegative(),
-  app_name: z
-    .string()
-    .trim()
-    .min(1, "App obrigatório")
-    .max(255, "Nome do app muito longo")
-    .transform(sanitizeText),
-  existing_lead_id: z.string().uuid().optional(),
-  metadata: z
-    .record(z.unknown())
-    .optional()
-    .refine(
-      (data) => !data || JSON.stringify(data).length < 10_000,
-      "Metadata muito grande",
-    ),
-});
+// Defined in schema.ts so it can be unit-tested; see makeLeadSchema.
+const leadSchema = makeLeadSchema(z);
 
 type LeadCaptureRequest = z.infer<typeof leadSchema>;
 

@@ -50,9 +50,9 @@ const StatCard = ({ number, label, delay, prefix = '' }: StatCardProps) => {
       initial={{ opacity: 0, y: 12 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.4, delay }}
-      className="border border-white/15 rounded-md p-4 sm:p-5 text-center bg-white/[0.04]"
+      className="hd-glass-dark rounded-2xl p-4 sm:p-5 text-center"
     >
-      <span className="text-3xl sm:text-4xl font-extrabold text-white block mb-1 leading-none tabular-nums tracking-tight">
+      <span className={`text-3xl sm:text-4xl font-extrabold block mb-1 leading-none tabular-nums tracking-tight ${prefix ? 'text-[#ffb14a]' : 'text-white'}`}>
         {prefix}{count}
       </span>
       <span className="text-[13px] sm:text-body-xs font-semibold uppercase tracking-wider text-white/75 block leading-snug">
@@ -94,8 +94,11 @@ const Hero = () => {
 
   return (
     <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 bg-gradient-hero text-white overflow-hidden">
-      {/* Single accent: a low-intensity grid pattern — premium tech feel
-       * (Linear/Vercel/Stripe), no floating blobs or rainbow mesh. */}
+      {/* Luz laranja e azul estática atrás do vidro (sem animação contínua) */}
+      <div aria-hidden="true" className="hd-glow hd-glow-orange -left-32 -top-24 w-[360px] h-[360px] sm:w-[520px] sm:h-[520px]" />
+      <div aria-hidden="true" className="hd-glow hd-glow-blue -right-40 top-48 w-[400px] h-[400px] sm:w-[560px] sm:h-[560px]" />
+      <div aria-hidden="true" className="hd-glow hd-glow-orange-soft left-8 bottom-0 w-[280px] h-[280px]" />
+      {/* Grade discreta */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none opacity-[0.07]"
@@ -117,9 +120,9 @@ const Hero = () => {
         >
           <Link
             to="/ia-sob-demanda"
-            className="group inline-flex items-center gap-2 bg-white/10 border border-white/25 hover:bg-white/20 hover:border-white/50 text-white text-body-xs font-semibold rounded-full pl-2 pr-3 py-1 backdrop-blur-sm transition-all"
+            className="hd-glass-dark group inline-flex items-center gap-2 hover:bg-white/20 text-white text-body-xs font-semibold rounded-full pl-1.5 pr-3 py-1 transition-all"
           >
-            <span className="bg-brand-orange text-brand-orange-foreground rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">Novo</span>
+            <span className="bg-gradient-brand text-brand-orange-foreground rounded-full px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider">Novo</span>
             <Sparkles className="w-3.5 h-3.5 text-brand-orange transition-transform duration-300 group-hover:rotate-12" />
             IA sob demanda
             <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -155,9 +158,9 @@ const Hero = () => {
         >
           <form onSubmit={handleSubmit} role="search" aria-label="Buscar ferramenta">
             <label htmlFor="hero-search" className="sr-only">Buscar ferramenta</label>
-            <div className="relative">
+            <div className="relative hd-glass-dark rounded-2xl">
               <Search
-                className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground pointer-events-none"
+                className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/70 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -166,18 +169,18 @@ const Hero = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="O que sua operação precisa hoje?"
-                className="w-full min-h-[56px] pl-14 pr-32 sm:pr-36 rounded-md bg-background text-foreground
-                           text-base font-medium placeholder:text-muted-foreground placeholder:font-normal
-                           border border-white/10 shadow-lift
-                           focus:outline-none focus:border-brand-orange/40 focus:ring-2 focus:ring-brand-orange/30
+                className="w-full min-h-[56px] pl-14 pr-32 sm:pr-36 rounded-2xl bg-transparent text-white
+                           text-base font-medium placeholder:text-white/60 placeholder:font-normal
+                           border-0
+                           focus:outline-none focus:ring-2 focus:ring-brand-orange/50
                            transition-shadow"
                 autoComplete="off"
               />
               <button
                 type="submit"
                 className="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1.5
-                           bg-foreground text-background hover:bg-brand-orange hover:text-brand-orange-foreground
-                           font-semibold text-sm rounded-md px-4 py-2.5 transition-colors duration-200"
+                           bg-gradient-brand text-brand-orange-foreground shadow-glow-orange hover:brightness-105
+                           font-semibold text-sm rounded-xl px-4 py-2.5 transition-[filter] duration-200"
               >
                 Buscar
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -191,16 +194,17 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.35 }}
-          className="flex flex-wrap items-center justify-center gap-2 mb-12 sm:mb-16 text-[12px] text-white/60"
+          className="hd-scroll-row flex flex-nowrap sm:flex-wrap items-center sm:justify-center gap-2 mb-12 sm:mb-16 text-[12px] text-white/60
+                     overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0"
         >
-          <span className="font-semibold uppercase tracking-wider">Em alta</span>
+          <span className="shrink-0 font-semibold uppercase tracking-wider">Em alta</span>
           {SUGGESTED_QUERIES.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => submitSearch(s)}
-              className="px-2.5 py-1 rounded-sm border border-white/15 text-white/80
-                         hover:text-white hover:border-white/40 transition-colors"
+              className="hd-glass-dark shrink-0 px-3.5 py-1.5 rounded-full text-[13px] font-semibold text-white
+                         hover:bg-white/20 transition-colors"
             >
               {s}
             </button>

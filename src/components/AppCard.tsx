@@ -26,8 +26,8 @@ const AppCard = ({ app, index, onClick }: AppCardProps) => {
       tabIndex={0}
       role="button"
       aria-label={`Ver detalhes de ${app.nome}`}
-      className="card-lift bg-card rounded-lg p-card cursor-pointer
-                 shadow-things hover:shadow-lift group relative h-full flex flex-col
+      className="card-lift hd-glass-light rounded-2xl p-4 sm:p-card cursor-pointer
+                 group relative h-full flex flex-col
                  animate-fade-in opacity-0 [animation-fill-mode:forwards] [will-change:opacity,transform]
                  focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >

@@ -97,7 +97,12 @@ const AppsGrid = () => {
   };
 
   return (
-    <section id="aplicativos" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-section sm:py-20">
+    <section id="aplicativos" className="relative overflow-hidden bg-gradient-to-b from-[#eef2f8] to-background dark:from-background">
+      {/* Luz suave laranja e azul atrás dos cartões de vidro claro */}
+      <div aria-hidden="true" className="hd-glow hd-glow-blue-soft -right-40 -top-10 w-[380px] h-[380px] sm:w-[560px] sm:h-[560px]" />
+      <div aria-hidden="true" className="hd-glow hd-glow-orange-soft -left-40 top-[420px] w-[360px] h-[360px] sm:w-[520px] sm:h-[520px]" />
+      <div aria-hidden="true" className="hd-glow hd-glow-blue-soft -right-32 top-[900px] w-[320px] h-[320px]" />
+      <div className="relative max-w-[1200px] mx-auto px-4 sm:px-6 py-section sm:py-20">
       {/* Section header */}
       <div className="text-center mb-10 sm:mb-16">
         <motion.h2
@@ -124,7 +129,7 @@ const AppsGrid = () => {
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="mb-6 max-w-[640px] mx-auto"
+        className={`mb-6 max-w-[640px] mx-auto ${searchQuery ? '' : 'hidden sm:block'}`}
       >
         <label htmlFor="apps-search" className="sr-only">Buscar aplicativos</label>
         <div className="relative">
@@ -135,9 +140,9 @@ const AppsGrid = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Buscar ferramenta (ex: ERP, leads, backup, CRM)"
-            className="w-full min-h-[52px] pl-12 pr-12 rounded-md border border-border bg-background
+            className="hd-glass-light w-full min-h-[52px] pl-12 pr-12 rounded-2xl
                        text-base text-foreground placeholder:text-muted-foreground
-                       shadow-soft focus:shadow-lift focus:border-foreground/30
+                       focus:ring-2 focus:ring-brand-orange/30
                        focus:outline-none transition-shadow duration-200"
           />
           {searchQuery && (
@@ -174,36 +179,38 @@ const AppsGrid = () => {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="group block w-full text-left mb-6 rounded-lg border border-border bg-background
-                     shadow-soft hover:shadow-lift hover:border-foreground/20
+          className="group relative block w-full text-left mb-6 rounded-3xl bg-gradient-hero text-white
+                     shadow-large hover:-translate-y-0.5
                      transition-all duration-200 overflow-hidden"
         >
-          <div className="flex flex-col md:flex-row md:items-center gap-5 p-5 sm:p-6">
+          <div aria-hidden="true" className="hd-glow hd-glow-orange -right-16 -top-20 w-[240px] h-[240px]" />
+          <div aria-hidden="true" className="hd-glow hd-glow-blue -left-20 -bottom-28 w-[240px] h-[240px]" />
+          <div className="relative flex flex-col md:flex-row md:items-center gap-5 p-5 sm:p-6">
             <div className="flex items-center gap-4 md:flex-1">
-              <div className="shrink-0 w-14 h-14 rounded-md bg-brand-orange/10 text-brand-orange grid place-items-center">
+              <div className="shrink-0 w-14 h-14 rounded-2xl bg-gradient-brand text-white grid place-items-center shadow-glow-orange">
                 <Star className="w-7 h-7 fill-current" aria-hidden="true" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2 mb-1">
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider
-                                     text-brand-orange bg-brand-orange/10 px-2 py-0.5 rounded-sm">
+                                     text-[#ffb14a] bg-white/10 px-2 py-0.5 rounded-full">
                     <Star className="w-3 h-3 fill-current" aria-hidden="true" />
                     Mais escolhido
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-white/70">
                     {featuredApp.categoria}
                   </span>
                 </div>
-                <h3 className="text-subheading font-extrabold text-foreground leading-tight">
+                <h3 className="text-subheading font-extrabold text-white leading-tight">
                   {featuredApp.nome}
                 </h3>
-                <p className="text-body-xs text-muted-foreground mt-1 leading-snug">
+                <p className="text-body-xs text-white/80 mt-1 leading-snug">
                   {featuredApp.descricao}
                 </p>
               </div>
             </div>
-            <span className="inline-flex items-center gap-2 text-sm font-semibold text-foreground
-                              shrink-0 md:ml-4 group-hover:text-brand-orange transition-colors">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#ffb14a]
+                              shrink-0 md:ml-4 group-hover:text-white transition-colors">
               Ver detalhes
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
             </span>
@@ -212,7 +219,7 @@ const AppsGrid = () => {
       )}
 
       {/* Apps grid — equal-height cards, consistent gap */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-20px items-stretch">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-20px items-stretch">
         {filteredApps.map((app, index) => (
           <AppCard
             key={app.id}
@@ -270,6 +277,7 @@ const AppsGrid = () => {
           />
         )}
       </Suspense>
+      </div>
     </section>
   );
 };

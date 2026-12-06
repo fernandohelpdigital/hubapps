@@ -17,7 +17,7 @@ const Footer = () => {
               viewport={{ once: true }}
               className="text-3xl sm:text-display font-extrabold text-foreground mb-4 leading-tight"
             >
-              Pronto para <span className="text-primary">transformar</span> seu negócio?
+              Pronto para <span className="text-gradient-brand">transformar</span> seu negócio?
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 12 }}

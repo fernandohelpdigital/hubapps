@@ -32,7 +32,7 @@ const CategoryChips = ({ active, onChange }: CategoryChipsProps) => {
     <div
       role="tablist"
       aria-label="Filtrar aplicativos por categoria"
-      className="flex flex-wrap justify-center gap-2"
+      className="hd-scroll-row flex flex-nowrap sm:flex-wrap sm:justify-center gap-2 overflow-x-auto -mx-4 px-4 py-1 sm:mx-0 sm:px-0"
     >
       {categories.map((cat) => {
         const isActive = active === cat.key;
@@ -43,18 +43,18 @@ const CategoryChips = ({ active, onChange }: CategoryChipsProps) => {
             aria-selected={isActive}
             aria-pressed={isActive}
             onClick={() => onChange(cat.key)}
-            className={`min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-semibold
-                       transition-colors duration-200 border
+            className={`shrink-0 min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold
+                       transition-all duration-200
                        ${
                          isActive
-                           ? 'bg-foreground text-background border-foreground'
-                           : 'bg-background text-muted-foreground border-border hover:text-foreground hover:border-foreground/30'
+                           ? 'bg-gradient-brand text-white shadow-glow-orange'
+                           : 'hd-glass-light text-foreground hover:-translate-y-0.5'
                        }`}
           >
             <span>{cat.label}</span>
             <span
               className={`text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded-sm
-                          ${isActive ? 'bg-background/15 text-background' : 'bg-secondary text-muted-foreground'}`}
+                          ${isActive ? 'bg-white/20 text-white' : 'bg-secondary text-muted-foreground'}`}
             >
               {cat.count}
             </span>

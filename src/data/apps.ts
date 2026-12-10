@@ -130,18 +130,17 @@ export const apps: App[] = [
   },
   {
     id: 14,
-    nome: "SaudeMed (MedFlow)",
-    descricao: "Plataforma completa de gestão para clínicas: agenda, prontuário, financeiro e TISS",
-    descricaoCompleta: "SaudeMed/MedFlow é a plataforma 100% na nuvem que unifica a operação de clínicas — agenda inteligente multi-profissional, prontuário eletrônico com prescrição digital e visualização DICOM, financeiro completo com repasse médico e NFS-e, faturamento TISS 4.01.00, multi-clínica com RLS e MFA obrigatório, além do MedCognito IA para transcrição clínica por voz e sugestões de conduta. Desenvolvido por um franqueado HelpDigital, é uma solução pronta para revender a clínicas, consultórios e centros médicos.",
+    nome: "HelpClinic",
+    descricao: "Gestão completa para clínicas, com site que agenda sozinho, WhatsApp com IA e BPA do SUS",
+    descricaoCompleta: "O HelpClinic junta numa assinatura só o site da clínica com agendamento e sinal no Pix, a agenda, a recepção com caixa, o prontuário com especialidades em 3D (cardiologia, odontologia e fisioterapia), o WhatsApp com IA, o CRM de recuperação, o financeiro e o BPA do SUS com auditoria anti-glosa. Cobrança por clínica, a partir de R$ 197 por mês, com teste grátis de 14 dias. Você revende e ganha 30% recorrente mais a implantação.",
     categoria: "Gestão",
     status: "disponivel",
     icone: "Stethoscope",
-    url: "https://www.saudemed.digital",
-    whatsapp: "5562985139000",
-    ctaLabel: "Solicitar demonstração",
-    paraQuemE: "Clínicas, consultórios, centros médicos e franqueados HelpDigital que querem revender uma solução completa de gestão clínica em nuvem, com conformidade LGPD/CFM e IA clínica integrada.",
-    oqueFaz: "Centraliza agenda, prontuário eletrônico, financeiro, faturamento TISS e gestão multi-clínica em um único sistema na nuvem. Inclui lembretes automáticos por WhatsApp/e-mail, prescrição digital, repasse médico, NFS-e, guias SP-SADT, XML ANS e o assistente MedCognito IA para transcrição por voz e sugestões clínicas.",
-    comoConseguirClientes: "Mostre ao gestor da clínica o custo de operar com planilhas e sistemas desconectados: agenda furada, glosas de convênio, repasse médico errado e perda de receita. Ofereça uma demonstração guiada do MedFlow destacando TISS, financeiro e IA clínica — diferenciais que justificam a troca do sistema atual."
+    url: "https://clinic.helpdigitalti.com.br",
+    ctaLabel: "Conhecer o HelpClinic",
+    paraQuemE: "Clínicas médicas, odontológicas, de fisioterapia e consultórios com 1 a 10 profissionais, incluindo clínicas credenciadas ao SUS que precisam gerar o BPA todo mês.",
+    oqueFaz: "Site da clínica que agenda e cobra o sinal no Pix, agenda com encaixes e confirmação, recepção com fila, chamada na TV e caixa, prontuário com CID-10 e SIGTAP, WhatsApp com IA (a clínica usa a própria conta de IA), CRM de faltas e retornos, financeiro com repasse e o arquivo do BPA por prefeitura. Planos Essencial (R$ 197, até 2 profissionais), Profissional (R$ 397, até 5) e Clínica+ (R$ 697, até 10).",
+    comoConseguirClientes: "Mostre ao dono da clínica quanto ele perde com cadeira vazia e falta sem aviso, e compare a conta: com 5 profissionais o iClinic Plus custa R$ 645 e o Feegow Plus R$ 995, enquanto o HelpClinic Profissional custa R$ 397 já com IA no WhatsApp. Ofereça os 14 dias grátis e cobre a implantação de R$ 490, que fica com você. Clínicas do SUS: destaque o BPA automático que segura a glosa antes de enviar."
   },
   // ===== APPS EM BREVE =====
   {

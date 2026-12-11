@@ -130,17 +130,17 @@ export const apps: App[] = [
   },
   {
     id: 14,
-    nome: "HelpClinic",
+    nome: "HelpVitae",
     descricao: "Gestão completa para clínicas, com site que agenda sozinho, WhatsApp com IA e BPA do SUS",
-    descricaoCompleta: "O HelpClinic junta numa assinatura só o site da clínica com agendamento e sinal no Pix, a agenda, a recepção com caixa, o prontuário com especialidades em 3D (cardiologia, odontologia e fisioterapia), o WhatsApp com IA, o CRM de recuperação, o financeiro e o BPA do SUS com auditoria anti-glosa. Cobrança por clínica, a partir de R$ 197 por mês, com teste grátis de 14 dias. Você revende e ganha 30% recorrente mais a implantação.",
+    descricaoCompleta: "O HelpVitae junta numa assinatura só o site da clínica com agendamento e sinal no Pix, a agenda, a recepção com caixa, o prontuário com especialidades em 3D (cardiologia, odontologia e fisioterapia), o WhatsApp com IA, o CRM de recuperação, o financeiro e o BPA do SUS com auditoria anti-glosa. Cobrança por clínica, a partir de R$ 197 por mês, com teste grátis de 14 dias. Você revende e ganha 30% recorrente mais a implantação.",
     categoria: "Gestão",
     status: "disponivel",
     icone: "Stethoscope",
     url: "https://clinic.helpdigitalti.com.br",
-    ctaLabel: "Conhecer o HelpClinic",
+    ctaLabel: "Conhecer o HelpVitae",
     paraQuemE: "Clínicas médicas, odontológicas, de fisioterapia e consultórios com 1 a 10 profissionais, incluindo clínicas credenciadas ao SUS que precisam gerar o BPA todo mês.",
     oqueFaz: "Site da clínica que agenda e cobra o sinal no Pix, agenda com encaixes e confirmação, recepção com fila, chamada na TV e caixa, prontuário com CID-10 e SIGTAP, WhatsApp com IA (a clínica usa a própria conta de IA), CRM de faltas e retornos, financeiro com repasse e o arquivo do BPA por prefeitura. Planos Essencial (R$ 197, até 2 profissionais), Profissional (R$ 397, até 5) e Clínica+ (R$ 697, até 10).",
-    comoConseguirClientes: "Mostre ao dono da clínica quanto ele perde com cadeira vazia e falta sem aviso, e compare a conta: com 5 profissionais o iClinic Plus custa R$ 645 e o Feegow Plus R$ 995, enquanto o HelpClinic Profissional custa R$ 397 já com IA no WhatsApp. Ofereça os 14 dias grátis e cobre a implantação de R$ 490, que fica com você. Clínicas do SUS: destaque o BPA automático que segura a glosa antes de enviar."
+    comoConseguirClientes: "Mostre ao dono da clínica quanto ele perde com cadeira vazia e falta sem aviso, e compare a conta: com 5 profissionais o iClinic Plus custa R$ 645 e o Feegow Plus R$ 995, enquanto o HelpVitae Profissional custa R$ 397 já com IA no WhatsApp. Ofereça os 14 dias grátis e cobre a implantação de R$ 490, que fica com você. Clínicas do SUS: destaque o BPA automático que segura a glosa antes de enviar."
   },
   // ===== APPS EM BREVE =====
   {
